@@ -59,7 +59,7 @@ oil-ppt 把大任务拆成一个局部循环：
 **方式一 · 执行命令**
 
 ```bash
-npx skills add oil-oil/oil-ppt
+npx skills add threetwoa/tta-ppt
 ```
 
 **方式二 · 直接交给 Agent**
@@ -67,7 +67,7 @@ npx skills add oil-oil/oil-ppt
 把下面这句话发给 Agent，让它完成安装：
 
 ```text
-请安装这个 Skill：https://github.com/oil-oil/oil-ppt
+请安装这个 Skill：https://github.com/threetwoa/tta-ppt
 ```
 
 安装完成后，调用名是 `oil-ppt`：
