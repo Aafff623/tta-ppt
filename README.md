@@ -1,22 +1,22 @@
 <p align="center">
-  <img src="./assets/readme/readme-title.svg" width="100%" alt="oil-ppt：用最简单的方式，做出最好看的 PPT。">
+  <img src="./assets/readme/readme-title.svg" width="100%" alt="tta-ppt：用最简单的方式，做出最好看的 PPT。">
 </p>
 
 <p align="center">
-  <img src="./assets/readme/readme-showcase.png" width="100%" alt="01 先看效果：oil-ppt 生成的四套不同配色演示文稿，共十五张页面">
+  <img src="./assets/readme/readme-showcase.png" width="100%" alt="01 先看效果：tta-ppt 生成的四套不同配色演示文稿，共十五张页面">
 </p>
 
 <p align="center">
-  <img src="./assets/readme/readme-section-system.svg" width="100%" alt="02 oil-ppt 是什么">
+  <img src="./assets/readme/readme-section-system.svg" width="100%" alt="02 tta-ppt 是什么">
 </p>
 
-oil-ppt 是一个给 Agent 使用的 PPT Skill。我们可以给它一个主题、一份文档或一组材料，它会直接创作可以全屏播放、离线打开的 16:9 HTML 演示文稿。
+tta-ppt 是一个给 Agent 使用的 PPT Skill。我们可以给它一个主题、一份文档或一组材料，它会直接创作可以全屏播放、离线打开的 16:9 HTML 演示文稿。
 
 上面的十五张页面来自四套真实演示，分别使用黄色、钴蓝、苔绿和陶土色。它们共享同一套设计系统，但素材、密度和页面结构会跟着内容改变。
 
-每张页面都是独立、可单独打开的 HTML 源文件。Agent 一次只创作或修改一页；oil-ppt 提供成熟组件、全局设计 token、真实浏览器检查和最终单文件构建。最后只交付一个 `演示文稿.html`。
+每张页面都是独立、可单独打开的 HTML 源文件。Agent 一次只创作或修改一页；tta-ppt 提供成熟组件、全局设计 token、真实浏览器检查和最终单文件构建。最后只交付一个 `演示文稿.html`。
 
-| Agent 负责 | oil-ppt 负责 | 我们负责 |
+| Agent 负责 | tta-ppt 负责 | 我们负责 |
 | --- | --- | --- |
 | 理解受众、组织叙事、逐页编写 HTML、选择素材与构图 | 舞台、缩放、设计 token、组件、素材内联与浏览器检查 | 确认创作方向和正式预览 |
 
@@ -24,9 +24,9 @@ oil-ppt 是一个给 Agent 使用的 PPT Skill。我们可以给它一个主题�
   <img src="./assets/readme/readme-section-model.svg" width="100%" alt="03 为什么性价比模型也能做好">
 </p>
 
-oil-ppt 的北极星是：低地板，高天花板。性价比模型可以从成熟的 HTML starter 和组件开始；更强的模型可以直接改变单页 DOM 与局部 CSS，不会被页面字段限制。
+tta-ppt 的北极星是：低地板，高天花板。性价比模型可以从成熟的 HTML starter 和组件开始；更强的模型可以直接改变单页 DOM 与局部 CSS，不会被页面字段限制。
 
-oil-ppt 把大任务拆成一个局部循环：
+tta-ppt 把大任务拆成一个局部循环：
 
 1. 参考材料或 Markdown 创作 brief。
 2. 创建一张真实 HTML 页面。
@@ -70,10 +70,10 @@ npx skills add threetwoa/tta-ppt
 请安装这个 Skill：https://github.com/threetwoa/tta-ppt
 ```
 
-安装完成后，调用名是 `oil-ppt`：
+安装完成后，调用名是 `tta-ppt`：
 
 ```text
-[$oil-ppt] 帮我做一份关于这个主题的演示文稿。
+[$tta-ppt] 帮我做一份关于这个主题的演示文稿。
 ```
 
 新建演示时，我们可以选择通过对话一起整理大纲，或根据已有材料直接生成第一版。
