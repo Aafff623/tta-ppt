@@ -109,7 +109,7 @@ def render_theme_catalog(output: Path | None = None) -> Path:
             f'<p class="token">{html.escape(recommended["palette"])} · {html.escape(recommended["typography"])} · {html.escape(recommended["shape"])}</p>'
             f'<p class="token">{" / ".join(html.escape(item) for item in direction["principles"])}</p></div></article>'
         )
-    body = f'''<p class="eyebrow">OIL-PPT / THEME REGISTRY</p><h1>配色与主题总览</h1><p>方向是语义简报与起始 preset；运行时仍只由 palette、typography 和 shape 生成 token。</p><h2>Directions · {len(DIRECTIONS)}</h2><div class="grid">{"".join(direction_cards)}</div><h2>Palette · {len(PALETTES)}</h2><div class="grid">{"".join(palette_cards)}</div><h2>Typography · {len(TYPOGRAPHY)}</h2><div class="grid">{"".join(type_cards)}</div><h2>Shape · {len(SHAPES)}</h2><div class="grid">{"".join(shape_cards)}</div>'''
+    body = f'''<p class="eyebrow">TTA-PPT / THEME REGISTRY</p><h1>配色与主题总览</h1><p>方向是语义简报与起始 preset；运行时仍只由 palette、typography 和 shape 生成 token。</p><h2>Directions · {len(DIRECTIONS)}</h2><div class="grid">{"".join(direction_cards)}</div><h2>Palette · {len(PALETTES)}</h2><div class="grid">{"".join(palette_cards)}</div><h2>Typography · {len(TYPOGRAPHY)}</h2><div class="grid">{"".join(type_cards)}</div><h2>Shape · {len(SHAPES)}</h2><div class="grid">{"".join(shape_cards)}</div>'''
     return _write(output or Path("~/tta-ppt-theme-catalog.html"), _page("tta-ppt theme catalog", body))
 
 
@@ -158,5 +158,5 @@ def render_starter_catalog(output: Path | None = None) -> Path:
         srcdoc = _starter_srcdoc(path)
         cards.append(f'<article class="card"><div class="preview"><iframe title="{html.escape(path.stem)} starter" srcdoc="{html.escape(srcdoc, quote=True)}"></iframe></div><div class="card-body"><h3 class="name">{html.escape(path.stem)}</h3><p>{html.escape(STARTER_GUIDANCE.get(path.stem, "Copy-once standalone HTML starter."))}</p><p class="token">assets/starters/{html.escape(path.name)}</p></div></article>')
     family_list = "".join(f"<li><strong>{html.escape(name)}</strong> · {html.escape(' · '.join(items))}</li>" for name, items in COMPOSITION_FAMILIES.items())
-    body = f'''<p class="eyebrow">OIL-PPT / HTML-FIRST</p><h1>Starter 与通用组件总览</h1><p>每个 starter 预览都由真实独立 HTML source 的 section 和 page-scoped CSS 生成；无需页面 JSON schema。</p><h2>Composition families</h2><p>正常 8–10 页叙事至少混用四类构图，避免连续重复同一种卡片墙。</p><ul>{family_list}</ul><h2>Starters · {len(starters)}</h2><div class="grid">{"".join(cards)}</div><h2>Generic .tta-* primitives</h2><p>固定示例来自当前 deck.css，可组合进任意独立页面。</p><div class="grid">{_component_examples()}</div>'''
+    body = f'''<p class="eyebrow">TTA-PPT / HTML-FIRST</p><h1>Starter 与通用组件总览</h1><p>每个 starter 预览都由真实独立 HTML source 的 section 和 page-scoped CSS 生成；无需页面 JSON schema。</p><h2>Composition families</h2><p>正常 8–10 页叙事至少混用四类构图，避免连续重复同一种卡片墙。</p><ul>{family_list}</ul><h2>Starters · {len(starters)}</h2><div class="grid">{"".join(cards)}</div><h2>Generic .tta-* primitives</h2><p>固定示例来自当前 deck.css，可组合进任意独立页面。</p><div class="grid">{_component_examples()}</div>'''
     return _write(output or Path("~/tta-ppt-starter-catalog.html"), _page("tta-ppt starter catalog", body))
