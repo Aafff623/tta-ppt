@@ -8,9 +8,9 @@ import unittest
 from pathlib import Path
 
 
-SKILL_ROOT = Path(__file__).resolve().parents[1] / "oil-ppt"
+SKILL_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = SKILL_ROOT / "scripts"
-CLI = SCRIPTS / "oil-ppt"
+CLI = SCRIPTS / "tta-ppt"
 sys.path.insert(0, str(SCRIPTS))
 
 from project import discover_projects, init_project  # noqa: E402
@@ -56,9 +56,9 @@ class WorkflowContractTests(unittest.TestCase):
 
     def test_batch_returns_an_executable_single_preview_confirmation(self) -> None:
         payload = {
-            "schema_version": "oil-ppt.status/v1", "ok": True, "project": "/deck",
+            "schema_version": "tta-ppt.status/v1", "ok": True, "project": "/deck",
             "phase": "needs_preview_confirmation", "slides": 1,
-            "next": {"action": "ask_user_to_confirm_preview", "artifact": "/deck/预览.html", "command_on_confirm": "oil-ppt confirm /deck preview"},
+            "next": {"action": "ask_user_to_confirm_preview", "artifact": "/deck/预览.html", "command_on_confirm": "tta-ppt confirm /deck preview"},
         }
         import workflow
         original = workflow.status

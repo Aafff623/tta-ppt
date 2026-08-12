@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 
 
-SKILL_ROOT = Path(__file__).resolve().parents[1] / "oil-ppt"
-CLI = SKILL_ROOT / "scripts" / "oil-ppt"
+SKILL_ROOT = Path(__file__).resolve().parents[1]
+CLI = SKILL_ROOT / "scripts" / "tta-ppt"
 
 
 class VersionCliTests(unittest.TestCase):
@@ -22,7 +22,7 @@ class VersionCliTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
         payload = json.loads(result.stdout)
-        self.assertEqual(payload["schema_version"], "oil-ppt.version/v1")
+        self.assertEqual(payload["schema_version"], "tta-ppt.version/v1")
         self.assertEqual(payload["version"], "1.0.0")
         self.assertTrue(payload["ok"])
         self.assertRegex(payload["tree_sha256"], r"^[0-9a-f]{64}$")

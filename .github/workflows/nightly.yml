@@ -22,4 +22,4 @@ jobs:
           python-version: "3.11"
 
       - name: Run complete doctor suite
-        run: oil-ppt/scripts/oil-ppt doctor
+        run: scripts/tta-ppt doctor

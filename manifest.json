@@ -1,0 +1,737 @@
+{
+  "files": [
+    {
+      "path": ".git/COMMIT_EDITMSG",
+      "sha256": "d6c962e394efc156660fd0df7ef50a0b591eab7acd5adaa049e54913b3ef43e3",
+      "size": 44
+    },
+    {
+      "path": ".git/FETCH_HEAD",
+      "sha256": "5be98fb9452fbaf0bc11e3013f1dbd93272827cb1f77736c5e40c084e85f5916",
+      "size": 95
+    },
+    {
+      "path": ".git/HEAD",
+      "sha256": "f1e2f479abc37cf811e8c7d24bc3a762f57c4023cff6bfa0ffbf4a1d03b132aa",
+      "size": 37
+    },
+    {
+      "path": ".git/config",
+      "sha256": "e46dd45606131506df21e30e10267326daf3818988fad488627154752693af49",
+      "size": 433
+    },
+    {
+      "path": ".git/description",
+      "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "size": 73
+    },
+    {
+      "path": ".git/hooks/applypatch-msg.sample",
+      "sha256": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "size": 478
+    },
+    {
+      "path": ".git/hooks/commit-msg.sample",
+      "sha256": "efc1401b0e99d1ff51494d154d98b46c1e99059bcd8bf9f73cecde19fd3eb23b",
+      "size": 1972
+    },
+    {
+      "path": ".git/hooks/fsmonitor-watchman.sample",
+      "sha256": "9159720099ad5595b8e66645cbfd47763c1e920f46e0b50ae75e642bbec57ef0",
+      "size": 4611
+    },
+    {
+      "path": ".git/hooks/post-update.sample",
+      "sha256": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "size": 189
+    },
+    {
+      "path": ".git/hooks/pre-applypatch.sample",
+      "sha256": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "size": 424
+    },
+    {
+      "path": ".git/hooks/pre-commit.sample",
+      "sha256": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b",
+      "size": 1649
+    },
+    {
+      "path": ".git/hooks/pre-merge-commit.sample",
+      "sha256": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "size": 416
+    },
+    {
+      "path": ".git/hooks/pre-push.sample",
+      "sha256": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "size": 1374
+    },
+    {
+      "path": ".git/hooks/pre-rebase.sample",
+      "sha256": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "size": 4898
+    },
+    {
+      "path": ".git/hooks/pre-receive.sample",
+      "sha256": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "size": 544
+    },
+    {
+      "path": ".git/hooks/prepare-commit-msg.sample",
+      "sha256": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "size": 1492
+    },
+    {
+      "path": ".git/hooks/push-to-checkout.sample",
+      "sha256": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "size": 2783
+    },
+    {
+      "path": ".git/hooks/sendemail-validate.sample",
+      "sha256": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "size": 2308
+    },
+    {
+      "path": ".git/hooks/update.sample",
+      "sha256": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "size": 3650
+    },
+    {
+      "path": ".git/index",
+      "sha256": "b75652ba4703e311a1b0aa7cbdfd2448780f13172496f5a353cb51e3a5b8fc85",
+      "size": 9555
+    },
+    {
+      "path": ".git/info/exclude",
+      "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "size": 240
+    },
+    {
+      "path": ".git/logs/HEAD",
+      "sha256": "def72637d32661254e910a78845c68caa66765af8b6ac8b6cefe78264be7bc26",
+      "size": 989
+    },
+    {
+      "path": ".git/logs/refs/heads/main",
+      "sha256": "0422239ecfc83021685e254cd56093900d466fde6aafb2e39393ede9d477c7e0",
+      "size": 792
+    },
+    {
+      "path": ".git/logs/refs/heads/refactor/tta-rebrand",
+      "sha256": "ab2bc6fe4d7ec53e07cc2c4f789ff8bd0cd6c6a0b0990770bcfa9453047b7db0",
+      "size": 172
+    },
+    {
+      "path": ".git/logs/refs/remotes/origin/HEAD",
+      "sha256": "9a62a13ad3849b8d4d48212da76a68f609fc784af39ed62e1819246bccbe2a1c",
+      "size": 180
+    },
+    {
+      "path": ".git/logs/refs/remotes/origin/main",
+      "sha256": "910f231455efce4b58140a085402fd407ded857c4a604fc42620aff9645e60ee",
+      "size": 483
+    },
+    {
+      "path": ".git/objects/00/dc681599936bd4e0bca176e209b89b86320e40",
+      "sha256": "ea12a1a34fd90e2b1f12426ee70a1daac8239a8b38829fa2a84e4fb318a63a32",
+      "size": 222
+    },
+    {
+      "path": ".git/objects/28/108efd7a06beaa232ea00dd7b8520fc88f0d87",
+      "sha256": "2c3242f1cf4b91d77b06d0a17c7f17e71eff365fb16a5fbe881311c0f30fd838",
+      "size": 241
+    },
+    {
+      "path": ".git/objects/2c/53364bdba237488d4e73dc98b08e917f6012fb",
+      "sha256": "1b4adb3d08ba0412d43daf87ee30ff237d9289a6b8e242503cce6660d1b71acf",
+      "size": 656
+    },
+    {
+      "path": ".git/objects/3f/deef74309397fff40f1babfaeaa5dc77dd4492",
+      "sha256": "3c6cb0353353004246f8a1d9d85c1153be3d744d252de6a9c31246beaf543292",
+      "size": 217
+    },
+    {
+      "path": ".git/objects/44/ca0f5dbb10e82ef37532b7ee8f3a742ea81e92",
+      "sha256": "24bf9c391c02de76f44a33e4a374442b2585e721139cd6a18a98713473f0e6fa",
+      "size": 242
+    },
+    {
+      "path": ".git/objects/49/480bde0abcf84d192523249708c12fd16caeed",
+      "sha256": "8ef536c1e0c77bd21e5631491218684bafd8eef405001820bd03dc398126d1df",
+      "size": 4019
+    },
+    {
+      "path": ".git/objects/4c/32a73d6fcf9c51a530a7cf056bb256b77e05a7",
+      "sha256": "4a59e15953b35747a2f9a13e694c525ccfd6c4e308c9a9c9f3c3c9500b7a5dd4",
+      "size": 2199
+    },
+    {
+      "path": ".git/objects/4e/1f211acbff9cdc67b713d8efca427ea7c6f10f",
+      "sha256": "0c90a3749fc91fedd81abf2b407263eaab258ae4384f26aeba91e5280be5bfd7",
+      "size": 277
+    },
+    {
+      "path": ".git/objects/53/dece56b5c8bbb5d44d77cd29e08b237fa86dae",
+      "sha256": "e331bbd284114ff679cb74ca7dceaf6930570760c9464d5a5aa4f2cbb8eb71e1",
+      "size": 212
+    },
+    {
+      "path": ".git/objects/59/a60bdd3c8e43ae451e9fa97e07f3c156d4f91b",
+      "sha256": "6c743d39f21637136e45c309cf90703810e67acd52aed8fdf222319c42d57188",
+      "size": 2199
+    },
+    {
+      "path": ".git/objects/6f/bf3bd4cf56dcea0126b68ba3c982b468d569d1",
+      "sha256": "2191e2b0ff0b1270cdc247dbbe1ef44b9a5866bbbd87cfb18bad87a31df6fbcb",
+      "size": 217
+    },
+    {
+      "path": ".git/objects/77/372cb82066f9bd7036dc00942bde8952c9eaa2",
+      "sha256": "53995c1f6725248106f755dbf67d7a2676d3c5ce77da6b9cc4f9f9cbce40de69",
+      "size": 228
+    },
+    {
+      "path": ".git/objects/90/e3f44fbeb87a9f56ed780b0134418b05a76166",
+      "sha256": "91b8df0efb103dc5ebbe4621cf356e0bac8c2bc540cef88dad7df67d0c7564c6",
+      "size": 241
+    },
+    {
+      "path": ".git/objects/c9/1fa37831977d37883158ae1797b75bfcbfda18",
+      "sha256": "4ce20f1b541610235128de30a2b653c774b4a52d32e6e89b32a345425c7164c4",
+      "size": 56
+    },
+    {
+      "path": ".git/objects/pack/pack-3c65bb89c91473eed6815ba176410391469cdbf5.idx",
+      "sha256": "56d412b819a7a7e796f647f9d8dca266ac58d4bfb8201954f585ff0752641012",
+      "size": 24956
+    },
+    {
+      "path": ".git/objects/pack/pack-3c65bb89c91473eed6815ba176410391469cdbf5.pack",
+      "sha256": "906ea9dd59506e7db3ee48d0dece484642bbf78d1657a2691072e98b3eda007b",
+      "size": 4833639
+    },
+    {
+      "path": ".git/objects/pack/pack-3c65bb89c91473eed6815ba176410391469cdbf5.rev",
+      "sha256": "f4f880160f58ddf9206050eb1febfa6df8bcf8a4125b1728fbcca556fa178de2",
+      "size": 3464
+    },
+    {
+      "path": ".git/packed-refs",
+      "sha256": "2f80dc4056c505d30451c94cc326f5073d8a9a762e88d0d98216344e249ebd24",
+      "size": 112
+    },
+    {
+      "path": ".git/refs/heads/main",
+      "sha256": "e489118b0f8f0601daad0511ab4542ef3b0ca563243e40be6352fb315774e99e",
+      "size": 41
+    },
+    {
+      "path": ".git/refs/heads/refactor/tta-rebrand",
+      "sha256": "e489118b0f8f0601daad0511ab4542ef3b0ca563243e40be6352fb315774e99e",
+      "size": 41
+    },
+    {
+      "path": ".git/refs/remotes/origin/HEAD",
+      "sha256": "2bb6a24aa0fc6c484100f5d51a29bbad841cd2c755f5d93faa204e5dbb4eb2b4",
+      "size": 30
+    },
+    {
+      "path": ".git/refs/remotes/origin/main",
+      "sha256": "e489118b0f8f0601daad0511ab4542ef3b0ca563243e40be6352fb315774e99e",
+      "size": 41
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "1e9f32d7e3c25c70e84b771714ec7e6b3ba6e3dca79581af4e176dfbba15c80c",
+      "size": 769
+    },
+    {
+      "path": ".github/workflows/nightly.yml",
+      "sha256": "c238fffb2054b65cd0b8615b95311fbe519787d01a0b100b42683a2ea12bdaa7",
+      "size": 472
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "449130a35de72bf1fc79a08140865b576dd0fede9b7eddcf0973cf00e883babc",
+      "size": 77
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "022a161af2137bb83ecff52e880f4d70249c994765f142482f295ae136b607db",
+      "size": 1092
+    },
+    {
+      "path": "README.md",
+      "sha256": "e3c00eca12ba35e17d124f44aa45f1676c4bb9f03c81a7a26720cbd9a1888329",
+      "size": 3934
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "329a94727ec84a6d8b380fa52e5b5f5a9e804ba5e25104840a365f88f25ecc2f",
+      "size": 8355
+    },
+    {
+      "path": "agents/openai.yaml",
+      "sha256": "6283816d218fb0f6ac8053b158e366d0a9d6c1ad53faa73f45383678abe8d70d",
+      "size": 294
+    },
+    {
+      "path": "assets/icons/LICENSE",
+      "sha256": "d84df1270ea1e516401648b1f7be1925b3f2bc1b9a0ddea815d8b2804f1b5296",
+      "size": 1170
+    },
+    {
+      "path": "assets/icons/arrow-right.svg",
+      "sha256": "546e2ebfd0cae821c9a192ef8169eac2f1944688a373e3cb158316c311ca773a",
+      "size": 241
+    },
+    {
+      "path": "assets/icons/chart-line.svg",
+      "sha256": "cea17630b4e571d4fd9503cae78bb0de72fc8b701026de93a04d2685fa4654cb",
+      "size": 311
+    },
+    {
+      "path": "assets/icons/check-circle.svg",
+      "sha256": "3cb669a17ec7caf6515d133c9280c7abf0bcd4576aa39a2db4dfee9553f8813b",
+      "size": 341
+    },
+    {
+      "path": "assets/icons/code.svg",
+      "sha256": "29d16995d9bf9c2390d15706774028425f13fb3bfc83005f17fa3dc12d9d2b7c",
+      "size": 453
+    },
+    {
+      "path": "assets/icons/download-simple.svg",
+      "sha256": "3bfdeec7dfbccd9839c35fe87cf6d5a22737ca786debd9f8aee44cfa58523a20",
+      "size": 319
+    },
+    {
+      "path": "assets/icons/file-text.svg",
+      "sha256": "632703f0feb5db641282a888d1be99e12a83005220a1aa9513eaa1156a8afdf3",
+      "size": 418
+    },
+    {
+      "path": "assets/icons/image.svg",
+      "sha256": "e8749ed7ef1f19e61a2392e943e781b41ad05f3c06941ed3768e72289e28fdaf",
+      "size": 402
+    },
+    {
+      "path": "assets/icons/lightbulb.svg",
+      "sha256": "e1372c1982b6951f542349b39939deda16e2a7730e472acd769e7b7d56b8e24f",
+      "size": 706
+    },
+    {
+      "path": "assets/icons/link.svg",
+      "sha256": "a196b8ac0bf950fb49b64974348d7917829676dc8640128c11d1f0e049b8c958",
+      "size": 692
+    },
+    {
+      "path": "assets/icons/magnifying-glass.svg",
+      "sha256": "09111965e28e296cb1a7d4abc1224120b160d3280b5e6308e4dc56658f27b67a",
+      "size": 245
+    },
+    {
+      "path": "assets/icons/quotes.svg",
+      "sha256": "b5ed27c08df2017e814dfcaf50422aba6d17f2e58fe3f96125681492375b42d4",
+      "size": 402
+    },
+    {
+      "path": "assets/icons/users-three.svg",
+      "sha256": "d92303973576cbbe2673c63d7795fbf6d3ed82ef0b44a4c5416f882c26bd6cea",
+      "size": 691
+    },
+    {
+      "path": "assets/runtime/deck.css",
+      "sha256": "e23bab256b6588a5c9939af37c32396e56ac549b24017db3972b1b9fd2a197d3",
+      "size": 22995
+    },
+    {
+      "path": "assets/runtime/deck.js",
+      "sha256": "6d4299ecdcc5607109d24b3354360dd3cf9fdb60b33eae275a63faa37a6a60cc",
+      "size": 16726
+    },
+    {
+      "path": "assets/runtime/theme.css",
+      "sha256": "7e37d1a6ce16e7d41e1b25e0159426aba259027207e3bc1f07e6d6f0ebcf66c9",
+      "size": 664
+    },
+    {
+      "path": "assets/starter/deck.json",
+      "sha256": "b9e4eed4ace2d31e4da25b748655ed6b47f2d7d471d6f4da8b3b818d79d5bc95",
+      "size": 337
+    },
+    {
+      "path": "assets/starters/annotated-showcase.html",
+      "sha256": "045db7bcbea15b117fe334b3426b3fe70a64af198a00703bec6632edad3be9f9",
+      "size": 2476
+    },
+    {
+      "path": "assets/starters/blank.html",
+      "sha256": "8ba85851343916c8dde3355c4477b824a405335bb47219dc40017dfe869d83b5",
+      "size": 1088
+    },
+    {
+      "path": "assets/starters/bleed-split.html",
+      "sha256": "5826a91fe80144323790a0e526c3e338d1130b3cebf63941c245c668e52852ad",
+      "size": 1510
+    },
+    {
+      "path": "assets/starters/browser-showcase.html",
+      "sha256": "8bd18b83c048b80883a250619b4236bcd6194cade38298e6c7f32eb24b3fe4ea",
+      "size": 2554
+    },
+    {
+      "path": "assets/starters/comparison.html",
+      "sha256": "33d816e128f07bd9095bfebc74209c9cecf7d66aeca69ae97bb4b8578b7c9dd6",
+      "size": 1889
+    },
+    {
+      "path": "assets/starters/converge.html",
+      "sha256": "22c8259d2ea397486ebeded969ad6d52a0596b61469f452e09a8f44e3f65d96b",
+      "size": 2286
+    },
+    {
+      "path": "assets/starters/cycle.html",
+      "sha256": "7ed131ec0a39e4948ddb3453238b76d1635cc18d515d182ee47450c45d8cb0b6",
+      "size": 2050
+    },
+    {
+      "path": "assets/starters/data.html",
+      "sha256": "2ef90390bce5fb31b0f334d61f5111a9762e701dced877d87ae1decc332f94bd",
+      "size": 2436
+    },
+    {
+      "path": "assets/starters/editorial-feature.html",
+      "sha256": "4f52d04f2482ff47465fcd6ad3a32f278724605ec9d86d58162404f0f5c6fc83",
+      "size": 1767
+    },
+    {
+      "path": "assets/starters/ending.html",
+      "sha256": "baecf688a1f9b385427f43a89ee0edf583f97a3ee5ac23e5a31e8437799b1bf4",
+      "size": 1282
+    },
+    {
+      "path": "assets/starters/evidence.html",
+      "sha256": "a4ce68b5828969f7f780a91bf623b09fe4774c682c3f1c77e95cae35d12364df",
+      "size": 2099
+    },
+    {
+      "path": "assets/starters/feature-grid.html",
+      "sha256": "f7ac3184b666dfb9e07de06561cae08ba37d3308c54b335475b0b4ef57c824e7",
+      "size": 2427
+    },
+    {
+      "path": "assets/starters/hierarchy-tree.html",
+      "sha256": "38f90f59cb189043de68626ce07177951815cca61ca62c9c38b986182aa35e4e",
+      "size": 2188
+    },
+    {
+      "path": "assets/starters/media-collage.html",
+      "sha256": "1f7b4000a827610eb422eb597dd1707e7b209fb65a641c9eb874ebda5bbb5741",
+      "size": 1841
+    },
+    {
+      "path": "assets/starters/metric-spotlight.html",
+      "sha256": "c350950265697b220efb4717785c1ce40343775e89c16843d49980db9242a348",
+      "size": 1750
+    },
+    {
+      "path": "assets/starters/problem-canvas.html",
+      "sha256": "f2d201f9c6939452021ef5829e2401b151a95cee73289306634ab570d2e4bb73",
+      "size": 2106
+    },
+    {
+      "path": "assets/starters/process-rail.html",
+      "sha256": "79d64fdbb8593de5de12f919f7ceb0c7df66f5a862b2b8a52687ac4ed324fdf5",
+      "size": 3195
+    },
+    {
+      "path": "assets/starters/quote-focus.html",
+      "sha256": "0510f7fd27241ed37ba4e9e3c5aa597eccd72e40074fab5440c6f8fbf43114ca",
+      "size": 1505
+    },
+    {
+      "path": "assets/starters/relationship-map.html",
+      "sha256": "c41fc5749ac3cdfbac9e19b8ef33240db7104d21057665ce5b48eda775e56352",
+      "size": 3495
+    },
+    {
+      "path": "assets/starters/section.html",
+      "sha256": "b1d386a01474759c222e6c7739cb2e1aa8c443b2a467734637649afa7909a28d",
+      "size": 1333
+    },
+    {
+      "path": "assets/starters/sequence.html",
+      "sha256": "f2317f03462c5b7138c0ef7e72ab7fe480aeb6172ef47e8491f45039741d02d2",
+      "size": 2174
+    },
+    {
+      "path": "assets/starters/statement.html",
+      "sha256": "b2b73c559e6d3901882fd8a5a599cc043394fbec6572fd8d2cf4a2ecd8919491",
+      "size": 1301
+    },
+    {
+      "path": "assets/starters/step-focus.html",
+      "sha256": "87aaf600e3ffd60527f557ed2088816620745b7b6c37d65cfc5ef8de339cad33",
+      "size": 1643
+    },
+    {
+      "path": "assets/starters/title-media.html",
+      "sha256": "64e53e2507c84dfec191e98222816304f3aeb02c17be58b395c66897d0fc9714",
+      "size": 1362
+    },
+    {
+      "path": "readme-assets/made-with-beautify.svg",
+      "sha256": "4b3fc61afc567db9d72738c043e9151bbac8e7b47b77236c177910edf910f967",
+      "size": 1207
+    },
+    {
+      "path": "readme-assets/readme-section-html.svg",
+      "sha256": "e583c02da413b2a0822fd845950055f554cdc145b668535656e2f87e98e0eadb",
+      "size": 1350
+    },
+    {
+      "path": "readme-assets/readme-section-model.svg",
+      "sha256": "e48f30d2335a6d072f0247240fc342d64839914ba03d8c6d2c47346e2db0ae6c",
+      "size": 1354
+    },
+    {
+      "path": "readme-assets/readme-section-showcase.svg",
+      "sha256": "08b788be6da21297f63f008cecb30d28a52acc0fe8c6fee60ce0d8526e39e850",
+      "size": 1295
+    },
+    {
+      "path": "readme-assets/readme-section-start.svg",
+      "sha256": "600dc52f6139e5d03db77bb6d1bedb73b7c9153857875d188f749fd287aacc72",
+      "size": 1302
+    },
+    {
+      "path": "readme-assets/readme-section-system.svg",
+      "sha256": "53410ef4d0b93b649ff0796b5c18116ff32054586a49256147e6f1aa7aea179b",
+      "size": 1314
+    },
+    {
+      "path": "readme-assets/readme-section-workflow.svg",
+      "sha256": "d0665ee9832070edc15e6471bbde6460835d5d9a21c08c9cba007283e923c3f4",
+      "size": 1325
+    },
+    {
+      "path": "readme-assets/readme-showcase.png",
+      "sha256": "ed6e5e6279494522461c6bbf9114025e0051c7f11ca8924d3b468393830f8d97",
+      "size": 895062
+    },
+    {
+      "path": "readme-assets/readme-title.svg",
+      "sha256": "465a3371b1abd1a10055dde2eaa08cd753a4c9c3e4087a44051ac0f79763fd29",
+      "size": 2473
+    },
+    {
+      "path": "readme-assets/showcase-bauhaus-clay.png",
+      "sha256": "170b04d36dfa72cdece4c99f2173fc20bc97b1910768ff5fa19770abd7e13f4b",
+      "size": 105081
+    },
+    {
+      "path": "readme-assets/showcase-highline-moss.png",
+      "sha256": "eebc3b2a4b6a8d34c865ea2fd2660d102a98a671b05c2701a82571310eb9d225",
+      "size": 113122
+    },
+    {
+      "path": "readme-assets/showcase-jwst-cobalt.png",
+      "sha256": "ef933688fa2ef7955a49d3d1a29608adfe4ddd9599735e4aca6583aada7e847e",
+      "size": 98874
+    },
+    {
+      "path": "readme-assets/showcase-mixed-square.png",
+      "sha256": "db5320726a8ed78ff196119decd06b210f42665ce830bf9f88d6d7f3f6be3218",
+      "size": 944366
+    },
+    {
+      "path": "readme-assets/showcase-tta-yellow.png",
+      "sha256": "eb88562b4b9d42d1e6ab9ccae5377699eb0085939e8819a4f638e9d4eada0f3f",
+      "size": 77292
+    },
+    {
+      "path": "references/components.md",
+      "sha256": "a0bb13db233ef4f7a27832530c09f02c16eb72bb96acc4845e4b0dd94ac8670d",
+      "size": 15743
+    },
+    {
+      "path": "references/evolution.md",
+      "sha256": "453802a0d8e482d376315f3733c58ecb947570635f72fb67747196245df615db",
+      "size": 5612
+    },
+    {
+      "path": "references/illustration.md",
+      "sha256": "fce4de3ef2730d85e2d5b2254f7628860438566d333317178385fd208aa5ee57",
+      "size": 3405
+    },
+    {
+      "path": "references/media.md",
+      "sha256": "5ad9b25e906e0bca42fb292da08434bac93e05bb4d57b904fd7418fe14b8aa52",
+      "size": 2088
+    },
+    {
+      "path": "references/programmatic-visuals.md",
+      "sha256": "31ad48c37e172869ee5cbacfaa2da9ff7590e99fb8eb1d60165da9ff2e4eabc1",
+      "size": 1913
+    },
+    {
+      "path": "references/troubleshooting.md",
+      "sha256": "bdeccd555f3f6d1c4ae3dc0d0e38d93c6e262d7b3e0eb38292a48fb850aecc66",
+      "size": 1348
+    },
+    {
+      "path": "scripts/build_deck.py",
+      "sha256": "81c8ac1b09b1b476bb54dedc74721b3db394ed994824e259e3a34109410a47ea",
+      "size": 5660
+    },
+    {
+      "path": "scripts/catalog.py",
+      "sha256": "60f4d862a008833ed8c0695395d07b6ff8a6ecbb91b5a56ec5cab7488b1c27fc",
+      "size": 17621
+    },
+    {
+      "path": "scripts/cdp_validate.py",
+      "sha256": "cea557438a5bcc488ba0ba75ab74969721a6084f5d79d979c2fc7ef1f8d8cb57",
+      "size": 25263
+    },
+    {
+      "path": "scripts/doctor.py",
+      "sha256": "bbbf29be396843ad5e8dc73a67efa8b6906bd0c4f149fec33de1c174c71b8436",
+      "size": 6594
+    },
+    {
+      "path": "scripts/html_urls.py",
+      "sha256": "51192e62dde42fed8c0d800ed416679158d6c8972f3c14263676453f8fcb1b73",
+      "size": 6717
+    },
+    {
+      "path": "scripts/icon_registry.py",
+      "sha256": "c39e4427ce4ffc723673947195fff6e36ee0a4491b07d89092c388a8b2ac1bc9",
+      "size": 4036
+    },
+    {
+      "path": "scripts/media_assets.py",
+      "sha256": "d471fb07682459a597e675d2aee43cc8019d3b65618282a5b357ce69e92a4b17",
+      "size": 14022
+    },
+    {
+      "path": "scripts/outline.py",
+      "sha256": "2322ef2079a424c5f7c2215e3dedf987635c0ed919e4603d200e24841600884e",
+      "size": 463
+    },
+    {
+      "path": "scripts/package_manifest.py",
+      "sha256": "9294ac0c3d7ee62cf555f7d05a7b3f35689f1506a2eb363ab0717211f42e8941",
+      "size": 15718
+    },
+    {
+      "path": "scripts/pptx_export.py",
+      "sha256": "8639ce01aee1c706705aac1f97b3c83e2ee670696177f7d5098e0338eedf9463",
+      "size": 26472
+    },
+    {
+      "path": "scripts/preview_deck.py",
+      "sha256": "4e9fc06e4170f2fc39cf1560c8070c04be17b8ef9a186b7755f6f9a659e62f4e",
+      "size": 3707
+    },
+    {
+      "path": "scripts/project.py",
+      "sha256": "df1a8111378a5b48ecb0a1c8225e40f3504cac3177132ac767915221595d25de",
+      "size": 9857
+    },
+    {
+      "path": "scripts/slide_html.py",
+      "sha256": "64a40546cca28c914a36e5c8419ebc403d3cb96354b23f3f73d9c6cc62486893",
+      "size": 24165
+    },
+    {
+      "path": "scripts/state.py",
+      "sha256": "38842cdf562968ae6d3dc3a8c8568b60e2cacc94b2b52c650bb238bc680152ba",
+      "size": 2948
+    },
+    {
+      "path": "scripts/theme.py",
+      "sha256": "b483ba8fa76c21592abe59dc52444adcba70fa3762c7c66f47e04be6d5bb6ce1",
+      "size": 8319
+    },
+    {
+      "path": "scripts/tta-ppt",
+      "sha256": "5cabf40bac1373a51be48e70d6ea706fea31e80e00437bbdea260b1e3e43dbc7",
+      "size": 324
+    },
+    {
+      "path": "scripts/tta-ppt.cmd",
+      "sha256": "8336f36b507d7187e25cc97d60cea75fcaf5ae3c5cf6d35dcd8d0b18b7141cdf",
+      "size": 277
+    },
+    {
+      "path": "scripts/tta_ppt.py",
+      "sha256": "fb5a641b8d5d433f7850c2e70cd13723d9e51e02073921b18869f8e3b7e10145",
+      "size": 20606
+    },
+    {
+      "path": "scripts/validate_skill.py",
+      "sha256": "c146e577c5a243e4ca958c7416c6b8dd60a002e3ae106d6603fc0293bb542c00",
+      "size": 10909
+    },
+    {
+      "path": "scripts/workflow.py",
+      "sha256": "465671ca0fab985720ae1a0cc93106e16f8530af4c7fec21fa78933c68c20e6f",
+      "size": 8530
+    },
+    {
+      "path": "scripts/workflow_contract.py",
+      "sha256": "7cf952b56259edffcd4d204a24d1e4506cd3fbc92bab72430b3af423687da057",
+      "size": 1894
+    },
+    {
+      "path": "tests/test_airy_visual_system.py",
+      "sha256": "0b5957643c940be53b30d8d2713325ea586787ad2cf4f61fc15ce5399a530eeb",
+      "size": 11049
+    },
+    {
+      "path": "tests/test_html_media_pptx.py",
+      "sha256": "83457914145f490237dde2a2538db79bb424ecb390cbd30781e66570a3ab88b0",
+      "size": 8585
+    },
+    {
+      "path": "tests/test_html_starters.py",
+      "sha256": "d2b8102ab12d156b70ca1d7f46eab5921e4a6ad61cab025b23314ccd6e383423",
+      "size": 8431
+    },
+    {
+      "path": "tests/test_html_workflow.py",
+      "sha256": "a59267dd62ca177d571edcdd42502e6ead1a5c36d57092819f6d1be6664d1184",
+      "size": 19788
+    },
+    {
+      "path": "tests/test_package_manifest.py",
+      "sha256": "f2ce4639e5fa8d7a1f17b858702457da0fc42bbb1727416e3f0a5e1500dc269c",
+      "size": 5905
+    },
+    {
+      "path": "tests/test_typography_readability.py",
+      "sha256": "b57ef573eaed763494e0369cccd0e43b4a033874a42c9ab0867e7996ba297062",
+      "size": 6187
+    },
+    {
+      "path": "tests/test_version_cli.py",
+      "sha256": "8f4b1b1e8e324a358b4bb65d6ba9ab1675aa1cbdc1dacd80901bfe4a9f797abf",
+      "size": 975
+    },
+    {
+      "path": "tests/test_visual_catalogs_overview.py",
+      "sha256": "ac0a531820a60570ca983afc2fa0414fe6710cf3c8b538a7cd8541e4170885eb",
+      "size": 10440
+    },
+    {
+      "path": "tests/test_workflow_contract.py",
+      "sha256": "2aba249c4ee4b7c0c717bda693936dca068b00b4754711c588ae6a9c447c2e9e",
+      "size": 3584
+    }
+  ],
+  "package_version": "1.0.0",
+  "schema_version": "tta-ppt.package/v1",
+  "tree_sha256": "3d44c9d03dee1aa3c6e059ac466a7ba50f12a9cff73024169eca6a0528ce8f55"
+}

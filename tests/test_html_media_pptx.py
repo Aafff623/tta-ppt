@@ -9,12 +9,12 @@ import unittest
 from pathlib import Path
 
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "oil-ppt" / "scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import media_assets  # noqa: E402
 import pptx_export  # noqa: E402
-import oil_ppt  # noqa: E402
+import tta_ppt  # noqa: E402
 from cdp_validate import _wait_for_devtools_port  # noqa: E402
 from build_deck import chrome_binary  # noqa: E402
 from preview_deck import render_preview  # noqa: E402
@@ -119,8 +119,8 @@ class RenderedDomCoverageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             project = init_project(root / "deck", "PPTX fidelity")
-            oil_ppt.slide_add(project, "comparison", "Comparison", "comparison", None)
-            oil_ppt.slide_add(project, "media", "Media", "title-media", None)
+            tta_ppt.slide_add(project, "comparison", "Comparison", "comparison", None)
+            tta_ppt.slide_add(project, "media", "Media", "title-media", None)
             pixel = base64.b64decode(
                 "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
             )
@@ -128,7 +128,7 @@ class RenderedDomCoverageTests(unittest.TestCase):
             media = project / "slides" / "media.html"
             media.write_text(
                 media.read_text(encoding="utf-8").replace(
-                    '<div class="oil-media-placeholder">MEDIA</div>',
+                    '<div class="tta-media-placeholder">MEDIA</div>',
                     '<img src="../assets/pixel.png" alt="Verification pixel">',
                 ),
                 encoding="utf-8",

@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "oil-ppt" / "scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import package_manifest  # noqa: E402
@@ -29,7 +29,7 @@ class PackageManifestTests(unittest.TestCase):
             second = package_manifest.generate_manifest(root)
 
             self.assertEqual(first, second)
-            self.assertEqual(first["schema_version"], "oil-ppt.package/v1")
+            self.assertEqual(first["schema_version"], "tta-ppt.package/v1")
             self.assertEqual(first["package_version"], "1.0.0")
             self.assertEqual(
                 [record["path"] for record in first["files"]],
@@ -97,7 +97,7 @@ class PackageManifestTests(unittest.TestCase):
             manifest = package_manifest.write_manifest(root=root)
 
             healthy = package_manifest.package_status(root)
-            self.assertEqual(healthy["schema_version"], "oil-ppt.version/v1")
+            self.assertEqual(healthy["schema_version"], "tta-ppt.version/v1")
             self.assertTrue(healthy["ok"])
             self.assertEqual(healthy["version"], "1.0.0")
             self.assertEqual(healthy["tree_sha256"], manifest["tree_sha256"])

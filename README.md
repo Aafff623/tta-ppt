@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="./assets/readme/readme-title.svg" width="100%" alt="tta-ppt：用最简单的方式，做出最好看的 PPT。">
+  <img src="./readme-assets/readme-title.svg" width="100%" alt="tta-ppt：用最简单的方式，做出最好看的 PPT。">
 </p>
 
 <p align="center">
-  <img src="./assets/readme/readme-showcase.png" width="100%" alt="01 先看效果：tta-ppt 生成的四套不同配色演示文稿，共十五张页面">
+  <img src="./readme-assets/readme-showcase.png" width="100%" alt="01 先看效果：tta-ppt 生成的四套不同配色演示文稿，共十五张页面">
 </p>
 
 <p align="center">
-  <img src="./assets/readme/readme-section-system.svg" width="100%" alt="02 tta-ppt 是什么">
+  <img src="./readme-assets/readme-section-system.svg" width="100%" alt="02 tta-ppt 是什么">
 </p>
 
 tta-ppt 是一个给 Agent 使用的 PPT Skill。我们可以给它一个主题、一份文档或一组材料，它会直接创作可以全屏播放、离线打开的 16:9 HTML 演示文稿。
@@ -21,7 +21,7 @@ tta-ppt 是一个给 Agent 使用的 PPT Skill。我们可以给它一个主题�
 | 理解受众、组织叙事、逐页编写 HTML、选择素材与构图 | 舞台、缩放、设计 token、组件、素材内联与浏览器检查 | 确认创作方向和正式预览 |
 
 <p align="center">
-  <img src="./assets/readme/readme-section-model.svg" width="100%" alt="03 为什么性价比模型也能做好">
+  <img src="./readme-assets/readme-section-model.svg" width="100%" alt="03 为什么性价比模型也能做好">
 </p>
 
 tta-ppt 的北极星是：低地板，高天花板。性价比模型可以从成熟的 HTML starter 和组件开始；更强的模型可以直接改变单页 DOM 与局部 CSS，不会被页面字段限制。
@@ -37,7 +37,7 @@ tta-ppt 把大任务拆成一个局部循环：
 弱模型不需要同时维护整套页面结构；强模型也不需要为了一个新构图修改渲染程序。两者使用同一条渐进式路径：starter → 组合组件 → 修改局部 DOM/CSS → 完全自定义页面。
 
 <p align="center">
-  <img src="./assets/readme/readme-section-workflow.svg" width="100%" alt="04 怎么完成一套演示">
+  <img src="./readme-assets/readme-section-workflow.svg" width="100%" alt="04 怎么完成一套演示">
 </p>
 
 ```text
@@ -53,7 +53,7 @@ tta-ppt 把大任务拆成一个局部循环：
 大纲只是参考，实际演示可以自然拆页、合页、改标题和重排。正式预览直接读取真实页面源码；预览和构建都不会重新生成或覆盖页面。对某一页不满意时直接告诉 Agent，它只修改对应的 `slides/<id>.html`，然后重新检查整套结果。
 
 <p align="center">
-  <img src="./assets/readme/readme-section-start.svg" width="100%" alt="05 怎么使用">
+  <img src="./readme-assets/readme-section-start.svg" width="100%" alt="05 怎么使用">
 </p>
 
 **方式一 · 执行命令**
@@ -84,14 +84,20 @@ npx skills add threetwoa/tta-ppt
 <summary><strong>维护与本地检查</strong></summary>
 
 ```bash
-oil-ppt/scripts/oil-ppt doctor
+scripts/tta-ppt doctor
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
 </details>
 
 <p align="center">
-  <a href="https://github.com/oil-oil/beautify-github-readme"><img src="./assets/readme/made-with-beautify.svg" width="300" alt="README made with beautify-github-readme"></a>
 </p>
 
 <p align="center"><sub>MIT License</sub></p>
+
+## 从 oil-* 迁移
+
+1. 删除旧安装：`rm -rf ~/.codex/skills/oil-* ~/.claude/skills/oil-*`
+2. 删除旧配置：`rm -rf ~/.oil-cover ~/.config/oil-motion`（按需备份 API key）
+3. 重新安装：`git clone https://github.com/threetwoa/tta-ppt.git ...`
+4. 重新写入 API key 到新配置路径（`~/.config/tta-cover/`、`~/.config/tta-motion/`）

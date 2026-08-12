@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1] / "oil-ppt"
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_deck import chrome_binary  # noqa: E402
@@ -31,8 +31,8 @@ class TypographyReadabilityTests(unittest.TestCase):
         path.write_text(
             f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>{runtime}</style></head>
 <body><div class="deck-viewport"><div class="deck-stage-shell"><div class="deck-stage">
-<section class="oil-slide active" data-slide-id="first"><div class="slide-safe"><div data-layout style="position:absolute;inset:0"><h1 style="font-size:64px">First slide</h1><span style="font-size:28px">Readable opening copy.</span></div></div></section>
-<section class="oil-slide" data-slide-id="second"><div class="slide-safe"><div data-layout style="position:absolute;inset:0">{second_content}</div></div></section>
+<section class="tta-slide active" data-slide-id="first"><div class="slide-safe"><div data-layout style="position:absolute;inset:0"><h1 style="font-size:64px">First slide</h1><span style="font-size:28px">Readable opening copy.</span></div></div></section>
+<section class="tta-slide" data-slide-id="second"><div class="slide-safe"><div data-layout style="position:absolute;inset:0">{second_content}</div></div></section>
 </div></div></div></body></html>''',
             encoding="utf-8",
         )

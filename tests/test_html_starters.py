@@ -10,13 +10,13 @@ import unittest
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1] / "oil-ppt"
+ROOT = Path(__file__).resolve().parents[1]
 STARTERS = ROOT / "assets" / "starters"
 RUNTIME_CSS = ROOT / "assets" / "runtime" / "deck.css"
 RUNTIME_JS = ROOT / "assets" / "runtime" / "deck.js"
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import oil_ppt  # noqa: E402
+import tta_ppt  # noqa: E402
 from catalog import render_starter_catalog  # noqa: E402
 from preview_deck import render_preview  # noqa: E402
 from project import init_project  # noqa: E402
@@ -39,11 +39,11 @@ class HtmlStarterTests(unittest.TestCase):
         for name in NAMES:
             html = self.starter_text(name)
             with self.subTest(name=name):
-                self.assertEqual(html.count("OIL-SLIDE-CSS:START"), 1)
-                self.assertEqual(html.count("OIL-SLIDE-CSS:END"), 1)
-                self.assertEqual(html.count("OIL-SLIDE:START"), 1)
-                self.assertEqual(html.count("OIL-SLIDE:END"), 1)
-                self.assertEqual(html.count('<section class="oil-slide s-__ID__"'), 1)
+                self.assertEqual(html.count("TTA-SLIDE-CSS:START"), 1)
+                self.assertEqual(html.count("TTA-SLIDE-CSS:END"), 1)
+                self.assertEqual(html.count("TTA-SLIDE:START"), 1)
+                self.assertEqual(html.count("TTA-SLIDE:END"), 1)
+                self.assertEqual(html.count('<section class="tta-slide s-__ID__"'), 1)
                 self.assertEqual(html.count('data-slide-id="__ID__"'), 1)
                 self.assertEqual(html.count('data-title="__TITLE__"'), 1)
                 self.assertEqual(html.count('class="slide-safe"'), 1)
@@ -58,7 +58,7 @@ class HtmlStarterTests(unittest.TestCase):
     def test_starter_css_is_page_scoped(self) -> None:
         for name in NAMES:
             html = self.starter_text(name)
-            css = html.split("OIL-SLIDE-CSS:START", 1)[1].split("OIL-SLIDE-CSS:END", 1)[0]
+            css = html.split("TTA-SLIDE-CSS:START", 1)[1].split("TTA-SLIDE-CSS:END", 1)[0]
             css = re.sub(r"/\*.*?\*/", "", css, flags=re.S).replace("*/", "")
             selectors = [part.strip() for part in re.findall(r"([^{}]+)\{", css) if part.strip()]
             with self.subTest(name=name):
@@ -86,8 +86,8 @@ class HtmlStarterTests(unittest.TestCase):
             "code", "label", "icon", "connector", "timeline", "chart", "table",
             "bleed", "relationship", "relationship-node", "relationship-link", "shape-window",
         ):
-            self.assertIn(f".oil-{component}", css)
-        for token in ("--oil-text-body", "--oil-text-compact", "--oil-text-caption"):
+            self.assertIn(f".tta-{component}", css)
+        for token in ("--tta-text-body", "--tta-text-compact", "--tta-text-caption"):
             self.assertIn(token, css)
         for behavior in ("scaleStage", "show(", "hashchange", "keydown", "validateLayout"):
             self.assertIn(behavior, js)
@@ -134,7 +134,7 @@ class HtmlStarterTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             project = init_project(Path(temporary) / "deck", "Starter browser QA")
             for index, name in enumerate(NAMES, start=1):
-                oil_ppt.slide_add(project, f"s{index}", f"{name} QA", name, None)
+                tta_ppt.slide_add(project, f"s{index}", f"{name} QA", name, None)
             hashes = {
                 path.name: hashlib.sha256(path.read_bytes()).hexdigest()
                 for path in (project / "slides").glob("*.html")
@@ -158,7 +158,7 @@ class HtmlStarterTests(unittest.TestCase):
     def test_media_treatments_apply_to_images_and_video(self) -> None:
         css = RUNTIME_CSS.read_text(encoding="utf-8")
         for treatment in ("natural", "muted", "mono"):
-            self.assertIn(f'.oil-media[data-media-treatment="{treatment}"]>video', css)
+            self.assertIn(f'.tta-media[data-media-treatment="{treatment}"]>video', css)
 
 
 if __name__ == "__main__":

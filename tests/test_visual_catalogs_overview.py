@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1] / "oil-ppt"
+ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
@@ -20,7 +20,7 @@ from project import deck_chrome, init_project  # noqa: E402
 from theme import DIRECTIONS, PALETTES, SHAPES, TYPOGRAPHY  # noqa: E402
 from build_deck import chrome_binary  # noqa: E402
 from cdp_validate import _stop_browser  # noqa: E402
-import oil_ppt  # noqa: E402
+import tta_ppt  # noqa: E402
 
 
 class VisualCatalogAndOverviewTests(unittest.TestCase):
@@ -51,10 +51,10 @@ class VisualCatalogAndOverviewTests(unittest.TestCase):
             contents = output.read_text(encoding="utf-8")
             self.assertEqual(len(starters), 24)
             self.assertEqual(contents.count("assets/starters/"), 24)
-            self.assertIn("Generic .oil-* primitives", contents)
-            self.assertIn("oil-panel", contents)
+            self.assertIn("Generic .tta-* primitives", contents)
+            self.assertIn("tta-panel", contents)
             self.assertIn("Composition families", contents)
-            self.assertIn("oil-relationship", contents)
+            self.assertIn("tta-relationship", contents)
             for sample in ("grid-fade", "grid-wide", "soft-spotlight", "block-field", "media-owned", "grid-full", "plain", "DOTS", "RING", "TRIANGLE", "SLASH", "NATURAL", "MUTED", "MONO", "CENTER", "INPUT"):
                 self.assertIn(sample, contents)
             self.assertNotRegex(contents, r"(?:https?:)?//")
@@ -64,7 +64,7 @@ class VisualCatalogAndOverviewTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             theme = Path(directory) / "theme.html"
             starter = Path(directory) / "starter.html"
-            command = [sys.executable, str(SCRIPTS / "oil_ppt.py")]
+            command = [sys.executable, str(SCRIPTS / "tta_ppt.py")]
             for args in (("theme", "list", "--compact"), ("starter", "list", "--compact"), ("theme", "catalog", "--output", str(theme), "--compact"), ("starter", "catalog", "--output", str(starter), "--compact")):
                 result = subprocess.run([*command, *args], cwd=ROOT.parent, check=True, text=True, capture_output=True)
                 self.assertIn('"ok":true', result.stdout)
@@ -73,9 +73,9 @@ class VisualCatalogAndOverviewTests(unittest.TestCase):
 
     def test_cli_catalog_defaults_are_user_home_artifacts(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            command = [sys.executable, str(SCRIPTS / "oil_ppt.py")]
+            command = [sys.executable, str(SCRIPTS / "tta_ppt.py")]
             environment = {**os.environ, "HOME": directory}
-            for args, filename in (("theme", "oil-ppt-theme-catalog.html"), ("starter", "oil-ppt-starter-catalog.html")):
+            for args, filename in (("theme", "tta-ppt-theme-catalog.html"), ("starter", "tta-ppt-starter-catalog.html")):
                 subprocess.run([*command, args, "catalog", "--compact"], cwd=ROOT.parent, env=environment, check=True, text=True, capture_output=True)
                 self.assertTrue((Path(directory) / filename).is_file())
 
@@ -95,12 +95,12 @@ class VisualCatalogAndOverviewTests(unittest.TestCase):
         self.assertIn(".deck-overview", css)
         with tempfile.TemporaryDirectory() as directory:
             project = init_project(Path(directory) / "deck", "Overview")
-            oil_ppt.slide_add(project, "one", "One", "statement", None)
-            oil_ppt.slide_add(project, "two", "Two", "comparison", None)
+            tta_ppt.slide_add(project, "one", "One", "statement", None)
+            tta_ppt.slide_add(project, "two", "Two", "comparison", None)
             before = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in (project / "slides").glob("*.html")}
             preview = render_preview(project)
             rendered = preview.read_text(encoding="utf-8")
-            self.assertEqual(rendered.count('<section class="oil-slide'), 2)
+            self.assertEqual(rendered.count('<section class="tta-slide'), 2)
             self.assertEqual(rendered.count('<button class="deck-overview-toggle"'), 1)
             self.assertEqual(before, {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in (project / "slides").glob("*.html")})
 
@@ -108,8 +108,8 @@ class VisualCatalogAndOverviewTests(unittest.TestCase):
     def test_overview_uses_inert_and_traps_tab_in_its_dialog(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             project = init_project(Path(directory) / "deck", "Overview focus")
-            oil_ppt.slide_add(project, "one", "One", "statement", None)
-            oil_ppt.slide_add(project, "two", "Two", "comparison", None)
+            tta_ppt.slide_add(project, "one", "One", "statement", None)
+            tta_ppt.slide_add(project, "two", "Two", "comparison", None)
             first = project / "slides" / "one.html"
             first.write_text(first.read_text(encoding="utf-8").replace('<div class="slide-safe">', '<div class="slide-safe"><input aria-label="editable test">', 1), encoding="utf-8")
             preview = render_preview(project)
@@ -123,7 +123,7 @@ class VisualCatalogAndOverviewTests(unittest.TestCase):
                   const dialog = document.querySelector('[data-deck-overview]');
                   const close = document.querySelector('[data-deck-overview-close]');
                   const stage = document.querySelector('.deck-stage');
-                  const slides = [...document.querySelectorAll('.oil-slide')];
+                  const slides = [...document.querySelectorAll('.tta-slide')];
                   toggle.click(); await nextFrame();
                   const hits = [...document.querySelectorAll('[data-deck-overview-slide]')];
                   const focusable = [...document.querySelectorAll('button,input,textarea,select,[contenteditable]')]
@@ -138,7 +138,7 @@ class VisualCatalogAndOverviewTests(unittest.TestCase):
                   close.click(); await nextFrame();
                   const input = document.querySelector('input'); input.focus();
                   const letter = new KeyboardEvent('keydown', {key:'o', bubbles:true, cancelable:true}); input.dispatchEvent(letter);
-                  return {forwardTrapped, backwardTrapped, current, openInert, focusable, restored: slides.every(slide => !slide.inert && !slide.hasAttribute('inert')) && !toggle.inert && [...stage.querySelectorAll(':scope > .oil-slide')].length === slides.length, editableUntouched: !letter.defaultPrevented && dialog.hidden};
+                  return {forwardTrapped, backwardTrapped, current, openInert, focusable, restored: slides.every(slide => !slide.inert && !slide.hasAttribute('inert')) && !toggle.inert && [...stage.querySelectorAll(':scope > .tta-slide')].length === slides.length, editableUntouched: !letter.defaultPrevented && dialog.hidden};
                 })()'''})
                 value = result["result"].get("value")
                 self.assertEqual(value, {"forwardTrapped": True, "backwardTrapped": True, "current": 1, "openInert": True, "focusable": ["close", "hit", "hit"], "restored": True, "editableUntouched": True})
