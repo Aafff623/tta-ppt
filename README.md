@@ -12,6 +12,8 @@
 
 tta-ppt 是一个给 Agent 使用的 PPT Skill。我们可以给它一个主题、一份文档或一组材料，它会直接创作可以全屏播放、离线打开的 16:9 HTML 演示文稿。
 
+当前公开版本 **0.0.1**：第一轮现场样张收束。章节开场号、强调空距、过程列短横线、每模块配图，见 `references/components.md` 的「0.0.1 版式纪律」。
+
 上面的十五张页面来自四套真实演示，分别使用黄色、钴蓝、苔绿和陶土色。它们共享同一套设计系统，但素材、密度和页面结构会跟着内容改变。
 
 每张页面都是独立、可单独打开的 HTML 源文件。Agent 一次只创作或修改一页；tta-ppt 提供成熟组件、全局设计 token、真实浏览器检查和最终单文件构建。最后只交付一个 `演示文稿.html`。
@@ -59,7 +61,7 @@ tta-ppt 把大任务拆成一个局部循环：
 **方式一 · 执行命令**
 
 ```bash
-npx skills add threetwoa/tta-ppt
+npx skills add Aafff623/tta-ppt
 ```
 
 **方式二 · 直接交给 Agent**
@@ -67,7 +69,7 @@ npx skills add threetwoa/tta-ppt
 把下面这句话发给 Agent，让它完成安装：
 
 ```text
-请安装这个 Skill：https://github.com/threetwoa/tta-ppt
+请安装这个 Skill：https://github.com/Aafff623/tta-ppt
 ```
 
 安装完成后，调用名是 `tta-ppt`：
@@ -79,6 +81,20 @@ npx skills add threetwoa/tta-ppt
 新建演示时，我们可以选择通过对话一起整理大纲，或根据已有材料直接生成第一版。
 
 适合产品介绍、设计方案、案例展示、教程、研究结论和项目汇报。它更适合有明确观点、需要现场讲述的内容，不会把长文机械切成几十张信息密集的页面。
+
+<details>
+<summary><strong>0.0.1 版式纪律</strong></summary>
+
+- `.tta-folio` 是章节开场号，不是连续页码；开场页后面至少一页内容。
+- 主副标题：`.tta-lede` 整句斜体，使用强调色。
+- 斜体、粗体强调、下划线、波浪线、高亮、非黑强调色，左右都留空距。
+- 四步总览用每列短横线、引用句和底注，不用贯穿全宽的色线。
+- 一套演示的 accent 必须同属一色相。
+- 文案针对具体汇报场合，不是组件目录。每个内容模块至少一张图。
+
+完整条文在 `references/components.md`。
+
+</details>
 
 <details>
 <summary><strong>维护与本地检查</strong></summary>
@@ -99,5 +115,5 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 
 1. 删除旧安装：`rm -rf ~/.codex/skills/oil-* ~/.claude/skills/oil-*`
 2. 删除旧配置：`rm -rf ~/.oil-cover ~/.config/oil-motion`（按需备份 API key）
-3. 重新安装：`git clone https://github.com/threetwoa/tta-ppt.git ...`
+3. 重新安装：`git clone https://github.com/Aafff623/tta-ppt.git ...`
 4. 重新写入 API key 到新配置路径（`~/.config/tta-cover/`、`~/.config/tta-motion/`）

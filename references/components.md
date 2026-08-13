@@ -10,11 +10,12 @@
 4. 构图家族
 5. 字号与文字节奏
 6. 布局和表面组件
-7. 背景与局部装饰
-8. 流程、关系和数据
-9. 媒体与证据
-10. 页面局部 CSS
-11. 页面完成检查
+7. 0.0.1 版式纪律
+8. 背景与局部装饰
+9. 流程、关系和数据
+10. 媒体与证据
+11. 页面局部 CSS
+12. 页面完成检查
 
 ## 设计执行顺序
 
@@ -39,7 +40,7 @@ starter → 组合组件 → 修改局部 DOM/CSS → 完全自定义页面
 
 每页只有三级，从强到弱：
 
-- **判断层**：标题或页面唯一结论。最大字号，一页一处。
+- **判断层**：标题或页面唯一结论。最大字号，一页一处。标题写成观众能同意或反对的判断句，不用「市场分析」「项目背景」这类目录词。
 - **关系层**：主构图本身——对照轴、轨道、媒体、图表或主表面。占页面最大面积。
 - **支撑层**：注释、来源、图注和辅助说明。小一级字号，`--ink-2` 或 `--ink-3`。
 
@@ -117,7 +118,7 @@ var(--tta-gap-lg)  /* 56px，标题区与主关系区之间、主辅分栏之间
 | --- | --- | --- | --- |
 | 聚焦 | 一个判断最重要 | statement、quote-focus、metric-spotlight、step-focus、section、ending | 单点居中；一句主张加一段支撑，不为了填满增加三张小卡 |
 | 对照 | 两者差异或取舍 | comparison、bleed-split | 中轴两侧，只有一侧使用色调面；每侧标题加一段或三条内短列表，不继续嵌套多层面板 |
-| 顺序 | 连续动作或循环 | sequence（2–4 步）、process-rail（4 阶段总览）、cycle（循环） | 轨道本身就是构图；节点只承担编号或时间、标题和一句说明，每一步不写成小文档 |
+| 顺序 | 连续动作或循环 | sequence（2–4 步）、process-rail（4 阶段总览）、cycle（循环） | 每列短横线、引用句和底注；不要用一根贯穿全宽的色线穿过列间空白。节点只承担编号或时间、标题和一句说明 |
 | 主次 | 一主多辅 | feature-grid、editorial-feature、problem-canvas | 主单元占约一半面积；辅助项用 hairline 列表，不用等权小卡 |
 | 关系 | 多路输入汇聚或对象关系 | converge、relationship-map、hierarchy-tree | 中心或终点是唯一结论；连线表达关系，不把因果改写成卡片列表 |
 | 证据 | 截图或材料支撑判断 | title-media、evidence、annotated-showcase、browser-showcase、media-collage | 媒体占至少一半面积；注释不超过三条，不用装饰图替代真实证据 |
@@ -199,7 +200,7 @@ var(--tta-gap-lg)
 </header>
 ```
 
-- `.tta-lede`：标题下引导段，最多两行。
+- `.tta-lede`：主标题下的副标题。整句斜体，使用强调色（默认 `--accent-warm`），最多两行。
 - `.tta-rule`：聚焦页使用的强调短尺，跟在主张之后，一页最多一处。
 
 ### 表面
@@ -228,6 +229,48 @@ var(--tta-gap-lg)
 
 浅色比较或特征卡之后不追加通栏深色结论条。将材料已经支持的结论放进标题、重点单元，或放进 hairline 分隔后的共享说明。不要将轻盈页面截断成“卡片 + 页脚通知”。
 
+### 编辑信号零件（可选）
+
+这些 class 是单页零件，不是默认皮肤。需要时从现有 starter 改 DOM 接上；不要每页都开。
+
+- `.tta-folio`：章节开场号，不是连续幻灯片序号。只写在章节开场页，大号淡化、压在标题后面；编号放在 `.tta-slide` 下并加 `data-layer="back"`，不要插在标题流里当一行小字。开场页只放一句判断和必要引导。**开场页后面至少再做一页把该章内容铺开**（对照、引用、步骤、表或切开的卡片）。下一章的 `02` 不得紧挨着 `01`。一套 8–12 页里，章节开场通常 4–5 个，其余是内容页。
+- `.tta-chapters`：顶栏章节导航。当前项写 `aria-current="page"`，其余保持灰色。导航是示意，不要做成需要脚本的真链。
+- `.tta-claim-rail`：左侧大判断、右侧错落要点。右侧用 `.tta-notes` 细横线，不用圆点列表。强调词包在 `.tta-mark` 里，不要整句上色。不要把提示句写成页眉。
+- `.tta-rule-over`：粗线压在文字块上方。一页最多一处；不要和竖色轨同时抢。
+- `.tta-quote[data-rail="warm"]`：小暖色竖轨加粗体判断句。`.tta-quote[data-rail="none"]` 去掉默认左轨，留给横线压字。`.tta-claim-line` 是更短的色轨判断句。
+- `.tta-copy-card`：有色矩形（默认 `--accent-fill`，不要用 `data-tone="soft"` 洗成近白）。文案沉在卡内左下，右上淡圆环用 `data-motif="ring"`。圆环要用和底色分开的辅助色（更深的 `--accent-warm` 或浅色内圈），不要和浅紫底糊成一块。要切开 16:9 时，把卡片放在 `.tta-slide` 下：`data-split="band"` 占下半场，`data-split="stage"` 从顶栏以下铺满。不要把卡片塞进标题下面的剩余空隙。文字挤时先加内边距和分栏间距，不要把标题和三列检查项塞进同一窄格。
+- `.tta-cut-cell`：梯形/切角分区。两格时加 `data-cols="2"`，左右切开剩余舞台；每格只放 icon、标题和一句说明。
+
+`statement` 示范 folio，`editorial-feature` 示范顶栏与文案卡，`quote-focus` 示范横线压字，`problem-canvas` 示范强调词。它们仍然属于原来的构图家族。
+
+## 0.0.1 版式纪律
+
+第一轮现场样张收束后的硬规则。和上面的组件说明冲突时，以本节为准。
+
+### 章节节奏
+
+`.tta-folio` 是章节开场号，不是连续页码。`01` 开场后面至少一页把该章内容铺开，再进入 `02`。不要让大号 `01`、`02`、`03` 连着各占一页。
+
+### 主副标题
+
+`h1` + `.tta-lede` 出现时，副标题整句斜体，并用强调色。不要把副标题写成灰色正文字。
+
+### 强调空距
+
+斜体、粗体强调、下划线、波浪线、高亮、非黑强调色，左右都留空距。用 `.tta-em`、`.tta-highlight`、`.tta-mark`、`.tta-wave`，不要手搓贴死相邻字。`.tta-wave` 的浪线必须能看清。
+
+### 过程列
+
+四步总览不要用一根贯穿全宽、穿过列间空白的色线。每列用短横线（`.tta-rule-over` 只拉列宽）、引用句、底下说明；需要时再在列下配图。`.tta-track` 默认不断全宽线；旧式连线才写 `data-connect="line"`。
+
+### 配色
+
+一套演示的 accent 与 accent-warm 必须同属一色相。`dusty-plum` 的暖色是深紫，不是陶土棕。不要一页紫、一页棕。
+
+### 内容与图
+
+不要做组件目录 demo。要有具体汇报场合；页眉只留业务判断，不要写提示句。每个内容模块至少一张图。照片只用无水印、足够清晰的来源（Pexels / Unsplash 原图）；概念角色走 tta-visual 的火柴人与暖黄边牧。
+
 ## 背景与局部装饰
 
 ### 页面背景
@@ -237,6 +280,7 @@ var(--tta-gap-lg)
 - `data-bg="grid-fade"`：默认局部网格。
 - `data-bg="grid-wide"`：系统图和关系图的宽网格。
 - `data-bg="grid-full"`：明确需要统一坐标场时使用，不是默认值。
+- `data-bg="grid-cell"`：可选的浅色大方格底纹，低对比、铺满舞台；只在当前页需要坐标纸质感时使用，**不要**把它改成全站默认，也不要替换 `grid-fade`。
 - `data-bg="soft-spotlight|block-field"`：有意选择的柔和背景。
 - `data-bg="media-owned"`：媒体接管一侧或整页。
 - `data-bg="plain"`：明确需要纯净底色。
@@ -273,9 +317,19 @@ var(--tta-gap-lg)
 
 ### 流程
 
-`.tta-timeline` 或 sequence starter 适合 2–4 个连续动作。`process-rail` 是四阶段总览：每个节点只承担编号或时间、标题和一句说明；共享规则放在轨道之外，只出现一次。
+`.tta-timeline` 或 sequence starter 适合 2–4 个连续动作。`process-rail` 是四阶段总览：每列短横线、引用句和底注，不要贯穿全宽的色线；每个节点只承担编号或时间、标题和一句说明。共享规则放在轨道之外，只出现一次。需要不改 starter 结构时，也可以使用 `.tta-track`。
 
 路线不是卡片墙。位置、连线、留白和一处强调已经可以表达顺序。
+
+### 系统闸门零件（可选）
+
+同样只在当前页需要时使用，不要当成技术页默认皮肤。
+
+- `.tta-geo`、`.tta-geo-sq`、`.tta-geo-ring`：圆与方几何。方用 `--accent-warm`，圈用 `--ink` 描边。轻微位移写 `data-motion="nudge"`，页面局部 CSS 即可；不要接 tta-motion 视频。装饰放在 `.tta-slide` 下并标记 `data-decoration`。
+- `.tta-table[data-style="construct"]`：细黑框表。左列是色块标签，焦点行写 `data-focus="true"`。不要把每一行都做成色块。
+- `.tta-gate`：四模块横排。三栏「不做」加一栏 `data-hit="true"`「只做」；每栏上小标、中大字、下短说明。
+- `.tta-stagger`：三张并排但位置错开的卡。每张只放标题和一句说明。
+- `.tta-chart`：少柱、有焦点柱，焦点写 `data-focus="true"`。不要引入新图表库。
 
 ### 关系
 
@@ -284,11 +338,11 @@ var(--tta-gap-lg)
 ### 数据
 
 - `.tta-metric`、`.tta-metric-value`、`.tta-metric-label`：单个指标；指标本身不需要面板包裹，直接排在版面上更轻。
-- `.tta-chart`、`.tta-chart-bar`：简单柱状关系。
-- `.tta-table`：紧凑表格。
-- `.tta-quote`：引文和可选 `<cite>`。
+- `.tta-chart`、`.tta-chart-bar`：简单柱状关系。少柱，焦点柱使用 `data-focus="true"`。
+- `.tta-table`：紧凑表格。需要左列色块标签和一行焦点时，使用 `data-style="construct"`。
+- `.tta-quote`：引文和可选 `<cite>`。竖色轨用 `data-rail="warm"`，横线压字时用 `data-rail="none"` 并搭配 `.tta-rule-over`。
 - `.tta-code`：代码面板。
-- `.tta-highlight`：短行内标记。
+- `.tta-highlight`：短行内高亮。主副标题（`h1` + `.tta-lede`）：副标题整句斜体，并用强调色（如 `--accent-warm`）。斜体、粗体强调、下划线、波浪线、高亮、非黑强调色都要左右留空距；`.tta-em`、`.tta-highlight`、`.tta-mark`、`.tta-wave` 已带这段空距。`.tta-wave` 不要做成几乎看不见的细线。同一页不要三种强调一起抢。不要把 demo 口吻的提示句写成页眉。
 
 图表必须使用真实数值和可见来源。需要坐标轴、刻度和复杂标注时，直接使用 HTML/CSS 或内联 SVG。
 

@@ -37,7 +37,18 @@ scripts/tta-ppt init <项目>
 scripts/tta-ppt status <项目> --json
 ```
 
-3. 只处理返回的顶层 `next`。完成该动作后执行其中的 `rerun`、`command_on_confirm`、`command_when_ready` 或 `command`，再读取新的状态。
+3. 新建或改主题时，先生成并打开 theme catalog 与 starter catalog 样张，看过后再 `theme set`。不要凭记忆选 direction 或 palette，也不要另写渲染器：
+
+```text
+scripts/tta-ppt theme catalog [--output <离线HTML路径>]
+scripts/tta-ppt starter catalog [--output <离线HTML路径>]
+scripts/tta-ppt theme list --json
+scripts/tta-ppt theme set <项目> --direction <方向> [--palette <名称>] [--typography <名称>] [--shape <名称>]
+```
+
+打开 catalog 命令返回的 `artifact`。未指定 `--output` 时，默认写到用户主目录的 `tta-ppt-theme-catalog.html` 和 `tta-ppt-starter-catalog.html`。
+
+4. 只处理返回的顶层 `next`。完成该动作后执行其中的 `rerun`、`command_on_confirm`、`command_when_ready` 或 `command`，再读取新的状态。
 
 ### 续做或修改现有演示
 
@@ -70,7 +81,7 @@ scripts/tta-ppt status <项目> --json --intent edit --slide <页码或ID>
 - `ask_user_to_confirm_preview`：展示 `next.artifact` 并停止。用户确认后原样执行 `next.command_on_confirm`；用户提出页面反馈时使用 `status <项目> --json --intent edit --slide <页码或ID>`。
 - `author_slides`：依据 `next.brief` 逐页创作或调整。每次只读写一张 `slides/*.html`；完成一张后重新运行 `status`。
 - `complete`：停止，演示已经完成。
-- `edit_outline`：只编辑 `next.path`，完成后执行 `next.rerun`。
+- `edit_outline`：只编辑 `next.path`。大纲若列出页面标题，每条必须是观点/判断句，不能用「市场分析」「项目背景」这类目录词。完成后执行 `next.rerun`。
 - `edit_slide`：只编辑 `next.path`，依据 `next.issues` 修复真实 HTML，完成后执行 `next.rerun`。
 - `fix_media`：只处理 `next.path`、`next.issues` 和项目内相关素材，完成后执行 `next.rerun`。
 - `run_command`：原样执行 `next.command`。
@@ -82,7 +93,7 @@ scripts/tta-ppt status <项目> --json --intent edit --slide <页码或ID>
 
 第一次进入 `author_slides` 时完整读取 `references/components.md`。它是视觉层级、版式节奏、构图家族、网格、字号、纵向占满、分栏、表面纹理和媒体组件的唯一设计规范；主 Skill 不重复这些数值和 API。
 
-查看 24 个真实独立 starter 的紧凑目录，只在当前页面需要时读取一个具体 starter：
+先打开 starter catalog 样张，再按当前页关系选择 starter。查看 24 个真实独立 starter 的紧凑目录，只在当前页面需要时读取一个具体 starter：
 
 ```text
 scripts/tta-ppt starter list --json
@@ -96,7 +107,7 @@ scripts/tta-ppt starter catalog [--output <离线HTML路径>]
 scripts/tta-ppt slide add <项目> <页面ID> --title "<标题>" [--starter <名称>] [--after <页面ID>]
 ```
 
-`页面ID` 只使用小写字母、数字和连字符。命令会返回真实页面路径；只编辑该文件。需要调整页面时使用：
+`--title` 填写该页判断句，不要填「市场分析」这类目录词。`页面ID` 只使用小写字母、数字和连字符。命令会返回真实页面路径；只编辑该文件。需要调整页面时使用：
 
 ```text
 scripts/tta-ppt slide duplicate <项目> <原页面ID> <新页面ID> [--title "<标题>"]
@@ -107,7 +118,10 @@ scripts/tta-ppt slide remove <项目> <页面ID>
 完成一张页面必须同时满足：
 
 - 已替换 starter 的全部示例文案、数值、来源和占位视觉。
-- 页面只有一个主要判断，构图服务该判断，而不是先生成卡片再填内容。
+- 页面只有一个主要判断；标题本身就是该判断，不是「市场分析」这类目录词。构图服务该判断，而不是先生成卡片再填内容。
+- 若使用 `.tta-folio` 章节号：该页只做开场；下一页必须展开该章内容。不要让 01、02、03 连着各占一页。
+- 主副标题结构里，`.tta-lede` 用斜体和强调色。斜体、粗体强调、下划线、波浪线、高亮或非黑强调色，左右都留空距；用 `.tta-em`、`.tta-highlight`、`.tta-mark`、`.tta-wave`，不要手搓贴死相邻字。
+- 文案针对具体汇报场合，不是组件目录。不要把提示句写进页眉。每个内容模块至少一张图。
 - 真实截图、数据、引文和界面保持保真；概念视觉不能伪装成事实证据。
 - 页面不依赖自定义 JavaScript、远程资源、绝对本地路径或跨页全局 CSS。
 - 运行 `status` 后没有该页的阻塞问题。
@@ -147,11 +161,12 @@ scripts/tta-ppt slide remove <项目> <页面ID>
 
 ## 主题与交付
 
-全局配色、字体和圆角通过主题命令调整，不逐页复制主题色：
+全局配色、字体和圆角通过主题命令调整，不逐页复制主题色。先生成并打开 catalog 样张，再 `theme set`：
 
 ```text
-scripts/tta-ppt theme list --json
 scripts/tta-ppt theme catalog [--output <离线HTML路径>]
+scripts/tta-ppt starter catalog [--output <离线HTML路径>]
+scripts/tta-ppt theme list --json
 scripts/tta-ppt theme set <项目> --direction <方向> [--palette <名称>] [--typography <名称>] [--shape <名称>]
 ```
 

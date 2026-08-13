@@ -1,4 +1,4 @@
 interface:
   display_name: "tta-ppt"
-  short_description: "搭配 tta-tone 逐页创作、精修和构建 HTML 演示"
+  short_description: "搭配 tta-tone 逐页创作 16:9 HTML 演示，遵守章节开场与强调空距"
   default_prompt: "同时使用 $tta-ppt 和 $tta-tone，根据我提供的主题或材料，严格按照 status 返回的 next 逐页创建一份 16:9 HTML 演示文稿。"
