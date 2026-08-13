@@ -678,6 +678,22 @@ def style_advice(
                 "rule": "thin-notebook-coverage",
                 "message": "整套还没有覆盖荧光笔、旁注、三线表、机制手绘中的三类。内容页补齐，不要把四种堆在同一页。",
             })
+    theme = deck.get("theme") if isinstance(deck.get("theme"), dict) else {}
+    from fonts import serif_pack_ready
+
+    if theme.get("direction") == "press-folio" or theme.get("typography") == "editorial":
+        if not serif_pack_ready(project):
+            result.append({
+                "slide": "*",
+                "rule": "missing-serif-pack",
+                "message": "当前主题使用刊头衬线，但环境里还没有 Noto Serif SC。先问用户是否安装 OFL 字体包；同意后运行 fonts install --yes --project <项目>。未授权时继续用系统宋体，不阻塞预览。",
+            })
+    if theme.get("direction") == "press-folio" and slides and not any("tta-mast" in item.section for item in slides):
+        result.append({
+            "slide": "*",
+            "rule": "missing-press-mast",
+            "message": "刊头简报方向还没有通栏刊头。开场、对照或收尾页加上 .tta-mast，或从 press-folio starter 复制。",
+        })
     return result
 
 

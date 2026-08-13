@@ -66,7 +66,9 @@ tta-ppt 模型负责演示表达：受众与场景、叙事、页面数量、页
 5. 对高风险变更验证 source hash，证明预览与构建没有改写页面。
 6. 保持单一、清楚的创作路径，删除重复分支和重复说明。
 
-方向是语义简报与 deck-level preset，只推荐 palette、typography、shape，不增加页面 schema 或渲染分支。starter 是一次性复制的独立 HTML。背景、媒体、表面 craft 和关系节点只提供 CSS/HTML 原语，不登记 page schema、模板 registry、renderer branch 或兼容迁移。`style_advice` 只从真实页面给出保守、非阻塞的构图提示，绝不进入质量门禁、修复逻辑或工作流下一步；三个及以上装饰表面才提示，单个或两个有意装饰不提示。
+方向是语义简报与 deck-level preset，只推荐 palette、typography、shape，不增加页面 schema 或渲染分支。`press-folio` 与 `editorial-story` 可以共用同一组 token；差别写在 starter 和 `style_advice`，不要为方向再开一套 renderer。starter 是一次性复制的独立 HTML。背景、媒体、表面 craft 和关系节点只提供 CSS/HTML 原语，不登记 page schema、模板 registry、renderer branch 或兼容迁移。`style_advice` 只从真实页面给出保守、非阻塞的构图提示，绝不进入质量门禁、修复逻辑或工作流下一步；三个及以上装饰表面才提示，单个或两个有意装饰不提示。
+
+可选字体包只内嵌清单、OFL 和安装步骤。woff2 下载到用户目录 `~/.tta-ppt/fonts`，必须先问用户再带 `--yes`。不要把字体二进制提交进 Skill 树，也不要静默联网。
 
 ## 合并门槛
 

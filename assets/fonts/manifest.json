@@ -1,0 +1,31 @@
+{
+  "schema_version": "tta-ppt.fonts/v1",
+  "pack": "noto-serif-sc",
+  "version": "5.2.8",
+  "license": "OFL-1.1",
+  "license_file": "OFL.txt",
+  "family": "Noto Serif SC",
+  "source": "Fontsource chinese-simplified subset of Noto Serif SC",
+  "homepage": "https://github.com/notofonts/noto-cjk",
+  "note": "Binaries stay out of the skill tree. Ask the user, then download into ~/.tta-ppt/fonts after --yes.",
+  "files": [
+    {
+      "id": "noto-serif-sc-400",
+      "filename": "NotoSerifSC-400.woff2",
+      "font_family": "Noto Serif SC",
+      "font_weight": 400,
+      "url": "https://cdn.jsdelivr.net/fontsource/fonts/noto-serif-sc@5.2.8/chinese-simplified-400-normal.woff2",
+      "sha256": "8253fcd74e0ca536148c1ebb6719f62d1a62a5c69951e92cc9e20e7c73b578a9",
+      "size": 1508300
+    },
+    {
+      "id": "noto-serif-sc-600",
+      "filename": "NotoSerifSC-600.woff2",
+      "font_family": "Noto Serif SC",
+      "font_weight": 600,
+      "url": "https://cdn.jsdelivr.net/fontsource/fonts/noto-serif-sc@5.2.8/chinese-simplified-600-normal.woff2",
+      "sha256": "4c98b6d7494f70f93214d741b38135d382d1bc148bf00b95671d88b514268d21",
+      "size": 1527996
+    }
+  ]
+}

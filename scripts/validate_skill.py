@@ -2,6 +2,7 @@
 """Validate the public HTML-first tta-ppt package contract."""
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
@@ -39,6 +40,10 @@ REQUIRED_FILES = {
     "scripts/pptx_export.py",
     "scripts/package_manifest.py",
     "scripts/doctor.py",
+    "scripts/fonts.py",
+    "assets/fonts/manifest.json",
+    "assets/fonts/OFL.txt",
+    "assets/fonts/README.md",
     "assets/runtime/deck.css",
     "assets/runtime/deck.js",
     "assets/runtime/theme.css",
@@ -55,7 +60,7 @@ EXPECTED_PYTHON = {
     "html_urls.py", "media_assets.py", "outline.py", "package_manifest.py", "pptx_export.py",
     "preview_deck.py", "project.py", "slide_html.py",
     "state.py", "theme.py", "validate_skill.py", "workflow.py", "workflow_contract.py",
-    "tta_ppt.py",
+    "tta_ppt.py", "fonts.py",
 }
 
 
@@ -98,11 +103,11 @@ def validation_errors() -> list[str]:
         "blank", "statement", "title-media", "comparison", "sequence", "data", "evidence", "section", "ending",
         "problem-canvas", "converge", "process-rail", "feature-grid", "annotated-showcase", "browser-showcase",
         "editorial-feature", "relationship-map", "hierarchy-tree", "cycle", "metric-spotlight", "quote-focus",
-        "step-focus", "bleed-split", "media-collage",
+        "step-focus",         "bleed-split", "media-collage", "press-folio",
     }
     actual_starters = {path.stem for path in starter_files}
     if actual_starters != expected_starters:
-        errors.append("assets/starters must contain exactly the 24 public standalone starters")
+        errors.append("assets/starters must contain exactly the 25 public standalone starters")
     for path in starter_files:
         _validate_starter(path, errors)
 
@@ -128,8 +133,8 @@ def validation_errors() -> list[str]:
     asset_directories = {
         path.name for path in (ROOT / "assets").iterdir() if path.is_dir()
     }
-    if asset_directories != {"icons", "runtime", "starter", "starters"}:
-        errors.append("assets directories must be exactly icons, runtime, starter, and starters")
+    if asset_directories != {"icons", "runtime", "starter", "starters", "fonts"}:
+        errors.append("assets directories must be exactly icons, runtime, starter, starters, and fonts")
 
     runtime_text = "\n".join(
         path.read_text(encoding="utf-8")
@@ -166,7 +171,10 @@ def validation_errors() -> list[str]:
     if ".tta-main-fill" not in runtime_text:
         errors.append("runtime must expose the vertical-fill .tta-main-fill helper")
     for contract in (
-        'data-bg="grid-wide"', 'data-bg="soft-spotlight"', 'data-bg="block-field"', 'data-bg="media-owned"',
+        'data-bg="grid-wide"', 'data-bg="soft-spotlight"', 'data-bg="block-field"',         'data-bg="media-owned"',
+        'data-bg="dot-grid"',
+        '.tta-mast',
+        '.tta-hair-pair',
         '.tta-bleed', '.tta-relationship', '.tta-relationship-node', '.tta-relationship-link',
         'data-decor="dots"', 'data-motif="ring"', '.tta-shape-window', 'data-media-treatment="mono"',
     ):
@@ -176,13 +184,14 @@ def validation_errors() -> list[str]:
         errors.append("components.md must preserve the repeated-unit load and second-layer guidance")
     for contract in (
         "55%–70%", "浅色比较或特征卡", "垂直居中",
-        'data-decor="dots"',         "tta-main-fill", "tta-copy-center", "tta-marker", "0.0.2 笔记强调",
+        'data-decor="dots"',         "tta-main-fill", "tta-copy-center", "tta-marker", "0.0.2 笔记强调", "0.0.3 刊头简报", "tta-mast", "dot-grid",
     ):
         if contract not in components_text:
             errors.append(f"components.md must preserve the design contract: {contract}")
     for contract in (
         "tta-tone", "最短执行路径", "slide add <项目> <页面ID>",
         "进入正式预览的条件", "只执行 next", "内容页至少有一处笔记强调", "保留 starter 里的荧光笔",
+        "刊头简报", "fonts install --yes",
     ):
         if contract not in skill_text:
             errors.append(f"SKILL.md must preserve the workflow contract: {contract}")
@@ -195,11 +204,18 @@ def validation_errors() -> list[str]:
         "problem-canvas": "tta-ann",
         "data": 'data-style="rules"',
         "cycle": "tta-scribble",
+        "press-folio": "tta-mast",
     }
     for name, token in starter_seeds.items():
         source = (STARTERS / f"{name}.html").read_text(encoding="utf-8") if (STARTERS / f"{name}.html").is_file() else ""
         if token not in source:
             errors.append(f"{name} starter must seed notebook emphasis: {token}")
+    press_source = (STARTERS / "press-folio.html").read_text(encoding="utf-8") if (STARTERS / "press-folio.html").is_file() else ""
+    for token in ('data-bg="dot-grid"', "tta-hair-pair", "tta-mast-kicker", "tta-marker"):
+        if token not in press_source:
+            errors.append(f"press-folio starter must seed the editorial option: {token}")
+    if "tta-label" in press_source:
+        errors.append("press-folio starter must use mast instead of repeating tta-label")
     blank_source = (STARTERS / "blank.html").read_text(encoding="utf-8") if (STARTERS / "blank.html").is_file() else ""
     if "tta-marker" in blank_source or "tta-ann" in blank_source or "tta-scribble" in blank_source:
         errors.append("blank starter must stay unmarked so missing-notebook-mark remains testable")
@@ -214,9 +230,21 @@ def validation_errors() -> list[str]:
         if contract not in validator_text:
             errors.append(f"browser validator is missing the typography contract: {contract}")
     advice_text = (ROOT / "scripts" / "slide_html.py").read_text(encoding="utf-8")
-    for contract in ("missing-notebook-mark", "thin-notebook-coverage"):
+    for contract in ("missing-notebook-mark", "thin-notebook-coverage", "missing-serif-pack", "missing-press-mast"):
         if contract not in advice_text:
             errors.append(f"style advice must flag notebook emphasis: {contract}")
+    fonts_text = (ROOT / "scripts" / "fonts.py").read_text(encoding="utf-8") if (ROOT / "scripts" / "fonts.py").is_file() else ""
+    for contract in ("requires --yes", "OFL-1.1", "~/.tta-ppt/fonts", "Noto Serif SC"):
+        if contract not in fonts_text:
+            errors.append(f"fonts pack must preserve the consent contract: {contract}")
+    from fonts import pack_metadata_errors
+
+    try:
+        pack = json.loads((ROOT / "assets" / "fonts" / "manifest.json").read_text(encoding="utf-8")) if (ROOT / "assets" / "fonts" / "manifest.json").is_file() else {}
+    except json.JSONDecodeError:
+        pack = {}
+    for item in pack_metadata_errors(pack, ROOT / "assets" / "fonts" / "manifest.json"):
+        errors.append(item)
     valid_authoring = {
         "action": "author_slides",
         "brief": "brief",
@@ -238,8 +266,8 @@ def validation_errors() -> list[str]:
     starter_deck = ROOT / "assets" / "starter" / "deck.json"
     if starter_deck.is_file() and '"direction": "fresh-default"' not in starter_deck.read_text(encoding="utf-8"):
         errors.append("assets/starter/deck.json must declare the fresh-default direction")
-    if "24 个真实独立 starter" not in skill_text or "4 类构图" not in skill_text:
-        errors.append("SKILL.md must document the 24-starter, four-family visual workflow")
+    if "25 个真实独立 starter" not in skill_text or "4 类构图" not in skill_text:
+        errors.append("SKILL.md must document the 25-starter, four-family visual workflow")
     return errors
 
 

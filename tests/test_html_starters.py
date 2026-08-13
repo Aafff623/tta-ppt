@@ -26,7 +26,7 @@ NAMES = (
     "problem-canvas", "converge", "process-rail", "feature-grid",
     "annotated-showcase", "browser-showcase",
     "editorial-feature", "relationship-map", "hierarchy-tree", "cycle", "metric-spotlight", "quote-focus",
-    "step-focus", "bleed-split", "media-collage",
+    "step-focus", "bleed-split", "media-collage", "press-folio",
 )
 
 
@@ -97,7 +97,7 @@ class HtmlStarterTests(unittest.TestCase):
         css = RUNTIME_CSS.read_text(encoding="utf-8")
         for contract in (
             'data-bg="grid-fade"', 'data-bg="grid-wide"', 'data-bg="soft-spotlight"', 'data-bg="block-field"',
-            'data-bg="media-owned"', 'data-bg="grid-full"', 'data-bg="plain"', 'data-decor="dots"',
+            'data-bg="media-owned"', 'data-bg="grid-full"', 'data-bg="plain"', 'data-bg="dot-grid"', 'data-decor="dots"',
             'data-motif="ring"', 'data-motif="triangle"', 'data-motif="slash"', 'data-media-treatment="natural"',
             'data-media-treatment="muted"', 'data-media-treatment="mono"', 'data-overlay="left-fade"',
             'data-mask="soft-edges"',
@@ -120,6 +120,14 @@ class HtmlStarterTests(unittest.TestCase):
         self.assertIn('viewBox="0 0 1760 762"', source)
         self.assertEqual(source.count('class="connector"'), 4)
         self.assertNotIn(".s-__ID__ .l1", source)
+
+    def test_press_folio_starter_uses_mast_hair_and_dot_grid(self) -> None:
+        source = self.starter_text("press-folio")
+        self.assertIn('data-bg="dot-grid"', source)
+        self.assertIn("tta-mast", source)
+        self.assertIn("tta-hair-pair", source)
+        self.assertIn("tta-marker", source)
+        self.assertNotIn("tta-label", source)
 
     def test_starter_deck_contains_deck_level_metadata(self) -> None:
         data = json.loads((ROOT / "assets" / "starter" / "deck.json").read_text(encoding="utf-8"))

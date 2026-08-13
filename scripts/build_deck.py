@@ -28,8 +28,24 @@ def chrome_binary() -> str | None:
 def _data_uri(path: Path) -> str:
     if not path.is_file():
         raise SystemExit(f"Missing local asset: {path}")
-    mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+    suffix = path.suffix.lower()
+    if suffix == ".woff2":
+        mime = "font/woff2"
+    else:
+        mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
     return f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode('ascii')}"
+
+
+def _theme_url(url: str, project: Path) -> str:
+    if url.startswith(("data:", "#")):
+        return url
+    if re.match(r"(?:https?:|//|file:|/|[A-Za-z]:[\\/])", url, re.I):
+        raise SystemExit(f"unsupported theme asset URL: {url}")
+    resolved = (project / "runtime" / url).resolve()
+    assets = (project / "assets").resolve()
+    if assets not in resolved.parents:
+        raise SystemExit(f"theme asset must remain under assets/: {url}")
+    return _data_uri(resolved)
 
 
 def _asset_url(url: str, slide: Slide, project: Path) -> str:
@@ -71,7 +87,7 @@ def build_project(project_value: Path, *, browser: bool = False) -> Path:
     joined_sections = "\n".join(section for _, section in pieces)
     lang = html.escape(str(deck.get("lang") or "zh-CN"))
     click_nav = str(bool((deck.get("controls") or {}).get("click_navigation", False))).lower()
-    theme_css = project_theme_css(project, deck)
+    theme_css = rewrite_css_urls(project_theme_css(project, deck), lambda value: _theme_url(value, project))
     rendered = (
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1">'

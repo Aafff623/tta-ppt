@@ -54,7 +54,7 @@ TYPOGRAPHY = {
         "font-ui": 'Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
     },
     "editorial": {
-        "font-zh": '"Songti SC",STSong,"Noto Serif SC",SimSun,serif',
+        "font-zh": '"Noto Serif SC","Songti SC",STSong,SimSun,serif',
         "font-ui": 'Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
     },
     "technical": {
@@ -103,6 +103,12 @@ DIRECTIONS = {
         "principles": ["证据先行", "低饱和建立秩序", "结论留出讨论空间"],
         "recommended": {"palette": "quiet-moss", "typography": "clean", "shape": "crisp"},
     },
+    "press-folio": {
+        "label": "刊头简报",
+        "description": "用刊头、双发丝线和点阵底做杂志气质的简报页；token 仍走现有衬线组合，不改默认清新皮肤。",
+        "principles": ["刊头与标题分工，不要再重复 label", "标题区和对照正文用双发丝隔开", "点阵底按页选用，不要改成全站默认"],
+        "recommended": {"palette": "dusty-plum", "typography": "editorial", "shape": "soft"},
+    },
 }
 
 
@@ -148,9 +154,18 @@ def theme_css(deck: dict) -> str:
     return ":root{" + "".join(f"--{name}:{value};" for name, value in tokens.items()) + "}"
 
 
+def composed_theme_css(project: Path, deck: dict) -> str:
+    """Token sheet plus optional local @font-face. Direction still emits no extra CSS."""
+    from fonts import font_face_css
+
+    extra = font_face_css(project)
+    base = theme_css(deck)
+    return base + ("\n" + extra if extra else "")
+
+
 def project_theme_css(project: Path, deck: dict) -> str:
     path = project / "runtime" / "theme.css"
-    expected = theme_css(deck)
+    expected = composed_theme_css(project, deck)
     if not path.is_file():
         raise SystemExit(f"Project theme file is missing: {path}")
     actual = path.read_text(encoding="utf-8").strip()
@@ -166,7 +181,7 @@ def write_project_theme(project: Path, deck: dict) -> Path:
     temporary = Path(temporary_name)
     try:
         with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
-            stream.write(theme_css(deck) + "\n")
+            stream.write(composed_theme_css(project, deck) + "\n")
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(temporary, path)

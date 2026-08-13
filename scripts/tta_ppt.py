@@ -292,6 +292,10 @@ def parser() -> argparse.ArgumentParser:
     show = starter_sub.add_parser("show"); show.add_argument("name"); show.add_argument("--compact", action="store_true")
     doctor = sub.add_parser("doctor", help="run package integrity and HTML workflow checks")
     doctor.add_argument("--compact", action="store_true"); doctor.add_argument("--json", action="store_true")
+    fonts = sub.add_parser("fonts", help="detect or install the optional Noto Serif SC pack after user consent")
+    fonts_sub = fonts.add_subparsers(dest="fonts_command", required=True)
+    fonts_status = fonts_sub.add_parser("status"); fonts_status.add_argument("--project", type=Path); fonts_status.add_argument("--compact", action="store_true")
+    fonts_install = fonts_sub.add_parser("install"); fonts_install.add_argument("--yes", action="store_true"); fonts_install.add_argument("--project", type=Path); fonts_install.add_argument("--compact", action="store_true")
     return root
 
 
@@ -340,8 +344,20 @@ def main() -> None:
             current.update(DIRECTIONS[args.direction]["recommended"])
         current.update(updates)
         deck["theme"] = validate_theme(current)
+        from fonts import link_into_project
+
+        link_into_project(project)
         save_deck(project, deck)
         emit({"ok": True, "project": str(project), "theme": deck["theme"], "next": status_payload(project)["next"]}, compact); return
+    if args.command == "fonts":
+        import fonts as font_pack
+
+        if args.fonts_command == "status":
+            emit(font_pack.status(args.project), compact); return
+        if not args.yes:
+            emit(font_pack.install_plan(), compact)
+            raise SystemExit("fonts install requires --yes after the user authorizes the download.")
+        emit(font_pack.install(yes=True, project=args.project), compact); return
     if args.command == "check": emit(cmd_check(args.project), compact); return
     if args.command == "starter":
         if args.starter_command == "catalog":

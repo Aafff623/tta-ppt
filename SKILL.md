@@ -1,6 +1,6 @@
 ---
 name: tta-ppt
-description: 使用 tta-ppt 创建、修改、续做、检查和构建 16:9 HTML 演示文稿，并按需导出混合可编辑 PPTX。默认搭配 tta-tone；页面遵守章节开场，内容页使用荧光笔、旁注、三线表和机制手绘。适用于从主题、文档或材料新建演示，逐页精修现有项目，以及用户提到 PPT、幻灯片、演示文稿或汇报稿时。
+description: 使用 tta-ppt 创建、修改、续做、检查和构建 16:9 HTML 演示文稿，并按需导出混合可编辑 PPTX。默认搭配 tta-tone；页面遵守章节开场，内容页使用荧光笔、旁注、三线表和机制手绘。可选刊头简报方向（刊头、双发丝、点阵底）与授权后安装的 Noto Serif SC 字体包。适用于从主题、文档或材料新建演示，逐页精修现有项目，以及用户提到 PPT、幻灯片、演示文稿或汇报稿时。
 ---
 
 # tta-ppt
@@ -93,7 +93,7 @@ scripts/tta-ppt status <项目> --json --intent edit --slide <页码或ID>
 
 第一次进入 `author_slides` 时完整读取 `references/components.md`。它是视觉层级、版式节奏、构图家族、网格、字号、纵向占满、分栏、表面纹理和媒体组件的唯一设计规范；主 Skill 不重复这些数值和 API。
 
-先打开 starter catalog 样张，再按当前页关系选择 starter。查看 24 个真实独立 starter 的紧凑目录，只在当前页面需要时读取一个具体 starter：
+先打开 starter catalog 样张，再按当前页关系选择 starter。查看 25 个真实独立 starter 的紧凑目录，只在当前页面需要时读取一个具体 starter：
 
 ```text
 scripts/tta-ppt starter list --json
@@ -171,6 +171,17 @@ scripts/tta-ppt starter catalog [--output <离线HTML路径>]
 scripts/tta-ppt theme list --json
 scripts/tta-ppt theme set <项目> --direction <方向> [--palette <名称>] [--typography <名称>] [--shape <名称>]
 ```
+
+`press-folio`（刊头简报）是第六个方向，不是默认皮肤。它与 `editorial-story` 共用 dusty-plum + editorial + soft，差别在页面零件：通栏 `.tta-mast`、`.tta-hair-pair` 双发丝和按页选用的 `data-bg="dot-grid"`。对照或开场页优先复制 `press-folio` starter；收尾页把右标写成 `End`。不要把点阵底或刊头铺到整套默认页上。
+
+衬线标题依赖 Noto Serif SC。Skill 只内嵌清单和 OFL，不内嵌字体文件。若 `status` 出现 `missing-serif-pack`，先问用户是否安装刊头衬线包（OFL-1.1，约 3 MB，写入 `~/.tta-ppt/fonts`）。用户同意后再运行：
+
+```text
+scripts/tta-ppt fonts status [--project <项目>]
+scripts/tta-ppt fonts install --yes [--project <项目>]
+```
+
+没有 `--yes` 时只打印将要下载的文件，不联网。未授权或未安装时回退系统宋体，不阻塞预览。不要下载清单以外的字体。
 
 最终 HTML 固定为项目根目录的 `演示文稿.html`。只有用户明确需要 PowerPoint，并且正式预览已经确认后，才运行：
 

@@ -43,11 +43,12 @@ STARTER_GUIDANCE = {
     "step-focus": "展开总览中的一个关键行动，而不是缩小全部步骤。",
     "bleed-split": "让本地媒体拥有一侧舞台，文字保持清晰安全区。",
     "media-collage": "组织三项本地材料为主辅关系，而非平均相册。",
+    "press-folio": "刊头简报：通栏刊头、双发丝对照和点阵底。适合开场或对照页；不要改成默认皮肤。",
 }
 
 COMPOSITION_FAMILIES = {
     "focus": ("blank", "statement", "section", "ending", "metric-spotlight", "quote-focus", "step-focus"),
-    "comparison": ("comparison", "bleed-split"),
+    "comparison": ("comparison", "bleed-split", "press-folio"),
     "sequence": ("sequence", "process-rail", "cycle"),
     "hierarchy": ("feature-grid", "editorial-feature", "problem-canvas"),
     "relationship": ("converge", "relationship-map", "hierarchy-tree"),
@@ -141,12 +142,12 @@ def _component_examples() -> str:
             name=name,
             mark=media_owned_mark if name == "media-owned" else "",
         )
-        for name in ("grid-fade", "grid-wide", "soft-spotlight", "block-field", "media-owned", "grid-full", "plain")
+        for name in ("grid-fade", "grid-wide", "soft-spotlight", "block-field", "media-owned", "grid-full", "plain", "dot-grid")
     )
     cards = [
         ("layout", "tta-stack · tta-grid · tta-head · tta-notes · tta-surface", '<div class="component-demo"><div class="tta-grid" style="--grid-columns:3"><div class="tta-panel">A</div><div class="tta-panel">B</div><div class="tta-panel">C</div></div></div>'),
         ("content", "tta-panel · tta-metric · tta-quote · tta-label", demo),
-        ("backgrounds", "grid-fade (default) · grid-wide · soft-spotlight · block-field · media-owned · grid-full · plain", f'<div class="component-demo catalog-backgrounds">{backgrounds}</div>'),
+        ("backgrounds", "grid-fade (default) · grid-wide · soft-spotlight · block-field · media-owned · grid-full · plain · dot-grid", f'<div class="component-demo catalog-backgrounds">{backgrounds}</div>'),
         ("media treatments", "natural · muted · mono · overlays · masks · tta-bleed", '<div class="component-demo catalog-media"><div class="tta-media" data-media-treatment="natural"><div class="tta-media-placeholder">NATURAL</div></div><div class="tta-media" data-media-treatment="muted" data-overlay="accent-wash"><div class="tta-media-placeholder">MUTED</div></div><div class="tta-media" data-media-treatment="mono" data-mask="fade-bottom"><div class="tta-media-placeholder">MONO</div></div><div class="tta-bleed" data-side="right"><span>BLEED</span></div></div>'),
         ("data", "tta-timeline · tta-chart · tta-table · tta-connector", '<div class="component-demo"><div class="tta-chart"><i class="tta-chart-bar" style="--bar-level:42%"></i><i class="tta-chart-bar" style="--bar-level:72%" data-focus="true"></i><i class="tta-chart-bar" style="--bar-level:56%"></i></div></div>'),
         ("surface craft", "dots · ring · triangle · slash (one craft layer per surface)", '<div class="component-demo catalog-surfaces"><div class="tta-surface" data-decor="dots">DOTS</div><div class="tta-surface" data-motif="ring"><span class="tta-shape-window" aria-hidden="true"></span>RING</div><div class="tta-surface" data-motif="triangle">TRIANGLE</div><div class="tta-surface" data-motif="slash">SLASH</div></div>'),

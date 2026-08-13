@@ -37,7 +37,8 @@ def render_preview(project_value: Path, output: Path | None = None) -> Path:
     sections = "\n".join(rewrite_html_urls(item.section, _preview_url) for item in slides)
     title = html.escape(str(deck.get("title") or "tta-ppt"))
     controls = deck.get("controls") if isinstance(deck.get("controls"), dict) else {}
-    rendered = f'''<!doctype html><html lang="{html.escape(str(deck.get("lang") or "zh-CN"))}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{runtime_css}\n{project_theme_css(project, deck)}\n{local_css}</style></head><body data-click-nav="{str(bool(controls.get("click_navigation", False))).lower()}"><div class="deck-viewport"><div class="deck-stage-shell"><div class="deck-stage">{sections}</div></div></div>{deck_chrome(deck)}<script>{runtime_js}</script></body></html>\n'''
+    theme_css = rewrite_css_urls(project_theme_css(project, deck), _preview_url)
+    rendered = f'''<!doctype html><html lang="{html.escape(str(deck.get("lang") or "zh-CN"))}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{runtime_css}\n{theme_css}\n{local_css}</style></head><body data-click-nav="{str(bool(controls.get("click_navigation", False))).lower()}"><div class="deck-viewport"><div class="deck-stage-shell"><div class="deck-stage">{sections}</div></div></div>{deck_chrome(deck)}<script>{runtime_js}</script></body></html>\n'''
     descriptor, temporary_name = tempfile.mkstemp(prefix=".tta-ppt-preview-", suffix=".html", dir=project)
     temporary = Path(temporary_name)
     try:

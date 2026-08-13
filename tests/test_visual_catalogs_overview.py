@@ -36,7 +36,7 @@ class VisualCatalogAndOverviewTests(unittest.TestCase):
             self.assertEqual(len(PALETTES), 5)
             self.assertEqual(len(TYPOGRAPHY), 3)
             self.assertEqual(len(SHAPES), 3)
-            self.assertEqual(len(DIRECTIONS), 5)
+            self.assertEqual(len(DIRECTIONS), 6)
             for name in (*DIRECTIONS, *PALETTES, *TYPOGRAPHY, *SHAPES):
                 self.assertIn(name, contents)
             self.assertNotRegex(re.sub(r"https?://www\.w3\.org/2000/svg", "", contents), r"(?:https?:)?//")
@@ -50,8 +50,8 @@ class VisualCatalogAndOverviewTests(unittest.TestCase):
             output = Path(directory) / "starters.html"
             render_starter_catalog(output)
             contents = output.read_text(encoding="utf-8")
-            self.assertEqual(len(starters), 24)
-            self.assertEqual(contents.count("assets/starters/"), 24)
+            self.assertEqual(len(starters), 25)
+            self.assertEqual(contents.count("assets/starters/"), 25)
             self.assertIn("Generic .tta-* primitives", contents)
             self.assertIn("tta-panel", contents)
             self.assertIn("Composition families", contents)

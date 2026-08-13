@@ -18,14 +18,14 @@ from workflow import confirm_outline  # noqa: E402
 
 
 class AiryVisualSystemTests(unittest.TestCase):
-    def test_five_directions_keep_theme_css_bytes_stable(self) -> None:
+    def test_directions_keep_theme_css_bytes_stable(self) -> None:
         tokens = {"palette": "ink-slate", "typography": "technical", "shape": "crisp"}
         with_direction = {**tokens, "direction": "fresh-default"}
         self.assertEqual(theme_css({"theme": tokens}), theme_css({"theme": with_direction}))
         self.assertEqual(validate_theme(tokens)["direction"], "fresh-default")
         self.assertEqual(set(DIRECTIONS), {
             "fresh-default", "editorial-story", "technical-system",
-            "warm-friendly", "calm-research",
+            "warm-friendly", "calm-research", "press-folio",
         })
         for direction in DIRECTIONS.values():
             self.assertTrue(direction["label"] and direction["description"])
@@ -73,9 +73,9 @@ class AiryVisualSystemTests(unittest.TestCase):
             self.assertNotIn("style_advice", status["next"])
             self.assertEqual(tta_ppt.slide_check(project)["style_advice"], status["style_advice"])
 
-    def test_twenty_four_starters_have_guidance_families_and_copy_without_rewrite(self) -> None:
+    def test_starters_have_guidance_families_and_copy_without_rewrite(self) -> None:
         listing = tta_ppt.starter_list()
-        self.assertEqual(len(listing["starters"]), 24)
+        self.assertEqual(len(listing["starters"]), 25)
         self.assertEqual(set(listing["starters"]), set(listing["guidance"]))
         self.assertGreaterEqual(len(listing["composition_families"]), 4)
         self.assertEqual(set().union(*map(set, listing["composition_families"].values())), set(listing["starters"]))
@@ -83,7 +83,7 @@ class AiryVisualSystemTests(unittest.TestCase):
             project = init_project(Path(directory) / "deck", "Starters")
             for index, name in enumerate(listing["starters"], 1):
                 tta_ppt.slide_add(project, f"s{index}", name, name, None)
-            self.assertEqual(len(tta_ppt.slide_check(project)["slides"]), 24)
+            self.assertEqual(len(tta_ppt.slide_check(project)["slides"]), 25)
             confirm_outline(project)
 
     def test_four_up_rails_with_repeated_second_layers_receive_advice(self) -> None:
@@ -208,6 +208,10 @@ class AiryVisualSystemTests(unittest.TestCase):
         self.assertIn("font-style:italic}", css)
         self.assertIn('.tta-track[data-connect="line"]::before', css)
         self.assertIn(".tta-track::before{content:none}", css)
+        self.assertIn('.tta-slide[data-bg="dot-grid"]::before', css)
+        self.assertIn(".tta-mast{", css)
+        self.assertIn(".tta-slide:has(>.tta-mast) .slide-safe", css)
+        self.assertIn(".tta-slide h1,.tta-slide h2{font-weight:650}", css)
 
     def test_notebook_emphasis_parts_live_in_runtime(self) -> None:
         css = (ROOT / "assets" / "runtime" / "deck.css").read_text(encoding="utf-8")

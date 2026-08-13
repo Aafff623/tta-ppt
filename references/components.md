@@ -202,8 +202,27 @@ var(--tta-gap-lg)
 </header>
 ```
 
-- `.tta-lede`：主标题下的副标题。整句斜体，使用强调色（默认 `--accent-warm`），最多两行。
+通栏刊头和双发丝对照：
+
+```html
+<div class="tta-mast">
+  <span class="tta-mast-kicker">Brief / 场合</span>
+  <span class="tta-mast-end">Vol. 01</span>
+</div>
+<div class="tta-hair-pair">
+  <header class="tta-head" data-hair="under">…</header>
+  <div class="tta-split" data-rule="vert" data-hair="over">
+    <div><h2>左栏</h2><p>一句对照。</p></div>
+    <div><h2>右栏</h2><p>一句对照。</p></div>
+  </div>
+</div>
+```
+
+- `.tta-lede`：主标题下的副标题。整句斜体，字重略重于正文（runtime `500`），使用强调色（默认 `--accent-warm`），最多两行。
 - `.tta-rule`：聚焦页使用的强调短尺，跟在主张之后，一页最多一处。
+- `.tta-mast`：通栏刊头。左英文 kicker（`.tta-mast-kicker`），右斜体尾标（`.tta-mast-end`，收尾页写 `End`）。放在 `.tta-slide` 下，不要塞进标题流。一页最多一处；有刊头时不要再重复 `.tta-label`。
+- `.tta-hair-pair`：上块 `data-hair="under"`（下沿发丝）+ 下块 `data-hair="over"`（上沿发丝），中间留出一条空隙。用来分开标题区和对照正文，不要和 `.tta-rule` 粗尺叠用。
+- `.tta-split`：两栏对照。竖发丝写 `data-rule="vert"`。栏题加粗，说明用次级色。
 
 ### 表面
 
@@ -296,7 +315,7 @@ var(--tta-gap-lg)
 
 ### 主副标题
 
-`h1` + `.tta-lede` 出现时，副标题整句斜体，并用强调色。不要把副标题写成灰色正文字。
+`h1` + `.tta-lede` 出现时，副标题整句斜体，并用强调色。不要把副标题写成灰色正文字。标题使用当前主题的中文字重 `650`，不要退回浏览器默认的细字或假粗。需要刊头时用 `.tta-mast`，不要手写一套页眉。
 
 ### 强调空距
 
@@ -324,6 +343,16 @@ var(--tta-gap-lg)
 - 同一页不超过两种强调。黄、珊瑚红、蓝用来点短词，不要整段刷。
 - 选择器和 HTML 写法见上文「笔记强调零件」。常用 starter 已经带上对应结构；换文案时保留标记。
 
+## 0.0.3 刊头简报
+
+0.0.1 和 0.0.2 仍然有效。刊头、双发丝和点阵底是**可选方向**，不要改成默认清新皮肤。
+
+- 方向名：`press-folio`。推荐 token 与 `editorial-story` 相同（dusty-plum / editorial / soft），不另写一套 CSS 变量。
+- 开场或对照页复制 `press-folio` starter：`.tta-mast` + `.tta-hair-pair` + `data-bg="dot-grid"`。有刊头时不要再写 `.tta-label`。
+- 收尾页若用刊头，右标写 `End`，左标写 `Close` 或场合英文。
+- `comparison` 仍可只用双发丝、不用刊头；`statement` 仍是清新开场。
+- 衬线包是 OFL 的 Noto Serif SC 简体子集。未安装时回退宋体；安装必须先问用户，再 `fonts install --yes`。
+
 ## 背景与局部装饰
 
 ### 页面背景
@@ -334,6 +363,7 @@ var(--tta-gap-lg)
 - `data-bg="grid-wide"`：系统图和关系图的宽网格。
 - `data-bg="grid-full"`：明确需要统一坐标场时使用，不是默认值。
 - `data-bg="grid-cell"`：可选的浅色大方格底纹，低对比、铺满舞台；只在当前页需要坐标纸质感时使用，**不要**把它改成全站默认，也不要替换 `grid-fade`。
+- `data-bg="dot-grid"`：可选的点阵底，低对比、铺满舞台。需要瑞士/坐标气质时使用，**不要**改成全站默认，也不要替换 `grid-fade`。
 - `data-bg="soft-spotlight|block-field"`：有意选择的柔和背景。
 - `data-bg="media-owned"`：媒体接管一侧或整页。
 - `data-bg="plain"`：明确需要纯净底色。

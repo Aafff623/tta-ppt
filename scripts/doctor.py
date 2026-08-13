@@ -44,6 +44,16 @@ def run_doctor() -> dict:
         ],
     })
 
+    from fonts import pack_metadata_errors
+
+    fonts_manifest = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "manifest.json"
+    try:
+        pack = json.loads(fonts_manifest.read_text(encoding="utf-8"))
+        font_errors = pack_metadata_errors(pack, fonts_manifest)
+    except (OSError, json.JSONDecodeError) as error:
+        font_errors = [str(error)]
+    checks.append({"name": "font-pack-metadata", "ok": not font_errors, "details": font_errors})
+
     with tempfile.TemporaryDirectory(prefix="tta-ppt-doctor-") as directory:
         project = init_project(Path(directory) / "health-check", "tta-ppt health check")
         tta_ppt.slide_add(project, "cover", "A real HTML slide", "statement", None)
