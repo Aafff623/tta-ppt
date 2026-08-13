@@ -32,6 +32,7 @@ def _manifest_path(path: Path | str | None, root: Path) -> Path:
 def _is_excluded(relative: PurePosixPath, manifest_relative: str | None) -> bool:
     return (
         "__pycache__" in relative.parts
+        or ".git" in relative.parts
         or relative.name.endswith(".pyc")
         or relative.name == ".DS_Store"
         or (manifest_relative is not None and relative.as_posix() == manifest_relative)
@@ -80,7 +81,7 @@ def collect_files(
         directory_names[:] = sorted(
             name
             for name in directory_names
-            if name != "__pycache__" and not (Path(directory) / name).is_symlink()
+            if name not in {"__pycache__", ".git"} and not (Path(directory) / name).is_symlink()
         )
         for name in sorted(file_names):
             path = Path(directory) / name

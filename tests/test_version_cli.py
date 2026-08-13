@@ -2,18 +2,19 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
-CLI = SKILL_ROOT / "scripts" / "tta-ppt"
+CLI = [sys.executable, str(SKILL_ROOT / "scripts" / "tta_ppt.py")]
 
 
 class VersionCliTests(unittest.TestCase):
     def test_version_reports_verified_package_provenance(self) -> None:
         result = subprocess.run(
-            [str(CLI), "version", "--json"],
+            [*CLI, "version", "--json"],
             cwd=SKILL_ROOT,
             capture_output=True,
             text=True,

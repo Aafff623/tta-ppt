@@ -110,6 +110,8 @@ class HtmlStarterTests(unittest.TestCase):
         self.assertEqual(source.count('class="rail-note"'), 1)
         self.assertIn("补充信息只出现一次", source)
         self.assertNotIn('class="guard"', source)
+        self.assertNotIn(".rail::before", source)
+        self.assertIn("tta-rule-over", source)
 
     def test_relationship_map_centers_the_core_with_grid_and_svg_connectors(self) -> None:
         source = self.starter_text("relationship-map")

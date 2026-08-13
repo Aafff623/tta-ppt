@@ -159,6 +159,29 @@ class AiryVisualSystemTests(unittest.TestCase):
         self.assertNotIn("content:attr(data-step)", starter)
         self.assertNotIn("data-step=", starter)
 
+    def test_pointing_portrait_and_purple_blue_kit_are_nonblocking_advice(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            project = init_project(Path(directory) / "deck", "Advice extras")
+            confirm_outline(project)
+            tta_ppt.slide_add(project, "one", "One", "statement", None)
+            path = project / "slides" / "one.html"
+            text = path.read_text(encoding="utf-8")
+            text = text.replace(
+                '<div class="slide-safe">',
+                '<div class="slide-safe"><img alt="a person pointing at the chart" src="../assets/icons/arrow-right.svg">',
+                1,
+            )
+            text = text.replace(
+                "/* TTA-SLIDE-CSS:END */",
+                ".s-one .hero{background:linear-gradient(135deg,#7c3aed,#3b82f6)}\n/* TTA-SLIDE-CSS:END */",
+            )
+            path.write_text(text, encoding="utf-8")
+            result = tta_ppt.slide_check(project)
+            self.assertEqual(tta_ppt.status_payload(project)["next"]["action"], "author_slides")
+            rules = {item["rule"] for item in result["style_advice"]}
+            self.assertIn("pointing-portrait", rules)
+            self.assertIn("purple-blue-white-kit", rules)
+
     def test_repeated_visible_escape_sequences_require_semantic_intent(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             project = init_project(Path(directory) / "deck", "Escapes")
@@ -171,6 +194,20 @@ class AiryVisualSystemTests(unittest.TestCase):
                 tta_ppt.slide_check(project)
             path.write_text(original.replace("一句清晰、可被记住的主张。", r'<code data-literal-escape="true">first\nsecond\nthird</code>'), encoding="utf-8")
             self.assertEqual(tta_ppt.slide_check(project)["checked"], 1)
+
+    def test_dusty_plum_warm_stays_in_plum_family(self) -> None:
+        from theme import PALETTES
+        warm = PALETTES["dusty-plum"]["accent-warm"].lower()
+        self.assertEqual(warm, "#8e73d4")
+        self.assertNotEqual(warm, "#d9a27d")
+
+    def test_emphasis_spacing_and_track_opt_in_live_in_runtime(self) -> None:
+        css = (ROOT / "assets" / "runtime" / "deck.css").read_text(encoding="utf-8")
+        self.assertIn(".tta-em,.tta-lede em{font-style:italic;padding:0 .42em}", css)
+        self.assertIn('.tta-lede{max-width:940px;margin:0;color:var(--accent-warm);', css)
+        self.assertIn("font-style:italic}", css)
+        self.assertIn('.tta-track[data-connect="line"]::before', css)
+        self.assertIn(".tta-track::before{content:none}", css)
 
 
 if __name__ == "__main__":

@@ -30,6 +30,20 @@ class HtmlWorkflowTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.temporary.cleanup()
 
+    def test_outline_brief_requires_judgment_titles(self) -> None:
+        from outline import catalog_like_headings
+        payload = tta_ppt.status_payload(self.project)
+        self.assertEqual(payload["next"]["action"], "edit_outline")
+        self.assertIn("判断句", payload["next"]["brief"])
+        self.assertIn("市场分析", payload["next"]["brief"])
+        self.assertEqual(
+            catalog_like_headings("# 市场分析\n\n## 现有渠道已经带不动新增用户\n"),
+            ["市场分析"],
+        )
+        (self.project / "outline.md").write_text("# 市场分析\n\n", encoding="utf-8")
+        flagged = tta_ppt.status_payload(self.project)["next"]["brief"]
+        self.assertIn("当前目录词标题：市场分析", flagged)
+
     def test_init_creates_reference_outline_and_html_project_shell(self) -> None:
         self.assertTrue((self.project / "outline.md").is_file())
         self.assertTrue((self.project / "deck.json").is_file())
@@ -128,7 +142,10 @@ class HtmlWorkflowTests(unittest.TestCase):
         before = {path.name: path.read_bytes() for path in external.iterdir() if path.is_file()}
         runtime = self.project / "runtime"
         shutil.rmtree(runtime)
-        os.symlink(external, runtime, target_is_directory=True)
+        try:
+            os.symlink(external, runtime, target_is_directory=True)
+        except OSError as exc:
+            self.skipTest(f"symlinks unavailable: {exc}")
 
         with self.assertRaisesRegex(SystemExit, "runtime directory.*not a symlink"):
             tta_ppt.read_deck(self.project)
@@ -144,7 +161,10 @@ class HtmlWorkflowTests(unittest.TestCase):
                 external.write_bytes(f"outside {name}".encode("utf-8"))
                 destination = runtime / name
                 destination.unlink()
-                os.symlink(external, destination)
+                try:
+                    os.symlink(external, destination)
+                except OSError as exc:
+                    self.skipTest(f"symlinks unavailable: {exc}")
                 before = external.read_bytes()
 
                 with self.assertRaisesRegex(SystemExit, "runtime file must not be a symlink"):

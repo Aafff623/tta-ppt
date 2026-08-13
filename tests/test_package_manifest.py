@@ -24,6 +24,8 @@ class PackageManifestTests(unittest.TestCase):
             (root / "ignored.pyc").write_bytes(b"ignored")
             (root / "__pycache__").mkdir()
             (root / "__pycache__" / "cached.py").write_text("ignored", encoding="utf-8")
+            (root / ".git").mkdir()
+            (root / ".git" / "HEAD").write_text("ref: refs/heads/main\n", encoding="utf-8")
 
             first = package_manifest.generate_manifest(root)
             second = package_manifest.generate_manifest(root)

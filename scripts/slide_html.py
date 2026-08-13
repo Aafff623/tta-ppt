@@ -187,6 +187,137 @@ def _repeated_semantic_classes(section: str, minimum: int = 3) -> set[str]:
     return {token for token, count in counts.items() if count >= minimum}
 
 
+_POINTING_RE = re.compile(
+    r"pointing|points-to|point-at|finger-point|指着|指向|手指着|伸出手指",
+    re.I,
+)
+_PERSON_RE = re.compile(
+    r"portrait|presenter|speaker|person|people|human|\bman\b|\bwoman\b|"
+    r"businessman|businesswoman|人像|人物|演讲者|商务人士|男士|女士|火柴人",
+    re.I,
+)
+_NAMED_PURPLE = {
+    "purple", "violet", "indigo", "magenta", "rebeccapurple", "blueviolet",
+    "darkviolet", "mediumpurple", "fuchsia", "orchid", "darkorchid", "mediumorchid",
+}
+_NAMED_BLUE = {
+    "blue", "dodgerblue", "royalblue", "cornflowerblue", "deepskyblue",
+    "navy", "mediumblue", "steelblue",
+}
+_HEX_COLOR_RE = re.compile(r"#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})\b", re.I)
+_RGB_COLOR_RE = re.compile(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", re.I)
+_HSL_COLOR_RE = re.compile(r"hsla?\(\s*([0-9.]+)", re.I)
+_LINEAR_GRADIENT_RE = re.compile(r"linear-gradient\s*\(", re.I)
+
+
+def _hue_from_rgb(red: int, green: int, blue: int) -> float | None:
+    scale_r, scale_g, scale_b = red / 255, green / 255, blue / 255
+    maximum, minimum = max(scale_r, scale_g, scale_b), min(scale_r, scale_g, scale_b)
+    if maximum == minimum:
+        return None
+    delta = maximum - minimum
+    if maximum == scale_r:
+        hue = (scale_g - scale_b) / delta + (6 if scale_g < scale_b else 0)
+    elif maximum == scale_g:
+        hue = (scale_b - scale_r) / delta + 2
+    else:
+        hue = (scale_r - scale_g) / delta + 4
+    return hue * 60
+
+
+def _hue_from_hex(value: str) -> float | None:
+    if len(value) == 3:
+        red, green, blue = (int(item * 2, 16) for item in value)
+    else:
+        red, green, blue = (int(value[index:index + 2], 16) for index in (0, 2, 4))
+    return _hue_from_rgb(red, green, blue)
+
+
+def _is_purple_hue(hue: float | None) -> bool:
+    return hue is not None and 260 <= hue <= 320
+
+
+def _is_blue_hue(hue: float | None) -> bool:
+    return hue is not None and 190 <= hue <= 250
+
+
+def _gradient_argument_lists(css: str) -> list[str]:
+    results: list[str] = []
+    for match in _LINEAR_GRADIENT_RE.finditer(css):
+        start = match.end()
+        depth = 1
+        index = start
+        while index < len(css) and depth:
+            character = css[index]
+            if character == "(":
+                depth += 1
+            elif character == ")":
+                depth -= 1
+            index += 1
+        if depth == 0:
+            results.append(css[start:index - 1])
+    return results
+
+
+def _gradient_has_purple_and_blue(args: str) -> bool:
+    has_purple = False
+    has_blue = False
+    for named in re.findall(r"\b([a-z]+)\b", args, re.I):
+        key = named.lower()
+        has_purple = has_purple or key in _NAMED_PURPLE
+        has_blue = has_blue or key in _NAMED_BLUE
+    for hex_value in _HEX_COLOR_RE.findall(args):
+        hue = _hue_from_hex(hex_value)
+        has_purple = has_purple or _is_purple_hue(hue)
+        has_blue = has_blue or _is_blue_hue(hue)
+    for rgb in _RGB_COLOR_RE.finditer(args):
+        hue = _hue_from_rgb(int(rgb.group(1)), int(rgb.group(2)), int(rgb.group(3)))
+        has_purple = has_purple or _is_purple_hue(hue)
+        has_blue = has_blue or _is_blue_hue(hue)
+    for hsl in _HSL_COLOR_RE.finditer(args):
+        hue = float(hsl.group(1)) % 360
+        has_purple = has_purple or _is_purple_hue(hue)
+        has_blue = has_blue or _is_blue_hue(hue)
+    return has_purple and has_blue
+
+
+def _has_pointing_portrait(slide: Slide) -> bool:
+    for match in re.finditer(r"<[^>]+>", slide.section):
+        attrs = match.group(0)
+        if _POINTING_RE.search(attrs) and _PERSON_RE.search(attrs):
+            return True
+    return False
+
+
+def _looks_white_backed(slide: Slide) -> bool:
+    opening = re.search(r"<section\b[^>]*>", slide.section, re.I)
+    if opening and re.search(r"data-tone\s*=\s*['\"]ink['\"]", opening.group(0), re.I):
+        return False
+    frame_blocks = re.findall(
+        rf"\.s-{re.escape(slide.slide_id)}\s+\.frame\s*\{{([^{{}}]*)\}}",
+        slide.css,
+        re.I | re.S,
+    )
+    if any(re.search(r"background(?:-color)?\s*:\s*(?:var\(--ink\)|#(?:[0-2][0-9a-f]{5}))", block, re.I) for block in frame_blocks):
+        return False
+    return True
+
+
+def _has_purple_blue_white_kit(slide: Slide) -> bool:
+    if not _looks_white_backed(slide):
+        return False
+    sources = [slide.css]
+    sources.extend(
+        match.group(2)
+        for match in re.finditer(r"\bstyle\s*=\s*(['\"])(.*?)\1", slide.section, re.I | re.S)
+    )
+    return any(
+        _gradient_has_purple_and_blue(args)
+        for source in sources
+        for args in _gradient_argument_lists(source)
+    )
+
+
 def _fail(path: Path, message: str) -> None:
     raise SystemExit(f"{path}: {message}")
 
@@ -477,6 +608,18 @@ def _style_advice_for_slide(slide: Slide) -> list[dict[str, str]]:
             "slide": slide.slide_id,
             "rule": "overdecorated-surfaces",
             "message": "检测到三个以上带 dots 或 motif 的表面；默认只给一个主表面添加局部装饰，其余用留白、面积和色调建立层级。",
+        })
+    if _has_pointing_portrait(slide):
+        advice.append({
+            "slide": slide.slide_id,
+            "rule": "pointing-portrait",
+            "message": "检测到指向文字或图表的人像；改成火柴人与边牧的动作关系，或让角色朝向正文，不要用手指指着屏幕的商务人像。",
+        })
+    if _has_purple_blue_white_kit(slide):
+        advice.append({
+            "slide": slide.slide_id,
+            "rule": "purple-blue-white-kit",
+            "message": "检测到白底上的紫到蓝渐变套装；改用当前 theme token 的单色 accent 或暖黄重点，不要用紫→蓝渐变铺底或铺标题。",
         })
     return advice
 

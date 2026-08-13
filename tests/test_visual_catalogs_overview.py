@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -38,7 +39,7 @@ class VisualCatalogAndOverviewTests(unittest.TestCase):
             self.assertEqual(len(DIRECTIONS), 5)
             for name in (*DIRECTIONS, *PALETTES, *TYPOGRAPHY, *SHAPES):
                 self.assertIn(name, contents)
-            self.assertNotRegex(contents, r"(?:https?:)?//")
+            self.assertNotRegex(re.sub(r"https?://www\.w3\.org/2000/svg", "", contents), r"(?:https?:)?//")
             self.assertIn("ResizeObserver", contents)
             self.assertIn("preview.clientWidth / 1920", contents)
 
@@ -57,7 +58,7 @@ class VisualCatalogAndOverviewTests(unittest.TestCase):
             self.assertIn("tta-relationship", contents)
             for sample in ("grid-fade", "grid-wide", "soft-spotlight", "block-field", "media-owned", "grid-full", "plain", "DOTS", "RING", "TRIANGLE", "SLASH", "NATURAL", "MUTED", "MONO", "CENTER", "INPUT"):
                 self.assertIn(sample, contents)
-            self.assertNotRegex(contents, r"(?:https?:)?//")
+            self.assertNotRegex(re.sub(r"https?://www\.w3\.org/2000/svg", "", contents), r"(?:https?:)?//")
         self.assertEqual(hashes, {item.name: hashlib.sha256(item.read_bytes()).hexdigest() for item in starters})
 
     def test_cli_catalog_dispatch_and_list_commands(self) -> None:

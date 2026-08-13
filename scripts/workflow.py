@@ -4,13 +4,14 @@ from __future__ import annotations
 from pathlib import Path
 
 from media_assets import scan_deck_media
-from outline import outline_digest, outline_path, read_outline
+from outline import catalog_like_headings, outline_digest, outline_path, read_outline
 from project import read_deck, slide_path
 from slide_html import Slide, parse_slide, style_advice
 from state import input_manifest, read_state, write_state
 
 
-AUTHORING_RULE = "每次只完成一张真实页面。先按照 references/components.md 确定聚焦、比较、顺序、汇聚、关系、证据或数据中的主要关系，再选择 starter。必须替换全部示例文案、数值、来源和占位视觉，让 DOM/CSS 服务当前页的真实判断；完成并检查当前页后才能继续下一页。"
+AUTHORING_RULE = "每次只完成一张真实页面。先按照 references/components.md 确定聚焦、比较、顺序、汇聚、关系、证据或数据中的主要关系，再选择 starter。页面标题必须是该页的判断句，不能用「市场分析」这类目录词。必须替换全部示例文案、数值、来源和占位视觉，让 DOM/CSS 服务当前页的真实判断；完成并检查当前页后才能继续下一页。"
+OUTLINE_RULE = "写一份简短创作参考：受众、场景、核心判断、证据和可能的叙事。不要写成页清单。若列出页面标题，每条必须是观众能同意或反对的判断句，不能用「市场分析」「项目背景」这类目录词。"
 
 
 def _authoring_brief(project: Path) -> str:
@@ -49,11 +50,15 @@ def status(project_value: Path, command: callable, *, intent: str = "continue", 
             next_step = {"action": "edit_outline", "command": None, "path": str(outline_path(project)), "rerun": command("status", project, "--json")}
             phase = "editing_outline"
     elif not state.get("outline_confirmed"):
-        if state.get("outline_seed_sha256") == outline_digest(project):
+        flagged = catalog_like_headings(read_outline(project))
+        if state.get("outline_seed_sha256") == outline_digest(project) or flagged:
+            brief = OUTLINE_RULE
+            if flagged:
+                brief += "当前目录词标题：" + "、".join(flagged) + "。"
             next_step = {
                 "action": "edit_outline",
                 "path": str(outline_path(project)),
-                "brief": "Write a concise creative reference: audience, setting, core claim, evidence, and a possible narrative. Do not prescribe a slide list.",
+                "brief": brief,
                 "rerun": command("status", project, "--json"),
             }
             phase = "edit_outline"

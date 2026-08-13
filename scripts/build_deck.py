@@ -67,7 +67,19 @@ def build_project(project_value: Path, *, browser: bool = False) -> Path:
     runtime_js = (project / "runtime" / "deck.js").read_text(encoding="utf-8")
     title = html.escape(str(deck.get("title") or "tta-ppt"))
     output = project / "演示文稿.html"
-    rendered = f'''<!doctype html><html lang="{html.escape(str(deck.get("lang") or "zh-CN"))}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{runtime_css}\n{project_theme_css(project, deck)}\n{"\n".join(css for css, _ in pieces)}</style></head><body data-click-nav="{str(bool((deck.get("controls") or {}).get("click_navigation", False))).lower()}"><div class="deck-viewport"><div class="deck-stage-shell"><div class="deck-stage">{"\n".join(section for _, section in pieces)}</div></div></div>{deck_chrome(deck)}<script>{runtime_js}</script></body></html>\n'''
+    joined_css = "\n".join(css for css, _ in pieces)
+    joined_sections = "\n".join(section for _, section in pieces)
+    lang = html.escape(str(deck.get("lang") or "zh-CN"))
+    click_nav = str(bool((deck.get("controls") or {}).get("click_navigation", False))).lower()
+    theme_css = project_theme_css(project, deck)
+    rendered = (
+        f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
+        f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>{title}</title><style>{runtime_css}\n{theme_css}\n{joined_css}</style></head>'
+        f'<body data-click-nav="{click_nav}"><div class="deck-viewport"><div class="deck-stage-shell">'
+        f'<div class="deck-stage">{joined_sections}</div></div></div>{deck_chrome(deck)}'
+        f'<script>{runtime_js}</script></body></html>\n'
+    )
     descriptor, temporary_name = tempfile.mkstemp(prefix=".tta-ppt-build-", suffix=".html", dir=project)
     temporary = Path(temporary_name)
     try:

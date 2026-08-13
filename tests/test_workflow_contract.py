@@ -10,7 +10,7 @@ from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = SKILL_ROOT / "scripts"
-CLI = SCRIPTS / "tta-ppt"
+CLI = [sys.executable, str(SCRIPTS / "tta_ppt.py")]
 sys.path.insert(0, str(SCRIPTS))
 
 from project import discover_projects, init_project  # noqa: E402
@@ -72,7 +72,7 @@ class WorkflowContractTests(unittest.TestCase):
 
     def test_cli_help_exposes_html_authoring_commands(self) -> None:
         result = subprocess.run(
-            [str(CLI), "--help"],
+            [*CLI, "--help"],
             cwd=SKILL_ROOT,
             capture_output=True,
             text=True,

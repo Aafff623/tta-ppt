@@ -12,9 +12,15 @@ from theme import DIRECTIONS, PALETTES, SHAPES, TYPOGRAPHY
 
 ROOT = Path(__file__).resolve().parent.parent
 
+
+def _user_home() -> Path:
+    raw = os.environ.get("HOME") or os.environ.get("USERPROFILE")
+    return Path(raw) if raw else Path.home()
+
+
 STARTER_GUIDANCE = {
     "blank": "从零开始的留白画布，适合独特构图。",
-    "statement": "用一句核心主张建立开场或章节判断。",
+    "statement": "章节开场：一句判断加大号 .tta-folio。下一页再铺内容，不要 01、02、03 连着各占一页。",
     "title-media": "让一项证据或视觉与标题并置。",
     "comparison": "用开放中轴对照现状与方向，只有推荐一侧使用色调面。",
     "sequence": "说明 2–4 个连续行动；三步可展开，四步时每步只保留一段解释。",
@@ -24,16 +30,16 @@ STARTER_GUIDANCE = {
     "ending": "收束判断并留下清晰下一步。",
     "problem-canvas": "把问题、影响与机会组织成不等权的画布。",
     "converge": "展示多路输入如何汇聚为一个选择。",
-    "process-rail": "四阶段总览；每个节点只放时间或编号、标题和一句短解释，第二层信息移到共享区或下一页。",
+    "process-rail": "四阶段总览。不要用一根贯穿全宽的色线穿过列间空白；每列用短横线、引用句和底注。第二层信息移到共享区或下一页。",
     "feature-grid": "用一项主特征和少量辅助特征建立层级。",
     "annotated-showcase": "用注释指向一项关键证据或界面细节。",
     "browser-showcase": "在浏览器框中展示本地产品或网页证据。",
-    "editorial-feature": "以大标题和一项主表面讲述编辑式判断。",
+    "editorial-feature": "上半场放标题，下半场用有色文案卡切开舞台；文案沉左下，圆环占右上。",
     "relationship-map": "用真实 DOM 节点和连接线表达对象关系。",
     "hierarchy-tree": "以三层层级展示归属、职责或组织结构。",
     "cycle": "用四步循环解释持续反馈或迭代。",
     "metric-spotlight": "让一个关键数字占据主要视觉面积。",
-    "quote-focus": "把一段可核验引用作为整页的主角。",
+    "quote-focus": "把一段可核验引用作为整页的主角；可用横线压字或竖色轨，不要两种同时抢。",
     "step-focus": "展开总览中的一个关键行动，而不是缩小全部步骤。",
     "bleed-split": "让本地媒体拥有一侧舞台，文字保持清晰安全区。",
     "media-collage": "组织三项本地材料为主辅关系，而非平均相册。",
@@ -110,7 +116,7 @@ def render_theme_catalog(output: Path | None = None) -> Path:
             f'<p class="token">{" / ".join(html.escape(item) for item in direction["principles"])}</p></div></article>'
         )
     body = f'''<p class="eyebrow">TTA-PPT / THEME REGISTRY</p><h1>配色与主题总览</h1><p>方向是语义简报与起始 preset；运行时仍只由 palette、typography 和 shape 生成 token。</p><h2>Directions · {len(DIRECTIONS)}</h2><div class="grid">{"".join(direction_cards)}</div><h2>Palette · {len(PALETTES)}</h2><div class="grid">{"".join(palette_cards)}</div><h2>Typography · {len(TYPOGRAPHY)}</h2><div class="grid">{"".join(type_cards)}</div><h2>Shape · {len(SHAPES)}</h2><div class="grid">{"".join(shape_cards)}</div>'''
-    return _write(output or Path("~/tta-ppt-theme-catalog.html"), _page("tta-ppt theme catalog", body))
+    return _write(output or (_user_home() / "tta-ppt-theme-catalog.html"), _page("tta-ppt theme catalog", body))
 
 
 def _starter_srcdoc(path: Path) -> str:
@@ -129,9 +135,12 @@ def _component_examples() -> str:
     runtime = (ROOT / "assets" / "runtime" / "deck.css").read_text(encoding="utf-8")
     theme = (ROOT / "assets" / "runtime" / "theme.css").read_text(encoding="utf-8")
     demo = '''<div class="component-demo"><div class="tta-panel" data-tone="accent"><span class="tta-label">signal</span><div class="tta-metric"><strong class="tta-metric-value">72%</strong><span class="tta-metric-label">关键指标</span></div></div><blockquote class="tta-quote">共享 primitives 负责几何与表现。</blockquote></div>'''
-    backgrounds = ''.join(
-        f'<div class="catalog-bg"><section class="tta-slide s-catalog" data-bg="{name}"><span>{name}</span>'
-        f'{"<i class=\"catalog-media-owned-sample\" aria-hidden=\"true\"></i>" if name == "media-owned" else ""}</section></div>'
+    media_owned_mark = '<i class="catalog-media-owned-sample" aria-hidden="true"></i>'
+    backgrounds = "".join(
+        '<div class="catalog-bg"><section class="tta-slide s-catalog" data-bg="{name}"><span>{name}</span>{mark}</section></div>'.format(
+            name=name,
+            mark=media_owned_mark if name == "media-owned" else "",
+        )
         for name in ("grid-fade", "grid-wide", "soft-spotlight", "block-field", "media-owned", "grid-full", "plain")
     )
     cards = [
@@ -159,4 +168,4 @@ def render_starter_catalog(output: Path | None = None) -> Path:
         cards.append(f'<article class="card"><div class="preview"><iframe title="{html.escape(path.stem)} starter" srcdoc="{html.escape(srcdoc, quote=True)}"></iframe></div><div class="card-body"><h3 class="name">{html.escape(path.stem)}</h3><p>{html.escape(STARTER_GUIDANCE.get(path.stem, "Copy-once standalone HTML starter."))}</p><p class="token">assets/starters/{html.escape(path.name)}</p></div></article>')
     family_list = "".join(f"<li><strong>{html.escape(name)}</strong> · {html.escape(' · '.join(items))}</li>" for name, items in COMPOSITION_FAMILIES.items())
     body = f'''<p class="eyebrow">TTA-PPT / HTML-FIRST</p><h1>Starter 与通用组件总览</h1><p>每个 starter 预览都由真实独立 HTML source 的 section 和 page-scoped CSS 生成；无需页面 JSON schema。</p><h2>Composition families</h2><p>正常 8–10 页叙事至少混用四类构图，避免连续重复同一种卡片墙。</p><ul>{family_list}</ul><h2>Starters · {len(starters)}</h2><div class="grid">{"".join(cards)}</div><h2>Generic .tta-* primitives</h2><p>固定示例来自当前 deck.css，可组合进任意独立页面。</p><div class="grid">{_component_examples()}</div>'''
-    return _write(output or Path("~/tta-ppt-starter-catalog.html"), _page("tta-ppt starter catalog", body))
+    return _write(output or (_user_home() / "tta-ppt-starter-catalog.html"), _page("tta-ppt starter catalog", body))

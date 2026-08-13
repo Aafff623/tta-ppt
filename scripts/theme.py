@@ -43,8 +43,8 @@ PALETTES = {
         "ink-2": "#666666", "ink-3": "#A3A3A3", "border": "#E8E8E8",
         "surface": "#F7F7F8", "surface-2": "#FAFAF9", "accent": "#C8B8FF",
         "accent-fill": "#E9E3FF", "accent-soft": "#F9F7FF", "accent-strong": "#292929",
-        "accent-alt": "#91C7B5", "accent-alt-soft": "#EEF7F4",
-        "accent-warm": "#D9A27D", "accent-warm-soft": "#FFF2EA",
+        "accent-alt": "#B7A6E8", "accent-alt-soft": "#F3EFFC",
+        "accent-warm": "#8E73D4", "accent-warm-soft": "#EFE8FF",
     },
 }
 

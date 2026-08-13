@@ -136,7 +136,7 @@ def validation_errors() -> list[str]:
         for path in (RUNTIME / "deck.css", RUNTIME / "deck.js")
         if path.is_file()
     )
-    if re.search(r"(?:https?:)?//", runtime_text):
+    if re.search(r"(?:https?:)?//", re.sub(r"https?://www\.w3\.org/2000/svg", "", runtime_text)):
         errors.append("runtime must not depend on remote URLs")
     if "1920px" not in runtime_text or "1080px" not in runtime_text:
         errors.append("runtime must declare the 1920 x 1080 stage")
