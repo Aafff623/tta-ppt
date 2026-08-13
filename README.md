@@ -12,7 +12,7 @@
 
 tta-ppt 是一个给 Agent 使用的 PPT Skill。我们可以给它一个主题、一份文档或一组材料，它会直接创作可以全屏播放、离线打开的 16:9 HTML 演示文稿。
 
-当前公开版本 **0.0.2**：在 0.0.1 章节开场和配图纪律之上，内容页使用荧光笔、旁注、三线表和机制手绘。完整条文见 `references/components.md` 的「0.0.1 版式纪律」和「0.0.2 笔记强调」。
+当前公开版本 **0.0.3**：在 0.0.2 笔记强调之上，多一个可选的刊头简报方向（通栏刊头、双发丝对照、点阵底），以及授权后才下载的 Noto Serif SC 字体包。默认仍然是清新皮肤。完整条文见 `references/components.md`。
 
 上面的十五张页面来自四套真实演示，分别使用黄色、钴蓝、苔绿和陶土色。它们共享同一套设计系统，但素材、密度和页面结构会跟着内容改变。
 
@@ -83,7 +83,7 @@ npx skills add Aafff623/tta-ppt
 适合产品介绍、设计方案、案例展示、教程、研究结论和项目汇报。它更适合有明确观点、需要现场讲述的内容，不会把长文机械切成几十张信息密集的页面。
 
 <details>
-<summary><strong>0.0.2 版式纪律</strong></summary>
+<summary><strong>0.0.3 版式与可选刊头</strong></summary>
 
 - `.tta-folio` 是章节开场号，不是连续页码；开场页后面至少一页内容。
 - 主副标题：`.tta-lede` 整句斜体，使用强调色。
@@ -93,8 +93,10 @@ npx skills add Aafff623/tta-ppt
 - 文案针对具体汇报场合，不是组件目录。每个内容模块至少一张图。
 - 内容页至少有一处荧光笔、旁注、三线表或机制手绘；整套覆盖其中三类。
 - 常用 starter 已带对应结构；换文案时保留标记。`blank` 除外。
+- `press-folio` 是第六个方向，不是默认。对照或开场页可复制刊头、双发丝和点阵底；不要铺到整套默认页。
+- 衬线包是 OFL 的 Noto Serif SC。首次使用先问用户，再 `scripts/tta-ppt fonts install --yes`。未安装时回退宋体。
 
-完整条文在 `references/components.md`。
+完整条文在 `references/components.md`。共 25 个独立 starter、6 个方向。
 
 </details>
 
@@ -103,6 +105,7 @@ npx skills add Aafff623/tta-ppt
 
 ```bash
 scripts/tta-ppt doctor
+scripts/tta-ppt fonts status
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 

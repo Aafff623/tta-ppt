@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "c8388532fccabfeb0fee5d77f6e27dc04796dc3142c7274816c3dbab4bed51e6",
-      "size": 2036
+      "sha256": "1988421c6832c68c1ff438880473c6e1cb102499fa51a6ede00cf670866fc99e",
+      "size": 2931
     },
     {
       "path": "LICENSE",
@@ -27,23 +27,38 @@
     },
     {
       "path": "README.md",
-      "sha256": "fb64867ef36085271e0200e1a802029fb0feaa0f65781e4a0d8040c807166282",
-      "size": 5450
+      "sha256": "57b8889d9ca74fd7100a11ee344081bed3d1f277cf4744eb6684d3f340230730",
+      "size": 5851
     },
     {
       "path": "SKILL.md",
-      "sha256": "a8186065a2eceb5f0992fc652ed90881a4c5423928040da23c69c9bb6779de98",
-      "size": 10436
+      "sha256": "1f3d9184abfb3ab10564df65525a47b0d03643b49189485215091326448f74ae",
+      "size": 11478
     },
     {
       "path": "VERSION",
-      "sha256": "d0f85372cc52cc34d88e98b63f42bf2f1da5e14914c94c3cb52220b3b13da944",
+      "sha256": "58a05933970ad11e09c5048807c68d5c61984427ee8baa0a6e35f0852bd1c7f6",
       "size": 7
     },
     {
       "path": "agents/openai.yaml",
-      "sha256": "6326eee904330a882ec780669cf400e827ba950798d0de981ba4bc99e16afa8a",
-      "size": 443
+      "sha256": "d56d8594ec30a5db6815d05cfcca03d9ae81bfdac5f4510a22403498da66572a",
+      "size": 526
+    },
+    {
+      "path": "assets/fonts/OFL.txt",
+      "sha256": "2b5d60486cd465f471f7b1a7d8cc0798015e08257568e21a4022ce9a5849ff7c",
+      "size": 4397
+    },
+    {
+      "path": "assets/fonts/README.md",
+      "sha256": "1b76a2acf0d79190595a0cc065c5ec2c1d873083cd5c10a877396944d46df1f8",
+      "size": 607
+    },
+    {
+      "path": "assets/fonts/manifest.json",
+      "sha256": "10347688c2a52081e89180330843eb5e3f5a395543304d3d483c62b04232cad6",
+      "size": 1174
     },
     {
       "path": "assets/icons/LICENSE",
@@ -112,8 +127,8 @@
     },
     {
       "path": "assets/runtime/deck.css",
-      "sha256": "50e1e1a8782fbc84cf66805363679c29e5943c370f1d3f2a4b50d7bc8dc06109",
-      "size": 40311
+      "sha256": "c0951464da858785af6a5654007a5e0364a6d137838378ac6df534bdbde3e28f",
+      "size": 41818
     },
     {
       "path": "assets/runtime/deck.js",
@@ -152,8 +167,8 @@
     },
     {
       "path": "assets/starters/comparison.html",
-      "sha256": "3a564f2b13da01a5d25023e72574a12e9130e844215e21733af54ed07ba36ed3",
-      "size": 1940
+      "sha256": "32436c29439bd2343de79cc9e75e55afe173f5a6013774e0a9a07644233151e2",
+      "size": 1986
     },
     {
       "path": "assets/starters/converge.html",
@@ -204,6 +219,11 @@
       "path": "assets/starters/metric-spotlight.html",
       "sha256": "36f35f3c515082e973ea1af6cec47a12a6510fd51bbe180b0780227b5d5e7fbd",
       "size": 1801
+    },
+    {
+      "path": "assets/starters/press-folio.html",
+      "sha256": "f499e383775697a629d5eb9ddfaa521203a2da2f7e5c25fe8efe49cf46efe340",
+      "size": 1683
     },
     {
       "path": "assets/starters/problem-canvas.html",
@@ -322,13 +342,13 @@
     },
     {
       "path": "references/components.md",
-      "sha256": "6291e16607e3736f92f0fb11a9e255e14f5bcdf055885f1498991c367fd95eb3",
-      "size": 25062
+      "sha256": "847c825c4cc372a19831de4306057b01adc75990fe400cb0b5f2a6cdefd6f65c",
+      "size": 27179
     },
     {
       "path": "references/evolution.md",
-      "sha256": "453802a0d8e482d376315f3733c58ecb947570635f72fb67747196245df615db",
-      "size": 5612
+      "sha256": "7c3c25919e57040b53a73a51aed6ab62bf432e126b09274b268c4476d83208ca",
+      "size": 5972
     },
     {
       "path": "references/illustration.md",
@@ -352,13 +372,13 @@
     },
     {
       "path": "scripts/build_deck.py",
-      "sha256": "24e1b8da87296dd9a34ccdbd59721de84f46db04c929ce3765a1249df893aeef",
-      "size": 5878
+      "sha256": "4ef371d6771ede24a2e3c108296cea6fb5dd225aa9178ae3f35141742db5dacf",
+      "size": 6539
     },
     {
       "path": "scripts/catalog.py",
-      "sha256": "646dbf103e066d2b7f64f28ba3afbd55afaace77691b580a7c3410d60bb73e33",
-      "size": 18276
+      "sha256": "0242906751a7455f6dd71c5620e57ab453dc8348cb3bc230153a644baef07219",
+      "size": 18453
     },
     {
       "path": "scripts/cdp_validate.py",
@@ -367,8 +387,13 @@
     },
     {
       "path": "scripts/doctor.py",
-      "sha256": "bbbf29be396843ad5e8dc73a67efa8b6906bd0c4f149fec33de1c174c71b8436",
-      "size": 6594
+      "sha256": "b522d349297e28e31021db61547ae8327b6af6b201aa7b580be6aa023d713084",
+      "size": 7077
+    },
+    {
+      "path": "scripts/fonts.py",
+      "sha256": "8f2771bf07f86c1f57f45da338ef00971ec94d3306e825a57cf0597a0fc953a2",
+      "size": 12353
     },
     {
       "path": "scripts/html_urls.py",
@@ -402,8 +427,8 @@
     },
     {
       "path": "scripts/preview_deck.py",
-      "sha256": "4e9fc06e4170f2fc39cf1560c8070c04be17b8ef9a186b7755f6f9a659e62f4e",
-      "size": 3707
+      "sha256": "c5f8ed2379acbf3e9d76a72679195212c53c10ce22c8301ac5ad743bb9d09e4f",
+      "size": 3766
     },
     {
       "path": "scripts/project.py",
@@ -412,8 +437,8 @@
     },
     {
       "path": "scripts/slide_html.py",
-      "sha256": "9b34b9a3aa6ae7950d215e7ca5a4fffc91e2bca6ffd452fb8bca371f2ec1db11",
-      "size": 30769
+      "sha256": "d8d6de56b82881ddc487448b57f748d00401459125a2b4788a8ea865a4f2cc2a",
+      "size": 31779
     },
     {
       "path": "scripts/state.py",
@@ -422,8 +447,8 @@
     },
     {
       "path": "scripts/theme.py",
-      "sha256": "6d5dba5da11308861eb43f4aaa117ec2941ef60499776921a87637305ec84757",
-      "size": 8319
+      "sha256": "7928c4bd9208205574379ca424a23a1d17a0f1f4d9a0b622b1d8846020a9b838",
+      "size": 9148
     },
     {
       "path": "scripts/tta-ppt",
@@ -437,13 +462,13 @@
     },
     {
       "path": "scripts/tta_ppt.py",
-      "sha256": "802b765f28da941e4862d09b6dd6642e6d67b38fc0fec5625d17b806d5236252",
-      "size": 20711
+      "sha256": "944abbe6cb093a969e96d9a62882bc5fea282aec9a61730d14b2e656440ba6c2",
+      "size": 21815
     },
     {
       "path": "scripts/validate_skill.py",
-      "sha256": "b7d38fd0a5706d0dd0eae0dbd970677336abb1be3ca277c8fa5e34d8748992d9",
-      "size": 12767
+      "sha256": "ee92cbfd1deef79dc948772d4208c08e00d8d1368b07dff57d0e292c7cc0a958",
+      "size": 14414
     },
     {
       "path": "scripts/workflow.py",
@@ -457,8 +482,13 @@
     },
     {
       "path": "tests/test_airy_visual_system.py",
-      "sha256": "ffaa9d67ef1d996e81ca879325dd1245c3ea2bd7f475fe85c967aaf91327523b",
-      "size": 15742
+      "sha256": "fd4a34b549e886b8dae6363e6fc9bb56df488bac0ea3a5614355902923faf113",
+      "size": 15994
+    },
+    {
+      "path": "tests/test_fonts.py",
+      "sha256": "2c2a5af43e86a113dcc38f36f6a7e10edb8be0e82948fd4295da6064acc269a2",
+      "size": 6033
     },
     {
       "path": "tests/test_html_media_pptx.py",
@@ -467,8 +497,8 @@
     },
     {
       "path": "tests/test_html_starters.py",
-      "sha256": "5e654dfe2409d270a21c35188ae32be398bdb29463a9ecd130ac54ebcfd2ee92",
-      "size": 8563
+      "sha256": "8c4a301bb2e1b1f4c17068347e06d36a5e8f70bd7c9769cfc112e23eafdf779c",
+      "size": 8966
     },
     {
       "path": "tests/test_html_workflow.py",
@@ -492,7 +522,7 @@
     },
     {
       "path": "tests/test_visual_catalogs_overview.py",
-      "sha256": "95f20a8c0f5bbccfa6e5f67bebfe66ab1569a10a2d8ce6faae0cd3de2854fd90",
+      "sha256": "19ffaf966f411e28bda2a2d7d73d8432745740e5bd36dc8994b9d480ca2b24b9",
       "size": 10545
     },
     {
@@ -503,5 +533,5 @@
   ],
   "package_version": "1.0.0",
   "schema_version": "tta-ppt.package/v1",
-  "tree_sha256": "105938cec85215f809bad1837a48d60fa819d2a657ea5aba67f46a588c9e164e"
+  "tree_sha256": "991710ed8764c9cb65a7cadfed44a916957b678fbcea828aef9b359006089a3f"
 }

@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.0.3 — 2026-08-13
+
+把刊头、双发丝和点阵底收成可选的刊头简报方向，并加上授权后才下载的衬线包。默认清新皮肤不变。
+
+### 样式
+
+- 新方向 `press-folio`（刊头简报）。推荐 token 与 `editorial-story` 相同，不另写一套变量。
+- 新 starter `press-folio`：通栏 `.tta-mast`、`.tta-hair-pair`、`data-bg="dot-grid"`。公开 starter 现为 25 个。
+- 有刊头时安全区下移；标题字重 650；lede 保持斜体。
+
+### 字体包
+
+- Skill 内嵌 `assets/fonts/manifest.json` 与 OFL，不内嵌 woff2。
+- `fonts status` / `fonts install --yes`：先问用户，再下载 Noto Serif SC 简体子集到 `~/.tta-ppt/fonts`。
+- 未授权时回退宋体，不阻塞预览。
+
+### 版本说明
+
+GitHub Release 与 `VERSION` 为 `0.0.3`。内部打包清单 `package_version` 仍为 `1.0.0`，CLI `--version` 仍报该值。
+
 ## 0.0.2 — 2026-08-13
 
 把荧光笔、旁注、三线表和机制手绘接到现有 runtime，并写成内容页完成标准。0.0.1 的章节开场、文案卡和照片纪律仍然有效。
