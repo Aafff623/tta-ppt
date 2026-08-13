@@ -138,7 +138,7 @@ def build_project(project_value: Path, *, browser: bool = False) -> Path:
     finally:
         if temporary.exists():
             temporary.unlink()
-    write_state(project, phase="complete", preview_confirmed=True, build=str(output), build_manifest=input_manifest(project))
+    write_state(project, phase="export_pptx", preview_confirmed=True, build=str(output), build_manifest=input_manifest(project))
     return output
 
 

@@ -9,6 +9,8 @@
 - 浏览器检查失败：只修改问题所在页面，然后重新运行 `scripts/tta-ppt status <项目> --json`。
 - 预览陈旧：执行状态机返回的预览命令；不要直接修改 `预览.html`。
 - 最终构建陈旧：先确认当前正式预览，再执行状态机返回的构建命令。
+- PPTX 缺失或落后于 HTML：确认预览后执行状态机返回的 `export-pptx`，不要手搓 `.pptx`。
+- 导出报缺少 python-pptx：运行 `python -m pip install python-pptx`。
 
 如果精确入口不存在或不可执行，报告完整路径并停止；不搜索替代入口，不直接调用内部 Python 模块绕过入口。
 

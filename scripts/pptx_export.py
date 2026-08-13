@@ -77,7 +77,27 @@ def _browser_session(chrome: str, html_path: Path) -> tuple[subprocess.Popen, te
         page = next((item for item in pages if item.get("url", "").startswith(target)), pages[0])
         socket = WebSocket(page["webSocketDebuggerUrl"])
         socket.sock.settimeout(20)
-        return process, profile_ctx, socket
+        command_id = 1
+        _cdp_command(socket, command_id, "Page.enable")
+        command_id += 1
+        _cdp_command(socket, command_id, "Runtime.enable")
+        command_id += 1
+        ready = (
+            "document.readyState === 'complete' && "
+            "!!document.querySelector('.deck-stage,.slide-preview-stage,.tta-slide')"
+        )
+        while time.monotonic() < deadline:
+            evaluated = _cdp_command(
+                socket,
+                command_id,
+                "Runtime.evaluate",
+                {"expression": ready, "returnByValue": True},
+            )
+            command_id += 1
+            if (evaluated.get("result") or {}).get("value") is True:
+                return process, profile_ctx, socket
+            time.sleep(0.05)
+        raise RuntimeError("Chrome did not finish loading the HTML document for PPTX export.")
     except Exception:
         _stop_browser(process, profile)
         profile_ctx.cleanup()
@@ -165,7 +185,8 @@ def collect_render_layers(chrome: str, html_path: Path, deck: dict, background_d
             evaluated = _cdp_command(socket, command_id, "Runtime.evaluate", {"expression": _layout_expression(index), "awaitPromise": True, "returnByValue": True}); command_id += 1
             remote = evaluated.get("result") or {}
             if remote.get("subtype") == "error" or "exceptionDetails" in evaluated:
-                raise RuntimeError(f"Could not inspect rendered slide {index + 1}: {remote.get('description')}")
+                detail = remote.get("description") or (evaluated.get("exceptionDetails") or {}).get("text")
+                raise RuntimeError(f"Could not inspect rendered slide {index + 1}: {detail}")
             layout = remote.get("value")
             if not isinstance(layout, dict) or not layout.get("slideId"):
                 raise RuntimeError(f"Rendered slide {index + 1} is missing its data-slide-id.")

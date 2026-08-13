@@ -18,7 +18,7 @@ from build_deck import build_project  # noqa: E402
 from preview_deck import render_preview  # noqa: E402
 from project import RUNTIME_SOURCE, init_project  # noqa: E402
 from slide_html import parse_slide  # noqa: E402
-from workflow import confirm_preview  # noqa: E402
+from workflow import confirm_outline, confirm_preview  # noqa: E402
 import tta_ppt  # noqa: E402
 
 
@@ -377,6 +377,29 @@ class HtmlWorkflowTests(unittest.TestCase):
         ):
             report = tta_ppt.export_pptx_project(self.project)
         self.assertEqual(report["slide_count"], 2)
+
+    def test_status_after_html_build_asks_for_pptx_then_completes(self) -> None:
+        confirm_outline(self.project)
+        tta_ppt.slide_add(self.project, "cover", "Cover", None, None)
+        render_preview(self.project)
+        next_step = tta_ppt.status_payload(self.project)["next"]
+        self.assertEqual(next_step["action"], "ask_user_to_confirm_preview")
+        confirm_preview(self.project)
+        next_step = tta_ppt.status_payload(self.project)["next"]
+        self.assertEqual(next_step["action"], "run_command")
+        self.assertIn("build", next_step["command"])
+        self.assertNotIn("export-pptx", next_step["command"])
+        html = build_project(self.project)
+        self.assertTrue(html.is_file())
+        next_step = tta_ppt.status_payload(self.project)["next"]
+        self.assertEqual(next_step["action"], "run_command")
+        self.assertIn("export-pptx", next_step["command"])
+        pptx = self.project / "演示文稿.pptx"
+        pptx.write_bytes(b"PK")
+        later = html.stat().st_mtime + 2
+        os.utime(pptx, (later, later))
+        next_step = tta_ppt.status_payload(self.project)["next"]
+        self.assertEqual(next_step["action"], "complete")
 
 
 if __name__ == "__main__":

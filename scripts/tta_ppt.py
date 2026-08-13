@@ -14,7 +14,7 @@ from catalog import COMPOSITION_FAMILIES, STARTER_GUIDANCE, render_starter_catal
 from preview_deck import render_preview
 from project import ROOT, discover_projects, init_project, read_deck, require_project, save_deck, slide_path, slide_relative, valid_slide_id
 from slide_html import parse_slide, new_slide_document, style_advice
-from state import input_manifest
+from state import input_manifest, write_state
 from theme import DIRECTIONS, catalog as theme_catalog, validate_theme
 from workflow import AUTHORING_RULE, batch as workflow_batch
 from workflow import confirm_outline, confirm_preview, status as workflow_status
@@ -36,7 +36,7 @@ def export_pptx_project(project_value: Path, output_value: Path | None = None, r
     """Rebuild canonical HTML from current inputs, then export its rendered DOM."""
     project, deck = read_deck(project_value)
     from pptx_export import export_hybrid_pptx
-    from state import read_state
+    from state import read_state, write_state
     state = read_state(project)
     if not state.get("preview_confirmed") or state.get("preview_manifest") != input_manifest(project):
         raise SystemExit("PPTX export requires a current confirmed preview.")
@@ -47,7 +47,7 @@ def export_pptx_project(project_value: Path, output_value: Path | None = None, r
     report = (report_value or project / "pptx-editability.json").resolve()
     # A prior final HTML may belong to an older manifest, so export never trusts it.
     build_project(project)
-    return export_hybrid_pptx(
+    result = export_hybrid_pptx(
         project=project,
         deck=deck,
         html_path=project / "演示文稿.html",
@@ -55,6 +55,8 @@ def export_pptx_project(project_value: Path, output_value: Path | None = None, r
         output=output,
         report_output=report,
     )
+    write_state(project, phase="complete", preview_confirmed=True)
+    return result
 
 
 def _deck_slide(project: Path, deck: dict, slide_id: str) -> tuple[int, str, Path]:
@@ -321,9 +323,9 @@ def main() -> None:
             confirm_preview(project); emit({"ok": True, "project": str(project), "next": {"action": "run_command", "command": cli_command("build", project)}}, compact)
         return
     if args.command == "build":
-        output = build_project(args.project, browser=args.browser); emit({"ok": True, "artifact": str(output), "next": {"action": "complete", "command": None}}, compact); return
+        output = build_project(args.project, browser=args.browser); emit({"ok": True, "artifact": str(output), "next": {"action": "run_command", "command": cli_command("export-pptx", args.project)}}, compact); return
     if args.command == "export-pptx":
-        emit(export_pptx_project(args.project, args.output, args.report), compact); return
+        emit({**export_pptx_project(args.project, args.output, args.report), "next": {"action": "complete", "command": None}}, compact); return
     if args.command == "theme":
         if args.theme_command == "list":
             emit({"ok": True, "themes": theme_catalog()}, compact); return

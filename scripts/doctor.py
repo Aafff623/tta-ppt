@@ -54,6 +54,16 @@ def run_doctor() -> dict:
         font_errors = [str(error)]
     checks.append({"name": "font-pack-metadata", "ok": not font_errors, "details": font_errors})
 
+    try:
+        import pptx  # noqa: F401
+        checks.append({"name": "python-pptx", "ok": True})
+    except (ImportError, OSError) as error:
+        checks.append({
+            "name": "python-pptx",
+            "ok": False,
+            "details": [f"PPTX export requires python-pptx: python -m pip install python-pptx ({error})"],
+        })
+
     with tempfile.TemporaryDirectory(prefix="tta-ppt-doctor-") as directory:
         project = init_project(Path(directory) / "health-check", "tta-ppt health check")
         tta_ppt.slide_add(project, "cover", "A real HTML slide", "statement", None)

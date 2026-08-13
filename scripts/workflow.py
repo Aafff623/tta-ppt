@@ -93,12 +93,18 @@ def status(project_value: Path, command: callable, *, intent: str = "continue", 
         # The author, not the program, decides when the open-ended deck is ready.
         next_step = _authoring_next(project, command)
         phase = "author_slides"
-    elif state.get("phase") == "complete" and (project / "演示文稿.html").is_file():
-        next_step = {"action": "complete", "command": None}
-        phase = "complete"
-    else:
+    elif not state.get("preview_confirmed"):
         next_step = {"action": "ask_user_to_confirm_preview", "command": None, "artifact": str(project / "预览.html"), "command_on_confirm": command("confirm", project, "preview")}
         phase = "needs_preview_confirmation"
+    elif not (project / "演示文稿.html").is_file() or state.get("build_manifest") != current_manifest:
+        next_step = {"action": "run_command", "command": command("build", project)}
+        phase = "ready_to_build"
+    elif not _pptx_current(project):
+        next_step = {"action": "run_command", "command": command("export-pptx", project)}
+        phase = "export_pptx"
+    else:
+        next_step = {"action": "complete", "command": None}
+        phase = "complete"
     return {
         "schema_version": "tta-ppt.status/v1",
         "ok": True,
@@ -153,6 +159,12 @@ def _validate_slides(
             "rerun": command("status", project, "--json"),
         }, "repair_media"), slides
     return None, slides
+
+
+def _pptx_current(project: Path) -> bool:
+    html = project / "演示文稿.html"
+    pptx = project / "演示文稿.pptx"
+    return html.is_file() and pptx.is_file() and pptx.stat().st_mtime >= html.stat().st_mtime
 
 
 def confirm_outline(project: Path) -> None:
