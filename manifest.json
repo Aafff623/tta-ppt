@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "c5c4dbdef3f84642a97eb1abc83e0990f55b9da8785a9c7d707f8fdee24c0b0c",
-      "size": 2927
+      "sha256": "d4684f67b92db3c22bb72aaed70b71c7c602ae1bb8ef455664589ec9cacccc65",
+      "size": 3574
     },
     {
       "path": "LICENSE",
@@ -27,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "57b8889d9ca74fd7100a11ee344081bed3d1f277cf4744eb6684d3f340230730",
-      "size": 5851
+      "sha256": "7a970ff0a0dbfe56b3d2428ec284e65f270a5b762e35fe0e4a7d80c99f7864fd",
+      "size": 5799
     },
     {
       "path": "SKILL.md",
@@ -37,7 +37,7 @@
     },
     {
       "path": "VERSION",
-      "sha256": "58a05933970ad11e09c5048807c68d5c61984427ee8baa0a6e35f0852bd1c7f6",
+      "sha256": "2c75c562f6564bb1c64b16f9a8eecdea0d1f88893e76ca8fce68805ed55f5da6",
       "size": 7
     },
     {
@@ -372,8 +372,8 @@
     },
     {
       "path": "scripts/build_deck.py",
-      "sha256": "4ef371d6771ede24a2e3c108296cea6fb5dd225aa9178ae3f35141742db5dacf",
-      "size": 6539
+      "sha256": "4ce074770bdcf29afd2046c8d6c22f3180f0c2e77ae328ad56a865528d01396b",
+      "size": 7163
     },
     {
       "path": "scripts/catalog.py",
@@ -382,8 +382,8 @@
     },
     {
       "path": "scripts/cdp_validate.py",
-      "sha256": "cea557438a5bcc488ba0ba75ab74969721a6084f5d79d979c2fc7ef1f8d8cb57",
-      "size": 25263
+      "sha256": "3080bb772e538ab1d7644c8083b6bc3ef76e9faba13f50d93475641518fdb53d",
+      "size": 25797
     },
     {
       "path": "scripts/doctor.py",
@@ -392,7 +392,7 @@
     },
     {
       "path": "scripts/fonts.py",
-      "sha256": "8f2771bf07f86c1f57f45da338ef00971ec94d3306e825a57cf0597a0fc953a2",
+      "sha256": "2c1458f041fe907bd61bc6dc7963df41ba811608bb560d0a538e0e33bc94968d",
       "size": 12353
     },
     {
@@ -492,8 +492,8 @@
     },
     {
       "path": "tests/test_html_media_pptx.py",
-      "sha256": "83457914145f490237dde2a2538db79bb424ecb390cbd30781e66570a3ab88b0",
-      "size": 8585
+      "sha256": "9fcd4f20f57132e0ba08e14d4289de88e10249a39f0147831b1855b1c4c15ac3",
+      "size": 9163
     },
     {
       "path": "tests/test_html_starters.py",
@@ -512,8 +512,8 @@
     },
     {
       "path": "tests/test_typography_readability.py",
-      "sha256": "b57ef573eaed763494e0369cccd0e43b4a033874a42c9ab0867e7996ba297062",
-      "size": 6187
+      "sha256": "dc100bbcb9e17083ef6385669a0c4e747f2e01ddd30b39b1670a529e4a4a4019",
+      "size": 6859
     },
     {
       "path": "tests/test_version_cli.py",
@@ -531,7 +531,7 @@
       "size": 3606
     }
   ],
-  "package_version": "0.0.3",
+  "package_version": "0.0.4",
   "schema_version": "tta-ppt.package/v1",
-  "tree_sha256": "bb052d3da28db4775ead2530486f62f8d0b1fd51cfffde2379bb01994a8a4f7f"
+  "tree_sha256": "4884da9287951aeb2cb699f8d23cf50742a776b99e170eaa05823325d9f67ec8"
 }

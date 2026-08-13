@@ -19,10 +19,26 @@ from slide_html import Slide, parse_slide
 from state import input_manifest, read_state, write_state
 from theme import project_theme_css
 
-def chrome_binary() -> str | None:
+def chrome_candidates() -> list[str]:
     from shutil import which
-    candidates = [os.environ.get("CHROME_BIN", ""), which("google-chrome") or "", which("chromium") or "", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
-    return next((candidate for candidate in candidates if candidate and Path(candidate).is_file()), None)
+
+    local_app = os.environ.get("LOCALAPPDATA", "")
+    program_files = os.environ.get("PROGRAMFILES", r"C:\Program Files")
+    program_files_x86 = os.environ.get("PROGRAMFILES(X86)", r"C:\Program Files (x86)")
+    return [
+        os.environ.get("CHROME_BIN") or "",
+        which("google-chrome") or "",
+        which("chromium") or "",
+        which("chrome") or "",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        str(Path(program_files) / "Google" / "Chrome" / "Application" / "chrome.exe"),
+        str(Path(program_files_x86) / "Google" / "Chrome" / "Application" / "chrome.exe"),
+        str(Path(local_app) / "Google" / "Chrome" / "Application" / "chrome.exe") if local_app else "",
+    ]
+
+
+def chrome_binary() -> str | None:
+    return next((candidate for candidate in chrome_candidates() if candidate and Path(candidate).is_file()), None)
 
 
 def _data_uri(path: Path) -> str:

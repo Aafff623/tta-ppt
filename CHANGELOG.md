@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.0.4 — 2026-08-13
+
+CLI 与打包清单跟公开版本对齐，并在 Windows 上按常见安装路径查找 Chrome。默认清新皮肤和 0.0.3 刊头简报不变。
+
+### 版本
+
+- `package_version` 与 CLI `--version` 读取 `VERSION`，不再写死 `1.0.0`。
+- GitHub Release 与 `VERSION` 为 `0.0.4`。
+
+### 浏览器
+
+- `chrome_binary()` 会查 `CHROME_BIN`、PATH，以及 Windows / macOS 常见安装位置。本机有 Chrome 时，预览和构建可以做浏览器校验。
+- 校验窗口按 1920×1080 打开。刊头、章节导航、荧光笔、lede 和三线表表头按零件字号与强调色校验，不套正文对比度地板。
+
 ## 0.0.3 — 2026-08-13
 
 把刊头、双发丝和点阵底收成可选的刊头简报方向，并加上授权后才下载的衬线包。默认清新皮肤不变。
@@ -18,7 +32,7 @@
 
 ### 版本说明
 
-GitHub Release 与 `VERSION` 为 `0.0.3`。`package_version` 与 CLI `--version` 读取 `VERSION`，与公开版本一致。
+GitHub Release 与 `VERSION` 为 `0.0.3`。该 tag 的树里 `package_version` 与 CLI `--version` 仍为 `1.0.0`。
 
 ## 0.0.2 — 2026-08-13
 

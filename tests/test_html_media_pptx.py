@@ -154,5 +154,19 @@ class RenderedDomCoverageTests(unittest.TestCase):
         self.assertIn("chromeHidden:exportChrome.every", expression)
 
 
+class ChromeDiscoveryTests(unittest.TestCase):
+    def test_windows_install_path_is_a_candidate(self) -> None:
+        from build_deck import chrome_candidates
+
+        candidates = "\n".join(chrome_candidates()).replace("/", "\\")
+        self.assertIn("Google\\Chrome\\Application\\chrome.exe", candidates)
+
+    def test_chrome_binary_finds_a_real_file_when_present(self) -> None:
+        found = chrome_binary()
+        if not found:
+            self.skipTest("Chrome/Chromium is not installed on this machine")
+        self.assertTrue(Path(found).is_file())
+
+
 if __name__ == "__main__":
     unittest.main()

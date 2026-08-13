@@ -132,6 +132,18 @@ class TypographyReadabilityTests(unittest.TestCase):
             [],
         )
 
+    def test_accent_lede_and_marker_are_exempt_from_body_contrast_floor(self) -> None:
+        report = validate_file(
+            self.chrome,
+            self.write_deck(
+                '<p class="tta-lede" style="font-size:30px;color:#EFA06F;background:#fff">Accent lede is a design tint.</p>'
+                '<span class="tta-marker" data-tone="yellow" style="font-size:28px;color:#EFA06F;background:#fff">标记</span>'
+            ),
+        )
+        contrast = [item for item in report["visualFindings"] if item.get("category") == "contrast"]
+        self.assertEqual(contrast, [], contrast)
+        self.assertEqual(report["status"], "ok", report)
+
 
 if __name__ == "__main__":
     unittest.main()

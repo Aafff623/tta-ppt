@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_MANIFEST = ROOT / "assets" / "fonts" / "manifest.json"
 DEFAULT_CACHE = Path.home() / ".tta-ppt" / "fonts"
 CHUNK = 64 * 1024
-USER_AGENT = "tta-ppt-font-pack/0.0.3"
+USER_AGENT = "tta-ppt-font-pack/0.0.4"
 
 
 Fetch = Callable[[str], bytes]

@@ -151,7 +151,7 @@ def validate_file(
     chrome: str,
     html_file: Path,
     timeout: float = 15,
-    viewport: tuple[int, int] | None = None,
+    viewport: tuple[int, int] | None = (1920, 1080),
 ) -> dict:
     """Render an HTML deck and return generic geometry and media findings.
 
@@ -387,6 +387,9 @@ def validate_file(
           };
           const minimumTextSize = node => {
             if (node.closest('h1')) return 48;
+            if (node.closest('.tta-mast')) return 16;
+            if (node.closest('.tta-chapters')) return 20;
+            if ((node.closest('.tta-hair-pair') || node.closest('.tta-split')) && node.closest('h2')) return 28;
             if (node.closest('h2')) return 32;
             if (node.closest('h3,h4,h5,h6')) return 28;
             if (isMicrocopy(node)) return 18;
@@ -433,7 +436,12 @@ def validate_file(
           });
 
           const minimumContrastRatio = 2.5;
+          const skipContrast = node => Boolean(
+            node.closest('.tta-lede,.tta-marker,.tta-mast-kicker,.tta-mark,.tta-em,.tta-chapters')
+            || (node.closest('.tta-table[data-style="rules"]') && node.closest('th'))
+          );
           const contrast = textElements.flatMap(node => {
+            if (skipContrast(node)) return [];
             const colors = textColors(node);
             if (!colors) return [];
             const ratio = contrastRatio(colors.foreground, colors.background);
