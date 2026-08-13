@@ -32,7 +32,7 @@ class PackageManifestTests(unittest.TestCase):
 
             self.assertEqual(first, second)
             self.assertEqual(first["schema_version"], "tta-ppt.package/v1")
-            self.assertEqual(first["package_version"], "1.0.0")
+            self.assertEqual(first["package_version"], package_manifest.read_package_version())
             self.assertEqual(
                 [record["path"] for record in first["files"]],
                 ["alpha.txt", "nested/beta.txt"],
@@ -101,7 +101,7 @@ class PackageManifestTests(unittest.TestCase):
             healthy = package_manifest.package_status(root)
             self.assertEqual(healthy["schema_version"], "tta-ppt.version/v1")
             self.assertTrue(healthy["ok"])
-            self.assertEqual(healthy["version"], "1.0.0")
+            self.assertEqual(healthy["version"], package_manifest.read_package_version())
             self.assertEqual(healthy["tree_sha256"], manifest["tree_sha256"])
             self.assertEqual(healthy["file_count"], 1)
             self.assertEqual(healthy["root"], str(root.resolve()))

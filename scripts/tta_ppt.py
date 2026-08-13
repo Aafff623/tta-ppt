@@ -252,7 +252,9 @@ def cmd_check(project: Path) -> dict:
 
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(description=__doc__)
-    root.add_argument("--version", action="version", version="tta-ppt 1.0.0")
+    from package_manifest import read_package_version
+
+    root.add_argument("--version", action="version", version=f"tta-ppt {read_package_version()}")
     sub = root.add_subparsers(dest="command", required=True)
     version = sub.add_parser("version", help="report package version and integrity")
     version.add_argument("--compact", action="store_true"); version.add_argument("--json", action="store_true")

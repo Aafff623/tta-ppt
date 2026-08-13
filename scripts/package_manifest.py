@@ -17,8 +17,26 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_MANIFEST_NAME = "manifest.json"
 MANIFEST_SCHEMA = "tta-ppt.package/v1"
 SCHEMA_VERSION = MANIFEST_SCHEMA
-PACKAGE_VERSION = "1.0.0"
 HASH_CHUNK_SIZE = 1024 * 1024
+
+
+def read_package_version(root: Path | str | None = None) -> str:
+    """Public version comes from VERSION. Fall back to this skill tree, then 0.0.0."""
+    candidates: list[Path] = []
+    if root is not None:
+        candidates.append(Path(root).expanduser().resolve() / "VERSION")
+    candidates.append(ROOT / "VERSION")
+    for path in candidates:
+        try:
+            value = path.read_text(encoding="utf-8").strip()
+        except OSError:
+            continue
+        if value:
+            return value
+    return "0.0.0"
+
+
+PACKAGE_VERSION = read_package_version()
 
 
 def _resolved(path: Path | str) -> Path:
@@ -132,7 +150,7 @@ def generate_manifest(
     files = collect_files(root_path, manifest_path=resolved_manifest)
     return {
         "schema_version": MANIFEST_SCHEMA,
-        "package_version": PACKAGE_VERSION,
+        "package_version": read_package_version(root_path),
         "tree_sha256": compute_tree_sha256(files),
         "files": files,
     }
@@ -275,8 +293,9 @@ def verify_manifest(
         return report
     if manifest.get("schema_version") != MANIFEST_SCHEMA:
         errors.append(f"schema_version must be {MANIFEST_SCHEMA!r}")
-    if manifest.get("package_version") != PACKAGE_VERSION:
-        errors.append(f"package_version must be {PACKAGE_VERSION!r}")
+    expected_version = read_package_version(root_path)
+    if manifest.get("package_version") != expected_version:
+        errors.append(f"package_version must be {expected_version!r}")
 
     entries = _validated_entries(
         manifest.get("files"),
@@ -357,7 +376,7 @@ def package_status(root: Path | str = ROOT) -> dict[str, object]:
     return {
         "schema_version": "tta-ppt.version/v1",
         "ok": bool(verification["ok"]) and not errors,
-        "version": PACKAGE_VERSION,
+        "version": read_package_version(root_path),
         "tree_sha256": declared_tree or current_tree,
         "root": str(root_path),
         "manifest_path": str(manifest_path),

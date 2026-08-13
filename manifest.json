@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "1988421c6832c68c1ff438880473c6e1cb102499fa51a6ede00cf670866fc99e",
-      "size": 2931
+      "sha256": "c5c4dbdef3f84642a97eb1abc83e0990f55b9da8785a9c7d707f8fdee24c0b0c",
+      "size": 2927
     },
     {
       "path": "LICENSE",
@@ -417,8 +417,8 @@
     },
     {
       "path": "scripts/package_manifest.py",
-      "sha256": "773730da7810e86fd00bba76e930ae98082d87ec9d15c97903bb64e117a00c83",
-      "size": 15769
+      "sha256": "fea25c03faf1539f0e74d67ab32d63cde4496662f7cd84d459f7675c3b230998",
+      "size": 16427
     },
     {
       "path": "scripts/pptx_export.py",
@@ -462,8 +462,8 @@
     },
     {
       "path": "scripts/tta_ppt.py",
-      "sha256": "944abbe6cb093a969e96d9a62882bc5fea282aec9a61730d14b2e656440ba6c2",
-      "size": 21815
+      "sha256": "b9eb022f0eb9bc0abfc1d627bd29ebd9ca7fdc4b3031c2c82b23bb74a1f7fb58",
+      "size": 21892
     },
     {
       "path": "scripts/validate_skill.py",
@@ -507,8 +507,8 @@
     },
     {
       "path": "tests/test_package_manifest.py",
-      "sha256": "7d00592ab008395bec173364bc65eccdfb4ae69e779070f1a1692505f889106c",
-      "size": 6035
+      "sha256": "15384fde68abacbc550a9120a1e2adb13420d193457badecd0b515ccead59ae1",
+      "size": 6099
     },
     {
       "path": "tests/test_typography_readability.py",
@@ -517,8 +517,8 @@
     },
     {
       "path": "tests/test_version_cli.py",
-      "sha256": "483c4a1927e63dcb95392b1a131768cfb1fdf1908891953d273d01ae5ee2fa3a",
-      "size": 1009
+      "sha256": "86c81159132baf5932150c167acfcfc39393e59a0cd5d257949a45efb545fdfd",
+      "size": 1091
     },
     {
       "path": "tests/test_visual_catalogs_overview.py",
@@ -531,7 +531,7 @@
       "size": 3606
     }
   ],
-  "package_version": "1.0.0",
+  "package_version": "0.0.3",
   "schema_version": "tta-ppt.package/v1",
-  "tree_sha256": "991710ed8764c9cb65a7cadfed44a916957b678fbcea828aef9b359006089a3f"
+  "tree_sha256": "bb052d3da28db4775ead2530486f62f8d0b1fd51cfffde2379bb01994a8a4f7f"
 }

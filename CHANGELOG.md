@@ -18,7 +18,7 @@
 
 ### 版本说明
 
-GitHub Release 与 `VERSION` 为 `0.0.3`。内部打包清单 `package_version` 仍为 `1.0.0`，CLI `--version` 仍报该值。
+GitHub Release 与 `VERSION` 为 `0.0.3`。`package_version` 与 CLI `--version` 读取 `VERSION`，与公开版本一致。
 
 ## 0.0.2 — 2026-08-13
 
