@@ -151,6 +151,16 @@ def validation_errors() -> list[str]:
             errors.append(f"runtime author-facing classes must stay in the tta-* namespace: {selector}")
     if ".tta-highlight" not in runtime_text:
         errors.append("runtime must expose the namespaced .tta-highlight helper")
+    if ".tta-marker" not in runtime_text:
+        errors.append("runtime must expose the namespaced .tta-marker helper")
+    if ".tta-ann" not in runtime_text:
+        errors.append("runtime must expose the namespaced .tta-ann helper")
+    if '.tta-table[data-style="rules"]' not in runtime_text:
+        errors.append("runtime must expose the three-rule .tta-table[data-style=rules] helper")
+    if ".tta-scribble" not in runtime_text:
+        errors.append("runtime must expose the namespaced .tta-scribble helper")
+    if "HanziPen" in runtime_text:
+        errors.append("runtime must not pin a handwriting webfont")
     if ".tta-copy-center" not in runtime_text:
         errors.append("runtime must expose the split-layout .tta-copy-center helper")
     if ".tta-main-fill" not in runtime_text:
@@ -166,13 +176,13 @@ def validation_errors() -> list[str]:
         errors.append("components.md must preserve the repeated-unit load and second-layer guidance")
     for contract in (
         "55%–70%", "浅色比较或特征卡", "垂直居中",
-        'data-decor="dots"', "tta-main-fill", "tta-copy-center",
+        'data-decor="dots"',         "tta-main-fill", "tta-copy-center", "tta-marker", "0.0.2 笔记强调",
     ):
         if contract not in components_text:
             errors.append(f"components.md must preserve the design contract: {contract}")
     for contract in (
         "tta-tone", "最短执行路径", "slide add <项目> <页面ID>",
-        "进入正式预览的条件", "只执行 next",
+        "进入正式预览的条件", "只执行 next", "内容页至少有一处笔记强调", "保留 starter 里的荧光笔",
     ):
         if contract not in skill_text:
             errors.append(f"SKILL.md must preserve the workflow contract: {contract}")
@@ -180,6 +190,22 @@ def validation_errors() -> list[str]:
     process_source = process_rail.read_text(encoding="utf-8") if process_rail.is_file() else ""
     if process_source.count('class="step"') != 4 or process_source.count('class="rail-note"') != 1:
         errors.append("process-rail must model four overview steps and one shared second layer")
+    starter_seeds = {
+        "statement": "tta-marker",
+        "problem-canvas": "tta-ann",
+        "data": 'data-style="rules"',
+        "cycle": "tta-scribble",
+    }
+    for name, token in starter_seeds.items():
+        source = (STARTERS / f"{name}.html").read_text(encoding="utf-8") if (STARTERS / f"{name}.html").is_file() else ""
+        if token not in source:
+            errors.append(f"{name} starter must seed notebook emphasis: {token}")
+    blank_source = (STARTERS / "blank.html").read_text(encoding="utf-8") if (STARTERS / "blank.html").is_file() else ""
+    if "tta-marker" in blank_source or "tta-ann" in blank_source or "tta-scribble" in blank_source:
+        errors.append("blank starter must stay unmarked so missing-notebook-mark remains testable")
+    workflow_text = (ROOT / "scripts" / "workflow.py").read_text(encoding="utf-8")
+    if "荧光笔、旁注、三线表或机制手绘" not in workflow_text:
+        errors.append("authoring brief must require notebook emphasis on content pages")
     validator_text = (ROOT / "scripts" / "cdp_validate.py").read_text(encoding="utf-8")
     for contract in (
         "minimumFontSize", "data-microcopy", "readability.length",
@@ -187,6 +213,10 @@ def validation_errors() -> list[str]:
     ):
         if contract not in validator_text:
             errors.append(f"browser validator is missing the typography contract: {contract}")
+    advice_text = (ROOT / "scripts" / "slide_html.py").read_text(encoding="utf-8")
+    for contract in ("missing-notebook-mark", "thin-notebook-coverage"):
+        if contract not in advice_text:
+            errors.append(f"style advice must flag notebook emphasis: {contract}")
     valid_authoring = {
         "action": "author_slides",
         "brief": "brief",

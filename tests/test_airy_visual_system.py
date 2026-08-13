@@ -188,11 +188,11 @@ class AiryVisualSystemTests(unittest.TestCase):
             tta_ppt.slide_add(project, "one", "One", "statement", None)
             path = project / "slides" / "one.html"
             original = path.read_text(encoding="utf-8")
-            broken = original.replace("一句清晰、可被记住的主张。", r"first\nsecond\nthird")
+            broken = original.replace("可被记住的主张。", r"first\nsecond\nthird")
             path.write_text(broken, encoding="utf-8")
             with self.assertRaisesRegex(SystemExit, "literal escape sequences"):
                 tta_ppt.slide_check(project)
-            path.write_text(original.replace("一句清晰、可被记住的主张。", r'<code data-literal-escape="true">first\nsecond\nthird</code>'), encoding="utf-8")
+            path.write_text(original.replace("可被记住的主张。", r'<code data-literal-escape="true">first\nsecond\nthird</code>'), encoding="utf-8")
             self.assertEqual(tta_ppt.slide_check(project)["checked"], 1)
 
     def test_dusty_plum_warm_stays_in_plum_family(self) -> None:
@@ -208,6 +208,53 @@ class AiryVisualSystemTests(unittest.TestCase):
         self.assertIn("font-style:italic}", css)
         self.assertIn('.tta-track[data-connect="line"]::before', css)
         self.assertIn(".tta-track::before{content:none}", css)
+
+    def test_notebook_emphasis_parts_live_in_runtime(self) -> None:
+        css = (ROOT / "assets" / "runtime" / "deck.css").read_text(encoding="utf-8")
+        self.assertIn(".tta-marker{", css)
+        self.assertIn('.tta-marker[data-shape="rect"]', css)
+        self.assertIn('.tta-marker[data-tone="yellow"]', css)
+        self.assertIn('.tta-marker[data-tone="coral"]', css)
+        self.assertIn('.tta-ann[data-dir="n"]::before', css)
+        self.assertIn('.tta-ann[data-mark="none"]', css)
+        self.assertIn('.tta-table[data-style="rules"]', css)
+        self.assertIn('.tta-table[data-style="rules"] tr[data-focus="true"] td', css)
+        self.assertIn(".tta-scribble{", css)
+        self.assertIn(".tta-diagram{", css)
+        self.assertNotIn("HanziPen", css)
+        self.assertNotRegex(css, r"(?<![a-z0-9_-])\.ann(?:\b|::)")
+        self.assertNotRegex(css, r"(?<![a-z0-9_-])\.marker(?:\b|::)")
+
+    def test_content_slide_without_notebook_mark_receives_advice(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            project = init_project(Path(directory) / "deck", "Marks")
+            tta_ppt.slide_add(project, "one", "One", "blank", None)
+            rules = {item["rule"] for item in tta_ppt.slide_check(project)["style_advice"]}
+            self.assertIn("missing-notebook-mark", rules)
+            path = project / "slides" / "one.html"
+            text = path.read_text(encoding="utf-8")
+            path.write_text(
+                text.replace("BLANK SLIDE", '<span class="tta-marker" data-tone="yellow">BLANK SLIDE</span>'),
+                encoding="utf-8",
+            )
+            rules = {item["rule"] for item in tta_ppt.slide_check(project)["style_advice"]}
+            self.assertNotIn("missing-notebook-mark", rules)
+
+    def test_seeded_starters_cover_notebook_kinds_and_flag_thin_coverage(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            project = init_project(Path(directory) / "deck", "Coverage")
+            tta_ppt.slide_add(project, "one", "One", "statement", None)
+            rules = {item["rule"] for item in tta_ppt.slide_check(project)["style_advice"]}
+            self.assertNotIn("missing-notebook-mark", rules)
+            for index in range(2, 7):
+                tta_ppt.slide_add(project, f"s{index}", f"S{index}", "statement", None)
+            rules = {item["rule"] for item in tta_ppt.slide_check(project)["style_advice"]}
+            self.assertIn("thin-notebook-coverage", rules)
+            tta_ppt.slide_add(project, "ann", "Ann", "problem-canvas", None)
+            tta_ppt.slide_add(project, "table", "Table", "data", None)
+            tta_ppt.slide_add(project, "loop", "Loop", "cycle", None)
+            rules = {item["rule"] for item in tta_ppt.slide_check(project)["style_advice"]}
+            self.assertNotIn("thin-notebook-coverage", rules)
 
 
 if __name__ == "__main__":

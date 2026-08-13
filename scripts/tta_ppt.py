@@ -221,7 +221,7 @@ def starter_list() -> dict:
         "starters": names,
         "guidance": {name: STARTER_GUIDANCE[name] for name in names},
         "composition_families": {family: [name for name in starters if name in names] for family, starters in COMPOSITION_FAMILIES.items()},
-        "instruction": "starter 只是构图起点；先按聚焦、比较、顺序、汇聚、关系、证据或数据选择构图，再替换全部示例文案、数值、来源和占位视觉。正常 8–10 页至少混用四类构图。四个及以上等宽单元保持总览密度，不重复嵌套第二层信息。",
+        "instruction": "starter 只是构图起点；先按聚焦、比较、顺序、汇聚、关系、证据或数据选择构图，再替换全部示例文案、数值、来源和占位视觉。替换短词时保留荧光笔、旁注、三线表或机制手绘。正常 8–10 页至少混用四类构图，并覆盖笔记强调中的三类。四个及以上等宽单元保持总览密度，不重复嵌套第二层信息。",
     }
 
 

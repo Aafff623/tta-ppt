@@ -10,7 +10,7 @@ from slide_html import Slide, parse_slide, style_advice
 from state import input_manifest, read_state, write_state
 
 
-AUTHORING_RULE = "每次只完成一张真实页面。先按照 references/components.md 确定聚焦、比较、顺序、汇聚、关系、证据或数据中的主要关系，再选择 starter。页面标题必须是该页的判断句，不能用「市场分析」这类目录词。必须替换全部示例文案、数值、来源和占位视觉，让 DOM/CSS 服务当前页的真实判断；完成并检查当前页后才能继续下一页。"
+AUTHORING_RULE = "每次只完成一张真实页面。先按照 references/components.md 确定聚焦、比较、顺序、汇聚、关系、证据或数据中的主要关系，再选择 starter。页面标题必须是该页的判断句，不能用「市场分析」这类目录词。必须替换全部示例文案、数值、来源和占位视觉，让 DOM/CSS 服务当前页的真实判断。内容页从荧光笔、旁注、三线表或机制手绘里取一处接到现有 DOM 上；完成并检查当前页后才能继续下一页。"
 OUTLINE_RULE = "写一份简短创作参考：受众、场景、核心判断、证据和可能的叙事。不要写成页清单。若列出页面标题，每条必须是观众能同意或反对的判断句，不能用「市场分析」「项目背景」这类目录词。"
 
 

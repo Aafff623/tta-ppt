@@ -509,6 +509,18 @@ def parse_slide(path: Path, expected_id: str | None = None) -> Slide:
     return Slide(path, slide_id, attrs["data-title"], css, matches[0].group(0))
 
 
+_NOTEBOOK_MARKS = (
+    ("marker", r"\btta-marker\b"),
+    ("ann", r"\btta-ann\b"),
+    ("rules", r"data-style\s*=\s*['\"]rules['\"]"),
+    ("scribble", r"\btta-scribble\b"),
+)
+
+
+def _notebook_kinds(section: str) -> set[str]:
+    return {name for name, pattern in _NOTEBOOK_MARKS if re.search(pattern, section, re.I)}
+
+
 def _style_advice_for_slide(slide: Slide) -> list[dict[str, str]]:
     """Return deliberately conservative, non-blocking composition suggestions."""
     source = slide.css + "\n" + slide.section
@@ -621,6 +633,12 @@ def _style_advice_for_slide(slide: Slide) -> list[dict[str, str]]:
             "rule": "purple-blue-white-kit",
             "message": "检测到白底上的紫到蓝渐变套装；改用当前 theme token 的单色 accent 或暖黄重点，不要用紫→蓝渐变铺底或铺标题。",
         })
+    if not _notebook_kinds(slide.section):
+        advice.append({
+            "slide": slide.slide_id,
+            "rule": "missing-notebook-mark",
+            "message": "这一页还没有荧光笔、旁注、三线表或机制手绘。内容页从笔记强调零件里取一处点在判断短词上；章节开场可以只在 lede 点一个词。",
+        })
     return advice
 
 
@@ -650,6 +668,16 @@ def style_advice(
             "rule": "repeated-card-silhouette",
             "message": "多页重复使用同一种等权卡片墙轮廓；交付前至少把其中一页改成开放轨道、关系图、主次特征或单一证据画布。",
         })
+    if len(slides) >= 6:
+        kinds: set[str] = set()
+        for slide in slides:
+            kinds |= _notebook_kinds(slide.section)
+        if len(kinds) < 3:
+            result.append({
+                "slide": "*",
+                "rule": "thin-notebook-coverage",
+                "message": "整套还没有覆盖荧光笔、旁注、三线表、机制手绘中的三类。内容页补齐，不要把四种堆在同一页。",
+            })
     return result
 
 

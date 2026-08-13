@@ -11,11 +11,12 @@
 5. 字号与文字节奏
 6. 布局和表面组件
 7. 0.0.1 版式纪律
-8. 背景与局部装饰
-9. 流程、关系和数据
-10. 媒体与证据
-11. 页面局部 CSS
-12. 页面完成检查
+8. 0.0.2 笔记强调
+9. 背景与局部装饰
+10. 流程、关系和数据
+11. 媒体与证据
+12. 页面局部 CSS
+13. 页面完成检查
 
 ## 设计执行顺序
 
@@ -27,6 +28,7 @@
 4. 排纵向三段节奏：标题区、主关系区、可选收尾区。
 5. 处理字号、间距和素材。
 6. 最后添加一处网格、点纹理或几何装饰，位置跟随构图的空区。
+7. 内容页点一处笔记强调：荧光笔、旁注、三线表或机制手绘。
 
 渐进自由度固定为：
 
@@ -241,7 +243,48 @@ var(--tta-gap-lg)
 - `.tta-copy-card`：有色矩形（默认 `--accent-fill`，不要用 `data-tone="soft"` 洗成近白）。文案沉在卡内左下，右上淡圆环用 `data-motif="ring"`。圆环要用和底色分开的辅助色（更深的 `--accent-warm` 或浅色内圈），不要和浅紫底糊成一块。要切开 16:9 时，把卡片放在 `.tta-slide` 下：`data-split="band"` 占下半场，`data-split="stage"` 从顶栏以下铺满。不要把卡片塞进标题下面的剩余空隙。文字挤时先加内边距和分栏间距，不要把标题和三列检查项塞进同一窄格。
 - `.tta-cut-cell`：梯形/切角分区。两格时加 `data-cols="2"`，左右切开剩余舞台；每格只放 icon、标题和一句说明。
 
-`statement` 示范 folio，`editorial-feature` 示范顶栏与文案卡，`quote-focus` 示范横线压字，`problem-canvas` 示范强调词。它们仍然属于原来的构图家族。
+`statement` 示范 folio 与荧光笔，`editorial-feature` 示范顶栏与文案卡，`quote-focus` 示范横线压字与旁注，`problem-canvas` 示范旁注加荧光笔，`data` 示范三线表，`cycle` 示范机制手绘。它们仍然属于原来的构图家族。
+
+### 笔记强调零件
+
+荧光笔、旁注、三线表和手绘结构图。内容页从这里取至少一处接到现有 starter 的 DOM 上；不要另起一套皮肤，也不要替换照片、文案卡和章节开场。同一页不超过两种强调。`.tta-highlight` 仍是行底洗色；短语色块用 `.tta-marker`。
+
+- `.tta-marker`：行内荧光笔。默认椭圆色块，左右已留空距。`data-shape="oval"|"rect"`；`data-tone="yellow|green|coral|blue|magenta"`。黄、珊瑚红、蓝用来点短词，不要整段刷。
+- `.tta-ann`：短语旁的箭头小标。必填 `data-note` 和 `data-dir`（`n|ne|e|se|s|sw|w|nw`）。`data-tone="coral|blue|green|amber|magenta"`。已经包了 `.tta-marker` 时写 `data-mark="none"`，避免两层底色。箭头几何来自 neat-annotations（MIT），字体跟随当前主题。标语离开舞台边缘，避免被 `.tta-slide` 裁切。
+- `.tta-table[data-style="rules"]`：三线表。顶线、表头下线、底线，无竖线。焦点行写 `tr[data-focus="true"]`，用 `accent-alt` 洗一行，不要每行都洗。
+- `.tta-diagram` + `.tta-scribble`：机制页内联 SVG。路径用 `.tta-scribble`，`data-tone="blue|magenta|green|coral"`。抖线滤镜写在当前页 SVG 的 `<filter>` 里并给唯一 id，不要依赖 runtime 全局滤镜。SVG 文字或旁边的 HTML 负责标签；这算一张图，不替代真实照片或界面截图。
+
+```html
+<span class="tta-ann" data-dir="n" data-tone="coral" data-mark="none" data-note="正反馈">
+  <span class="tta-marker" data-tone="coral">越忙越重试</span>
+</span>
+
+<table class="tta-table" data-style="rules">
+  <thead>
+    <tr><th>指标</th><th>今晚</th><th>平时</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>均值</td><td>80ms</td><td>76ms</td></tr>
+    <tr data-focus="true"><td>P99</td><td>3.1s</td><td>420ms</td></tr>
+  </tbody>
+</table>
+
+<svg class="tta-diagram" viewBox="0 0 640 220" role="img" aria-label="纪要不会自动进入成品">
+  <defs>
+    <filter id="wobble-this-slide" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence baseFrequency="0.018" numOctaves="1" seed="6" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.2"/>
+    </filter>
+  </defs>
+  <g filter="url(#wobble-this-slide)">
+    <rect class="tta-scribble" data-tone="coral" x="36" y="48" width="170" height="100"/>
+    <rect class="tta-scribble" data-tone="blue" x="430" y="48" width="170" height="100"/>
+    <path class="tta-scribble" d="M216 98 L410 98"/>
+  </g>
+  <text x="78" y="108" font-size="28">纪要</text>
+  <text x="478" y="108" font-size="28">成品</text>
+</svg>
+```
 
 ## 0.0.1 版式纪律
 
@@ -257,7 +300,7 @@ var(--tta-gap-lg)
 
 ### 强调空距
 
-斜体、粗体强调、下划线、波浪线、高亮、非黑强调色，左右都留空距。用 `.tta-em`、`.tta-highlight`、`.tta-mark`、`.tta-wave`，不要手搓贴死相邻字。`.tta-wave` 的浪线必须能看清。
+斜体、粗体强调、下划线、波浪线、高亮、非黑强调色，左右都留空距。用 `.tta-em`、`.tta-highlight`、`.tta-mark`、`.tta-wave`、`.tta-marker`，不要手搓贴死相邻字。`.tta-wave` 的浪线必须能看清。荧光笔色块用 `.tta-marker`，不要和行底 `.tta-highlight` 叠在同一词上。
 
 ### 过程列
 
@@ -270,6 +313,16 @@ var(--tta-gap-lg)
 ### 内容与图
 
 不要做组件目录 demo。要有具体汇报场合；页眉只留业务判断，不要写提示句。每个内容模块至少一张图。照片只用无水印、足够清晰的来源（Pexels / Unsplash 原图）；概念角色走 tta-visual 的火柴人与暖黄边牧。
+
+## 0.0.2 笔记强调
+
+0.0.1 仍然有效。内容页再点一处笔记强调，让判断短词、对照表和机制关系能被投影看见。
+
+- 内容页至少有一处：`.tta-marker`、`.tta-ann`、`.tta-table[data-style="rules"]` 或 `.tta-scribble`。
+- 章节开场可以只在 `.tta-lede` 里点一个短词。
+- 整套 8–12 页至少覆盖荧光笔、旁注、三线表或焦点行、机制手绘中的三类。
+- 同一页不超过两种强调。黄、珊瑚红、蓝用来点短词，不要整段刷。
+- 选择器和 HTML 写法见上文「笔记强调零件」。常用 starter 已经带上对应结构；换文案时保留标记。
 
 ## 背景与局部装饰
 
@@ -327,6 +380,7 @@ var(--tta-gap-lg)
 
 - `.tta-geo`、`.tta-geo-sq`、`.tta-geo-ring`：圆与方几何。方用 `--accent-warm`，圈用 `--ink` 描边。轻微位移写 `data-motion="nudge"`，页面局部 CSS 即可；不要接 tta-motion 视频。装饰放在 `.tta-slide` 下并标记 `data-decoration`。
 - `.tta-table[data-style="construct"]`：细黑框表。左列是色块标签，焦点行写 `data-focus="true"`。不要把每一行都做成色块。
+- `.tta-table[data-style="rules"]`：三线表。顶线、表头下线、底线；焦点行同样写 `data-focus="true"`。
 - `.tta-gate`：四模块横排。三栏「不做」加一栏 `data-hit="true"`「只做」；每栏上小标、中大字、下短说明。
 - `.tta-stagger`：三张并排但位置错开的卡。每张只放标题和一句说明。
 - `.tta-chart`：少柱、有焦点柱，焦点写 `data-focus="true"`。不要引入新图表库。
@@ -339,10 +393,10 @@ var(--tta-gap-lg)
 
 - `.tta-metric`、`.tta-metric-value`、`.tta-metric-label`：单个指标；指标本身不需要面板包裹，直接排在版面上更轻。
 - `.tta-chart`、`.tta-chart-bar`：简单柱状关系。少柱，焦点柱使用 `data-focus="true"`。
-- `.tta-table`：紧凑表格。需要左列色块标签和一行焦点时，使用 `data-style="construct"`。
+- `.tta-table`：紧凑表格。需要左列色块标签和一行焦点时，使用 `data-style="construct"`。对照指标、只要横线时，使用 `data-style="rules"`。
 - `.tta-quote`：引文和可选 `<cite>`。竖色轨用 `data-rail="warm"`，横线压字时用 `data-rail="none"` 并搭配 `.tta-rule-over`。
 - `.tta-code`：代码面板。
-- `.tta-highlight`：短行内高亮。主副标题（`h1` + `.tta-lede`）：副标题整句斜体，并用强调色（如 `--accent-warm`）。斜体、粗体强调、下划线、波浪线、高亮、非黑强调色都要左右留空距；`.tta-em`、`.tta-highlight`、`.tta-mark`、`.tta-wave` 已带这段空距。`.tta-wave` 不要做成几乎看不见的细线。同一页不要三种强调一起抢。不要把 demo 口吻的提示句写成页眉。
+- `.tta-highlight`：短行内底洗高亮。短语色块用 `.tta-marker`。主副标题（`h1` + `.tta-lede`）：副标题整句斜体，并用强调色（如 `--accent-warm`）。斜体、粗体强调、下划线、波浪线、高亮、非黑强调色都要左右留空距；`.tta-em`、`.tta-highlight`、`.tta-mark`、`.tta-wave`、`.tta-marker` 已带这段空距。`.tta-wave` 不要做成几乎看不见的细线。同一页不要三种强调一起抢。不要把 demo 口吻的提示句写成页眉。
 
 图表必须使用真实数值和可见来源。需要坐标轴、刻度和复杂标注时，直接使用 HTML/CSS 或内联 SVG。
 
@@ -398,3 +452,4 @@ var(--tta-gap-lg)
 - 点纹理或几何装饰只出现在一个主要表面，位置明确写出并跟随构图空区。
 - 浅色比较或特征区之后没有通栏深色结论条；没有重复深色面或厚重描边。
 - 真实媒体、数据、引文和来源保持保真。
+- 内容页有一处笔记强调；同一页不超过两种强调。

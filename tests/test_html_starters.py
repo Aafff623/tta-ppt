@@ -66,11 +66,11 @@ class HtmlStarterTests(unittest.TestCase):
                 self.assertTrue(all(selector.startswith(".s-__ID__") for selector in selectors))
 
     def test_starters_use_local_runtime_only(self) -> None:
-        external = re.compile(r"(?:https?:)?//|url\s*\(", re.I)
         for name in NAMES:
             html = self.starter_text(name)
             with self.subTest(name=name):
-                self.assertIsNone(external.search(html))
+                self.assertIsNone(re.search(r"(?:https?:)?//", html, re.I))
+                self.assertIsNone(re.search(r"url\s*\(\s*(?!#)", html, re.I))
                 self.assertEqual(html.count("<script"), 1)
                 self.assertIn('src="../runtime/deck.js"', html)
                 self.assertIn('href="../runtime/deck.css"', html)
