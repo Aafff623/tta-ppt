@@ -10,13 +10,13 @@
   <img src="./readme-assets/readme-section-system.svg" width="100%" alt="02 tta-ppt 是什么">
 </p>
 
-tta-ppt 是一个给 Agent 使用的 PPT Skill。我们可以给它一个主题、一份文档或一组材料，它会直接创作可以全屏播放、离线打开的 16:9 HTML 演示文稿。
+tta-ppt 是一个给 Agent 使用的 PPT Skill。我们可以给它一个主题、一份文档或一组材料，它会直接创作可以全屏播放、离线打开的 16:9 HTML 演示文稿，并在确认预览后导出混合可编辑 PPTX。
 
-当前公开版本 **0.0.4**：CLI 与打包清单跟 `VERSION` 对齐；Windows 上能找到本机 Chrome。0.0.3 的刊头简报和衬线包仍在。默认仍然是清新皮肤。完整条文见 `references/components.md`。
+当前公开版本 **0.0.5**：确认预览后交付 HTML 和 PPTX；证据页可选用有色窗。0.0.4 的 Chrome 查找、0.0.3 的刊头简报和衬线包仍在。默认仍然是清新皮肤。完整条文见 `references/components.md`。
 
 上面的十五张页面来自四套真实演示，分别使用黄色、钴蓝、苔绿和陶土色。它们共享同一套设计系统，但素材、密度和页面结构会跟着内容改变。
 
-每张页面都是独立、可单独打开的 HTML 源文件。Agent 一次只创作或修改一页；tta-ppt 提供成熟组件、全局设计 token、真实浏览器检查和最终单文件构建。最后只交付一个 `演示文稿.html`。
+每张页面都是独立、可单独打开的 HTML 源文件。Agent 一次只创作或修改一页；tta-ppt 提供成熟组件、全局设计 token、真实浏览器检查和最终单文件构建。确认预览后交付 `演示文稿.html` 和 `演示文稿.pptx`。HTML 是规范成品；PPTX 是混合可编辑交付物。
 
 | Agent 负责 | tta-ppt 负责 | 我们负责 |
 | --- | --- | --- |
@@ -50,6 +50,7 @@ tta-ppt 把大任务拆成一个局部循环：
   → 正式预览
   → 我们确认视觉
   → 演示文稿.html
+  → 演示文稿.pptx
 ```
 
 大纲只是参考，实际演示可以自然拆页、合页、改标题和重排。正式预览直接读取真实页面源码；预览和构建都不会重新生成或覆盖页面。对某一页不满意时直接告诉 Agent，它只修改对应的 `slides/<id>.html`，然后重新检查整套结果。
@@ -83,10 +84,10 @@ npx skills add Aafff623/tta-ppt
 适合产品介绍、设计方案、案例展示、教程、研究结论和项目汇报。它更适合有明确观点、需要现场讲述的内容，不会把长文机械切成几十张信息密集的页面。
 
 <details>
-<summary><strong>0.0.3 版式与可选刊头</strong></summary>
+<summary><strong>0.0.5 版式、有色窗与交付</strong></summary>
 
 - `.tta-folio` 是章节开场号，不是连续页码；开场页后面至少一页内容。
-- 主副标题：`.tta-lede` 整句斜体，使用强调色。
+- 主副标题：`.tta-lede` 整句斜体，使用强调色；中文斜体靠 `font-synthesis`。
 - 斜体、粗体强调、下划线、波浪线、高亮、非黑强调色，左右都留空距。
 - 四步总览用每列短横线、引用句和底注，不用贯穿全宽的色线。
 - 一套演示的 accent 必须同属一色相。
@@ -95,8 +96,10 @@ npx skills add Aafff623/tta-ppt
 - 常用 starter 已带对应结构；换文案时保留标记。`blank` 除外。
 - `press-folio` 是第六个方向，不是默认。对照或开场页可复制刊头、双发丝和点阵底；不要铺到整套默认页。
 - 衬线包是 OFL 的 Noto Serif SC。首次使用先问用户，再 `scripts/tta-ppt fonts install --yes`。未安装时回退宋体。
+- 证据页可选用 `color-window`：接到现有 `.tta-bleed`，椭圆窗 `arch`、矩形窗 `frame`。有刊头、章节顶栏或发丝时必须 `data-inset="shot"`。不是新方向，也不改默认皮肤。
+- 确认正式预览后构建 `演示文稿.html`，再导出 `演示文稿.pptx`。不要只交付 HTML。
 
-完整条文在 `references/components.md`。共 25 个独立 starter、6 个方向。
+完整条文在 `references/components.md`。共 26 个独立 starter、6 个方向。
 
 </details>
 

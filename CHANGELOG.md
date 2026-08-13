@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.0.5 — 2026-08-13
+
+把有色窗接到现有 bleed，并把确认预览后的收束改成 HTML 加 PPTX。默认清新皮肤和刊头简报不变。
+
+### 有色窗
+
+- 新 starter `color-window`。公开 starter 现为 26 个。
+- `.tta-bleed` 支持 `data-window="arch"|"frame"`，可选 `data-break="out"`。
+- 有顶栏时必须 `data-inset="shot"`。有章节顶栏时把导航钉在 `.chrome` 顶部。
+- `.tta-lede` 用强调色做整句颜色渲染，中文斜体靠 `font-synthesis`。
+
+### 流程
+
+- 用户确认正式预览后，构建 `演示文稿.html`，再导出 `演示文稿.pptx`。HTML 仍是规范成品；PPTX 是默认混合交付，不再是“只有用户明确要求才导出”。
+- `status` 在 HTML 已写出、PPTX 缺失或落后时返回 `export-pptx`；两者都现成才 `complete`。
+- PPTX 导出前等待页面加载完成，避免 Chrome 尚未解析完就截层。
+- `doctor` 检查是否安装 `python-pptx`。
+
+### 版本
+
+GitHub Release 与 `VERSION` 为 `0.0.5`。
+
 ## 0.0.4 — 2026-08-13
 
 CLI 与打包清单跟公开版本对齐，并在 Windows 上按常见安装路径查找 Chrome。默认清新皮肤和 0.0.3 刊头简报不变。
