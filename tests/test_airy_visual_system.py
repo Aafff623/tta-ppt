@@ -75,7 +75,7 @@ class AiryVisualSystemTests(unittest.TestCase):
 
     def test_starters_have_guidance_families_and_copy_without_rewrite(self) -> None:
         listing = tta_ppt.starter_list()
-        self.assertEqual(len(listing["starters"]), 25)
+        self.assertEqual(len(listing["starters"]), 26)
         self.assertEqual(set(listing["starters"]), set(listing["guidance"]))
         self.assertGreaterEqual(len(listing["composition_families"]), 4)
         self.assertEqual(set().union(*map(set, listing["composition_families"].values())), set(listing["starters"]))
@@ -83,7 +83,7 @@ class AiryVisualSystemTests(unittest.TestCase):
             project = init_project(Path(directory) / "deck", "Starters")
             for index, name in enumerate(listing["starters"], 1):
                 tta_ppt.slide_add(project, f"s{index}", name, name, None)
-            self.assertEqual(len(tta_ppt.slide_check(project)["slides"]), 25)
+            self.assertEqual(len(tta_ppt.slide_check(project)["slides"]), 26)
             confirm_outline(project)
 
     def test_four_up_rails_with_repeated_second_layers_receive_advice(self) -> None:
@@ -203,7 +203,7 @@ class AiryVisualSystemTests(unittest.TestCase):
 
     def test_emphasis_spacing_and_track_opt_in_live_in_runtime(self) -> None:
         css = (ROOT / "assets" / "runtime" / "deck.css").read_text(encoding="utf-8")
-        self.assertIn(".tta-em,.tta-lede em{font-style:italic;padding:0 .42em}", css)
+        self.assertIn(".tta-em,.tta-lede em{color:var(--accent-warm);font-style:italic;padding:0 .42em}", css)
         self.assertIn('.tta-lede{max-width:940px;margin:0;color:var(--accent-warm);', css)
         self.assertIn("font-style:italic}", css)
         self.assertIn('.tta-track[data-connect="line"]::before', css)

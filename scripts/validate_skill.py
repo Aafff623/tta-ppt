@@ -103,11 +103,11 @@ def validation_errors() -> list[str]:
         "blank", "statement", "title-media", "comparison", "sequence", "data", "evidence", "section", "ending",
         "problem-canvas", "converge", "process-rail", "feature-grid", "annotated-showcase", "browser-showcase",
         "editorial-feature", "relationship-map", "hierarchy-tree", "cycle", "metric-spotlight", "quote-focus",
-        "step-focus",         "bleed-split", "media-collage", "press-folio",
+        "step-focus",         "bleed-split", "media-collage", "color-window", "press-folio",
     }
     actual_starters = {path.stem for path in starter_files}
     if actual_starters != expected_starters:
-        errors.append("assets/starters must contain exactly the 25 public standalone starters")
+        errors.append("assets/starters must contain exactly the 26 public standalone starters")
     for path in starter_files:
         _validate_starter(path, errors)
 
@@ -177,6 +177,7 @@ def validation_errors() -> list[str]:
         '.tta-hair-pair',
         '.tta-bleed', '.tta-relationship', '.tta-relationship-node', '.tta-relationship-link',
         'data-decor="dots"', 'data-motif="ring"', '.tta-shape-window', 'data-media-treatment="mono"',
+        'data-window="arch"', '.tta-window-pane', 'data-inset="shot"',
     ):
         if contract not in runtime_text:
             errors.append(f"runtime must expose the airy visual contract: {contract}")
@@ -185,6 +186,7 @@ def validation_errors() -> list[str]:
     for contract in (
         "55%–70%", "浅色比较或特征卡", "垂直居中",
         'data-decor="dots"',         "tta-main-fill", "tta-copy-center", "tta-marker", "0.0.2 笔记强调", "0.0.3 刊头简报", "tta-mast", "dot-grid",
+        "有色窗", "data-window", "data-inset=\"shot\"", "tta-chapters", "0.0.5 有色窗",
     ):
         if contract not in components_text:
             errors.append(f"components.md must preserve the design contract: {contract}")
@@ -192,9 +194,12 @@ def validation_errors() -> list[str]:
         "tta-tone", "最短执行路径", "slide add <项目> <页面ID>",
         "进入正式预览的条件", "只执行 next", "内容页至少有一处笔记强调", "保留 starter 里的荧光笔",
         "刊头简报", "fonts install --yes",
+        "有色窗", "color-window", "data-inset=\"shot\"", "演示文稿.pptx",
     ):
         if contract not in skill_text:
             errors.append(f"SKILL.md must preserve the workflow contract: {contract}")
+    if "只有用户明确需要 PowerPoint" in skill_text:
+        errors.append("SKILL.md must export PPTX after confirmed preview, not only on explicit request")
     process_rail = STARTERS / "process-rail.html"
     process_source = process_rail.read_text(encoding="utf-8") if process_rail.is_file() else ""
     if process_source.count('class="step"') != 4 or process_source.count('class="rail-note"') != 1:
@@ -205,6 +210,7 @@ def validation_errors() -> list[str]:
         "data": 'data-style="rules"',
         "cycle": "tta-scribble",
         "press-folio": "tta-mast",
+        "color-window": "tta-window-pane",
     }
     for name, token in starter_seeds.items():
         source = (STARTERS / f"{name}.html").read_text(encoding="utf-8") if (STARTERS / f"{name}.html").is_file() else ""
@@ -266,8 +272,8 @@ def validation_errors() -> list[str]:
     starter_deck = ROOT / "assets" / "starter" / "deck.json"
     if starter_deck.is_file() and '"direction": "fresh-default"' not in starter_deck.read_text(encoding="utf-8"):
         errors.append("assets/starter/deck.json must declare the fresh-default direction")
-    if "25 个真实独立 starter" not in skill_text or "4 类构图" not in skill_text:
-        errors.append("SKILL.md must document the 25-starter, four-family visual workflow")
+    if "26 个真实独立 starter" not in skill_text or "4 类构图" not in skill_text:
+        errors.append("SKILL.md must document the 26-starter, four-family visual workflow")
     return errors
 
 

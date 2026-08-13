@@ -42,6 +42,7 @@ STARTER_GUIDANCE = {
     "quote-focus": "把一段可核验引用作为整页的主角；可用横线压字或竖色轨，不要两种同时抢。",
     "step-focus": "展开总览中的一个关键行动，而不是缩小全部步骤。",
     "bleed-split": "让本地媒体拥有一侧舞台，文字保持清晰安全区。",
+    "color-window": "有色窗：同一张本地证据，窗外线感延展、窗内饱和。接到现有 bleed，用 data-inset=shot 对齐右侧配图槽，不要顶到上沿。",
     "media-collage": "组织三项本地材料为主辅关系，而非平均相册。",
     "press-folio": "刊头简报：通栏刊头、双发丝对照和点阵底。适合开场或对照页；不要改成默认皮肤。",
 }
@@ -52,7 +53,7 @@ COMPOSITION_FAMILIES = {
     "sequence": ("sequence", "process-rail", "cycle"),
     "hierarchy": ("feature-grid", "editorial-feature", "problem-canvas"),
     "relationship": ("converge", "relationship-map", "hierarchy-tree"),
-    "evidence": ("title-media", "evidence", "annotated-showcase", "browser-showcase", "media-collage"),
+    "evidence": ("title-media", "evidence", "annotated-showcase", "browser-showcase", "media-collage", "color-window"),
     "data": ("data",),
 }
 

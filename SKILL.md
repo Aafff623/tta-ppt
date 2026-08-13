@@ -1,6 +1,6 @@
 ---
 name: tta-ppt
-description: 使用 tta-ppt 创建、修改、续做、检查和构建 16:9 HTML 演示文稿，并按需导出混合可编辑 PPTX。默认搭配 tta-tone；页面遵守章节开场，内容页使用荧光笔、旁注、三线表和机制手绘。可选刊头简报方向（刊头、双发丝、点阵底）与授权后安装的 Noto Serif SC 字体包。适用于从主题、文档或材料新建演示，逐页精修现有项目，以及用户提到 PPT、幻灯片、演示文稿或汇报稿时。
+description: 使用 tta-ppt 创建、修改、续做、检查和构建 16:9 HTML 演示文稿，确认预览后导出混合可编辑 PPTX。默认搭配 tta-tone；页面遵守章节开场，内容页使用荧光笔、旁注、三线表和机制手绘。证据页可选用有色窗（接到现有 bleed，有顶栏时必须 data-inset=shot）。可选刊头简报方向（刊头、双发丝、点阵底）与授权后安装的 Noto Serif SC 字体包。适用于从主题、文档或材料新建演示，逐页精修现有项目，以及用户提到 PPT、幻灯片、演示文稿或汇报稿时。
 ---
 
 # tta-ppt
@@ -23,7 +23,7 @@ scripts/tta-ppt
 - `deck.json`：页面顺序和全局主题。
 - `outline.md`：创作参考，不是页面合同。
 
-不要直接修改 `预览.html` 或 `演示文稿.html`，不要替用户确认。
+不要直接修改 `预览.html`、`演示文稿.html` 或 `演示文稿.pptx`，不要替用户确认。
 
 ## 最短执行路径
 
@@ -80,7 +80,7 @@ scripts/tta-ppt status <项目> --json --intent edit --slide <页码或ID>
 - `ask_user_to_confirm_outline`：展示 `next.artifact` 并停止。用户确认后原样执行 `next.command_on_confirm`；用户要求修改时运行 `status <项目> --json --intent edit`，只编辑返回的 `next.path`，再执行 `next.rerun`。
 - `ask_user_to_confirm_preview`：展示 `next.artifact` 并停止。用户确认后原样执行 `next.command_on_confirm`；用户提出页面反馈时使用 `status <项目> --json --intent edit --slide <页码或ID>`。
 - `author_slides`：依据 `next.brief` 逐页创作或调整。每次只读写一张 `slides/*.html`；完成一张后重新运行 `status`。
-- `complete`：停止，演示已经完成。
+- `complete`：停止。`演示文稿.html` 与 `演示文稿.pptx` 都已写出。
 - `edit_outline`：只编辑 `next.path`。大纲若列出页面标题，每条必须是观点/判断句，不能用「市场分析」「项目背景」这类目录词。完成后执行 `next.rerun`。
 - `edit_slide`：只编辑 `next.path`，依据 `next.issues` 修复真实 HTML，完成后执行 `next.rerun`。
 - `fix_media`：只处理 `next.path`、`next.issues` 和项目内相关素材，完成后执行 `next.rerun`。
@@ -93,7 +93,7 @@ scripts/tta-ppt status <项目> --json --intent edit --slide <页码或ID>
 
 第一次进入 `author_slides` 时完整读取 `references/components.md`。它是视觉层级、版式节奏、构图家族、网格、字号、纵向占满、分栏、表面纹理和媒体组件的唯一设计规范；主 Skill 不重复这些数值和 API。
 
-先打开 starter catalog 样张，再按当前页关系选择 starter。查看 25 个真实独立 starter 的紧凑目录，只在当前页面需要时读取一个具体 starter：
+先打开 starter catalog 样张，再按当前页关系选择 starter。查看 26 个真实独立 starter 的紧凑目录，只在当前页面需要时读取一个具体 starter：
 
 ```text
 scripts/tta-ppt starter list --json
@@ -122,6 +122,7 @@ scripts/tta-ppt slide remove <项目> <页面ID>
 - 若使用 `.tta-folio` 章节号：该页只做开场；下一页必须展开该章内容。不要让 01、02、03 连着各占一页。
 - 主副标题结构里，`.tta-lede` 用斜体和强调色。斜体、粗体强调、下划线、波浪线、高亮或非黑强调色，左右都留空距；用 `.tta-em`、`.tta-highlight`、`.tta-mark`、`.tta-wave`、`.tta-marker`，不要手搓贴死相邻字。
 - 内容页至少有一处笔记强调：`.tta-marker`、`.tta-ann`、`.tta-table[data-style="rules"]` 或 `.tta-scribble`。章节开场可以只在 lede 点一个短词。同一页不超过两种强调。API 见 `references/components.md` 的「笔记强调零件」。
+- 证据页可用 `color-window`：接到现有 `.tta-bleed`，`data-window` 为 `arch` 或 `frame`。有刊头、章节顶栏或发丝时必须 `data-inset="shot"`。API 见 `references/components.md` 的「有色窗」。
 - 文案针对具体汇报场合，不是组件目录。不要把提示句写进页眉。每个内容模块至少一张图。
 - 真实截图、数据、引文和界面保持保真；概念视觉不能伪装成事实证据。
 - 页面不依赖自定义 JavaScript、远程资源、绝对本地路径或跨页全局 CSS。
@@ -174,6 +175,8 @@ scripts/tta-ppt theme set <项目> --direction <方向> [--palette <名称>] [--
 
 `press-folio`（刊头简报）是第六个方向，不是默认皮肤。它与 `editorial-story` 共用 dusty-plum + editorial + soft，差别在页面零件：通栏 `.tta-mast`、`.tta-hair-pair` 双发丝和按页选用的 `data-bg="dot-grid"`。对照或开场页优先复制 `press-folio` starter；收尾页把右标写成 `End`。不要把点阵底或刊头铺到整套默认页上。
 
+有色窗是证据页可选模板，不是新方向，也不改默认 `fresh-default` 皮肤。
+
 衬线标题依赖 Noto Serif SC。Skill 只内嵌清单和 OFL，不内嵌字体文件。若 `status` 出现 `missing-serif-pack`，先问用户是否安装刊头衬线包（OFL-1.1，约 3 MB，写入 `~/.tta-ppt/fonts`）。用户同意后再运行：
 
 ```text
@@ -183,10 +186,10 @@ scripts/tta-ppt fonts install --yes [--project <项目>]
 
 没有 `--yes` 时只打印将要下载的文件，不联网。未授权或未安装时回退系统宋体，不阻塞预览。不要下载清单以外的字体。
 
-最终 HTML 固定为项目根目录的 `演示文稿.html`。只有用户明确需要 PowerPoint，并且正式预览已经确认后，才运行：
+用户确认正式预览后：构建项目根目录的 `演示文稿.html`，再导出 `演示文稿.pptx`。不要在确认预览前导出，也不要只交付 HTML。HTML 是规范成品；PPTX 是混合可编辑交付物。
 
 ```text
 scripts/tta-ppt export-pptx <项目>
 ```
 
-HTML 是规范成品；PPTX 是混合可编辑交付物。`pptx-editability.json` 必须逐页说明原生文字、原生媒体、栅格背景和不支持结构。
+`pptx-editability.json` 必须逐页说明原生文字、原生媒体、栅格背景和不支持结构。

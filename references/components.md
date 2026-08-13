@@ -218,7 +218,7 @@ var(--tta-gap-lg)
 </div>
 ```
 
-- `.tta-lede`：主标题下的副标题。整句斜体，字重略重于正文（runtime `500`），使用强调色（默认 `--accent-warm`），最多两行。
+- `.tta-lede`：主标题下的副标题。整句斜体，字重略重于正文（runtime `500`），使用强调色（默认 `--accent-warm`）做颜色渲染，最多两行。不要把副标题写成灰色正文再斜一下。
 - `.tta-rule`：聚焦页使用的强调短尺，跟在主张之后，一页最多一处。
 - `.tta-mast`：通栏刊头。左英文 kicker（`.tta-mast-kicker`），右斜体尾标（`.tta-mast-end`，收尾页写 `End`）。放在 `.tta-slide` 下，不要塞进标题流。一页最多一处；有刊头时不要再重复 `.tta-label`。
 - `.tta-hair-pair`：上块 `data-hair="under"`（下沿发丝）+ 下块 `data-hair="over"`（上沿发丝），中间留出一条空隙。用来分开标题区和对照正文，不要和 `.tta-rule` 粗尺叠用。
@@ -315,7 +315,7 @@ var(--tta-gap-lg)
 
 ### 主副标题
 
-`h1` + `.tta-lede` 出现时，副标题整句斜体，并用强调色。不要把副标题写成灰色正文字。标题使用当前主题的中文字重 `650`，不要退回浏览器默认的细字或假粗。需要刊头时用 `.tta-mast`，不要手写一套页眉。
+`h1` + `.tta-lede` 出现时，副标题整句斜体，并用强调色做颜色渲染，不能看起来像灰色正文字。中文斜体往往不明显，颜色必须先被看见。标题使用当前主题的中文字重 `650`，不要退回浏览器默认的细字或假粗。需要刊头时用 `.tta-mast`，不要手写一套页眉。
 
 ### 强调空距
 
@@ -352,6 +352,15 @@ var(--tta-gap-lg)
 - 收尾页若用刊头，右标写 `End`，左标写 `Close` 或场合英文。
 - `comparison` 仍可只用双发丝、不用刊头；`statement` 仍是清新开场。
 - 衬线包是 OFL 的 Noto Serif SC 简体子集。未安装时回退宋体；安装必须先问用户，再 `fonts install --yes`。
+
+## 0.0.5 有色窗
+
+0.0.1–0.0.3 仍然有效。有色窗是证据页可选模板，接到现有 `.tta-bleed`，不是新默认皮肤，也不是第七个方向。
+
+- starter：`color-window`。椭圆窗 `data-window="arch"`，矩形窗 `data-window="frame"`。
+- 有刊头、章节顶栏或发丝时必须 `data-inset="shot"`。有 `.tta-chapters` 时把章节钉在 `.chrome` 顶部。
+- `.tta-lede` 用强调色做整句颜色渲染；中文斜体靠 `font-synthesis`。
+- 选择器和 HTML 写法见下文「媒体与证据」。
 
 ## 背景与局部装饰
 
@@ -451,6 +460,17 @@ var(--tta-gap-lg)
 ```
 
 `.tta-bleed` 支持 `data-side="left|right"` 和可选的 `data-cut="diagonal"`。`.tta-media` 支持自然、弱化、黑白处理，以及 `left-fade|right-fade|bottom-ink|accent-wash` overlay 和 `soft-edges|fade-bottom` mask。
+
+有色窗接到现有 `.tta-bleed`，不要另起一套媒体系统。椭圆窗写 `data-window="arch"`，矩形窗写 `data-window="frame"`，两种都是可用的证据模板。同一张本地照片：窗外用 `.tta-window-extend` 做线感延展，窗内用 `.tta-window-pane` 保持饱和色。主体溢出窗框时再加 `data-break="out"`，并用 `.tta-window-fill-break`。有刊头、章节顶栏或发丝时必须写 `data-inset="shot"`：窗体落到右侧配图槽，不要顶到页面上沿，也不要压住顶栏横线。有 `.tta-chapters` 时上沿 120px，章节钉在 `.chrome` 顶部，不要和标题一起垂直居中。角落只留短标，不要把判断压进窗里。默认 fresh-default 皮肤不动。
+
+```html
+<div class="tta-bleed tta-media" data-side="right" data-window="arch" data-inset="shot">
+  <img class="tta-window-extend" src="../assets/photos/example.jpg" alt="" aria-hidden="true">
+  <div class="tta-window-pane">
+    <img class="tta-window-fill" src="../assets/photos/example.jpg" alt="可核验的现场证据">
+  </div>
+</div>
+```
 
 `data-bleed="left|right|top|bottom|full"` 只用于有意触达页面边缘的内容。跨越安全区的纯装饰标记 `data-decoration`。
 

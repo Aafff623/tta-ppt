@@ -26,7 +26,7 @@ NAMES = (
     "problem-canvas", "converge", "process-rail", "feature-grid",
     "annotated-showcase", "browser-showcase",
     "editorial-feature", "relationship-map", "hierarchy-tree", "cycle", "metric-spotlight", "quote-focus",
-    "step-focus", "bleed-split", "media-collage", "press-folio",
+    "step-focus", "bleed-split", "media-collage", "color-window", "press-folio",
 )
 
 
@@ -128,6 +128,17 @@ class HtmlStarterTests(unittest.TestCase):
         self.assertIn("tta-hair-pair", source)
         self.assertIn("tta-marker", source)
         self.assertNotIn("tta-label", source)
+
+    def test_color_window_starter_uses_arch_pane_and_extend(self) -> None:
+        source = self.starter_text("color-window")
+        self.assertIn('data-window="arch"', source)
+        self.assertIn('data-inset="shot"', source)
+        self.assertIn("tta-window-extend", source)
+        self.assertIn("tta-window-pane", source)
+        self.assertIn("tta-window-fill", source)
+        self.assertIn('aria-hidden="true"', source)
+        self.assertIn("tta-marker", source)
+        self.assertIn("tta-copy-center", source)
 
     def test_starter_deck_contains_deck_level_metadata(self) -> None:
         data = json.loads((ROOT / "assets" / "starter" / "deck.json").read_text(encoding="utf-8"))
