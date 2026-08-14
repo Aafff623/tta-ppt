@@ -144,6 +144,20 @@ class RenderedDomCoverageTests(unittest.TestCase):
             self.assertTrue(all(not item["native"] for item in list_items))
             self.assertEqual(len(layouts[1]["images"]), 1)
             self.assertFalse(layouts[1]["images"][0]["native"])
+            cover_box = layouts[0]["slideBox"]
+            self.assertGreaterEqual(float(cover_box["width"]), 1800)
+            self.assertGreaterEqual(float(cover_box["height"]), 1000)
+            from PIL import Image
+            captured = Image.open(layouts[0]["background"]).convert("L")
+            self.assertGreaterEqual(captured.width, 1800)
+            self.assertGreaterEqual(captured.height, 1000)
+            bbox = captured.point(lambda pixel: 255 if pixel < 245 else 0).getbbox()
+            self.assertIsNotNone(bbox)
+            left, top, right, bottom = bbox
+            self.assertLess(left / captured.width, 0.15)
+            self.assertLess(top / captured.height, 0.15)
+            self.assertGreater(right / captured.width, 0.85)
+            self.assertGreater(bottom / captured.height, 0.85)
 
     def test_pptx_layout_closes_and_hides_overview_chrome_before_capture(self) -> None:
         expression = pptx_export._layout_expression(0)
@@ -152,6 +166,25 @@ class RenderedDomCoverageTests(unittest.TestCase):
         self.assertIn("all slides must be restored to stage before PPTX capture", expression)
         self.assertIn(".deck-overview-toggle,.deck-overview", expression)
         self.assertIn("chromeHidden:exportChrome.every", expression)
+        self.assertIn("tta-pptx-freeze", expression)
+        self.assertIn("wrapped text stays in the raster background", expression)
+        self.assertIn("native text would overflow the PowerPoint box", expression)
+        self.assertNotIn("line_spacing", __import__("inspect").getsource(pptx_export._add_text))
+        self.assertIn("apply('transform','none')", expression)
+        self.assertIn("stage not frozen at origin", expression)
+        self.assertIn("MutationObserver", expression)
+
+    def test_box_emus_maps_a_half_size_stage_onto_the_full_slide(self) -> None:
+        left, top, width, height = pptx_export._box_emus(
+            {"x": 0, "y": 0, "width": 960, "height": 540},
+            {"x": 12, "y": 8, "width": 960, "height": 540},
+        )
+        self.assertEqual((left, top, width, height), (0, 0, pptx_export.SLIDE_WIDTH_EMU, pptx_export.SLIDE_HEIGHT_EMU))
+        half_left, _, half_width, _ = pptx_export._box_emus(
+            {"x": 0, "y": 0, "width": 480, "height": 540},
+            {"width": 960, "height": 540},
+        )
+        self.assertEqual((half_left, half_width), (0, pptx_export.SLIDE_WIDTH_EMU // 2))
 
 
 class ChromeDiscoveryTests(unittest.TestCase):

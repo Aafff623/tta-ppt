@@ -58,7 +58,8 @@ def _browser_session(chrome: str, html_path: Path) -> tuple[subprocess.Popen, te
         "--disable-background-networking", "--disable-component-update", "--disable-default-apps",
         "--disable-features=PaintHolding,RenderDocument", "--disable-sync", "--force-color-profile=srgb",
         "--force-device-scale-factor=1", "--hide-scrollbars", "--metrics-recording-only", "--no-first-run",
-        "--window-size=1920,1080", f"--user-data-dir={profile}", "--remote-debugging-port=0", html_path.resolve().as_uri(),
+        "--enable-features=CDPScreenshotNewSurface", "--window-size=1920,1080",
+        f"--user-data-dir={profile}", "--remote-debugging-port=0", html_path.resolve().as_uri(),
     ]
     process = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     try:
@@ -81,6 +82,13 @@ def _browser_session(chrome: str, html_path: Path) -> tuple[subprocess.Popen, te
         _cdp_command(socket, command_id, "Page.enable")
         command_id += 1
         _cdp_command(socket, command_id, "Runtime.enable")
+        command_id += 1
+        _cdp_command(
+            socket,
+            command_id,
+            "Emulation.setDeviceMetricsOverride",
+            {"width": SLIDE_WIDTH_PX, "height": SLIDE_HEIGHT_PX, "deviceScaleFactor": 1, "mobile": False},
+        )
         command_id += 1
         ready = (
             "document.readyState === 'complete' && "
@@ -109,6 +117,12 @@ def _layout_expression(slide_index: int) -> str:
     return f"""(async () => {{
       await document.fonts?.ready;
       await Promise.all([...document.images].map(image => image.complete ? Promise.resolve() : new Promise(done => {{ image.onload = image.onerror = done; }})));
+      if (!document.getElementById('tta-pptx-freeze')) {{
+        const freeze = document.createElement('style');
+        freeze.id = 'tta-pptx-freeze';
+        freeze.textContent = 'html,body{{width:1920px!important;height:1080px!important;overflow:hidden!important;margin:0!important}}.deck-viewport,.slide-preview-viewport{{position:fixed!important;inset:0!important;width:1920px!important;height:1080px!important}}.deck-stage-shell,.slide-preview-shell{{position:relative!important;width:1920px!important;height:1080px!important}}.deck-stage,.slide-preview-stage{{position:absolute!important;left:0!important;top:0!important;width:1920px!important;height:1080px!important;transform:none!important;transform-origin:top left!important}}';
+        document.documentElement.appendChild(freeze);
+      }}
       document.documentElement.style.cssText += ';width:1920px!important;height:1080px!important';
       document.body.style.cssText += ';width:1920px!important;height:1080px!important;overflow:hidden!important';
       const viewport = document.querySelector('.deck-viewport,.slide-preview-viewport');
@@ -120,14 +134,31 @@ def _layout_expression(slide_index: int) -> str:
       if (overview && !overview.hidden) throw new Error('overview must be closed before PPTX capture');
       const exportChrome = [...document.querySelectorAll('.deck-counter,.progress-bar,.next-preview,.deck-overview-toggle,.deck-overview')];
       exportChrome.forEach(node => node.style.display = 'none');
-      if (viewport) viewport.style.cssText += ';position:fixed!important;inset:0!important;width:1920px!important;height:1080px!important';
-      if (shell) shell.style.cssText += ';position:relative!important;width:1920px!important;height:1080px!important';
-      stage.style.cssText += ';position:absolute!important;left:0!important;top:0!important;width:1920px!important;height:1080px!important;transform:none!important';
+      if (viewport) {{ viewport.style.setProperty('position','fixed','important'); viewport.style.setProperty('inset','0','important'); viewport.style.setProperty('width','1920px','important'); viewport.style.setProperty('height','1080px','important'); }}
+      if (shell) {{ shell.style.setProperty('width','1920px','important'); shell.style.setProperty('height','1080px','important'); }}
+      const lockStage = () => {{
+        const apply = (name, value) => {{
+          if (stage.style.getPropertyValue(name) !== value || stage.style.getPropertyPriority(name) !== 'important') {{
+            stage.style.setProperty(name, value, 'important');
+          }}
+        }};
+        apply('position','absolute');
+        apply('left','0px');
+        apply('top','0px');
+        apply('width','1920px');
+        apply('height','1080px');
+        apply('transform-origin','top left');
+        apply('transform','none');
+      }};
+      lockStage();
+      const locker = new MutationObserver(lockStage);
+      locker.observe(stage, {{attributes:true, attributeFilter:['style']}});
       const slides = [...document.querySelectorAll('.tta-slide')], slide = slides[{slide_index}];
       if (!slide) throw new Error('missing slide index {slide_index}');
       if (stage.querySelectorAll(':scope > .tta-slide').length !== slides.length) throw new Error('all slides must be restored to stage before PPTX capture');
       slides.forEach((node, index) => {{ node.classList.toggle('active', index === {slide_index}); node.style.cssText += index === {slide_index} ? ';display:block!important;visibility:visible!important;opacity:1!important;transition:none!important' : ';display:none!important;visibility:hidden!important;opacity:0!important;transition:none!important'; }});
       await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      lockStage();
       const visible = node => {{ if (!node?.getClientRects().length) return false; const s=getComputedStyle(node); return s.display !== 'none' && s.visibility !== 'hidden' && Number(s.opacity || 1) > .001; }};
       const boxFor = node => {{ const b=node.getBoundingClientRect(), root=slide.getBoundingClientRect(); return {{x:b.left-root.left,y:b.top-root.top,width:b.width,height:b.height}}; }};
       const styledAncestor = node => {{
@@ -148,6 +179,9 @@ def _layout_expression(slide_index: int) -> str:
         const s=getComputedStyle(node), value=(node.textContent || '').replace(/\\s+/g,' ').trim(), box=boxFor(node);
         const generated = pseudo => {{ const content=getComputedStyle(node,pseudo).content; return content && !['none','normal','""',"''"].includes(content); }};
         const zero = raw => Math.abs(parseFloat(raw || '0')) < .01;
+        const fontPx = parseFloat(s.fontSize) || 16;
+        const wrapped = box.height > fontPx * 1.85;
+        const overflow = [...value].length * fontPx > box.width * 0.86 || fontPx > box.height;
         const native=box.width > .5 && box.height > .5
           && s.transform === 'none' && s.filter === 'none' && s.opacity === '1'
           && s.textShadow === 'none' && s.textDecorationLine === 'none'
@@ -157,8 +191,9 @@ def _layout_expression(slide_index: int) -> str:
           && [s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft].every(zero)
           && [s.borderTopWidth,s.borderRightWidth,s.borderBottomWidth,s.borderLeftWidth].every(zero)
           && (!s.backgroundColor || s.backgroundColor === 'rgba(0, 0, 0, 0)')
-          && !generated('::before') && !generated('::after');
-        const item={{index,selector:`${{node.tagName.toLowerCase()}}:nth-leaf(${{index+1}})`,text:value,tag:node.tagName.toLowerCase(),box,fontFamily:s.fontFamily,fontSize:s.fontSize,fontWeight:s.fontWeight,fontStyle:s.fontStyle,color:s.color,textAlign:s.textAlign,lineHeight:s.lineHeight,letterSpacing:s.letterSpacing,whiteSpace:s.whiteSpace,native,reason:native ? '' : 'computed text style is not safely representable as native PowerPoint text'}};
+          && !generated('::before') && !generated('::after')
+          && !wrapped && !overflow;
+        const item={{index,selector:`${{node.tagName.toLowerCase()}}:nth-leaf(${{index+1}})`,text:value,tag:node.tagName.toLowerCase(),box,fontFamily:s.fontFamily,fontSize:s.fontSize,fontWeight:s.fontWeight,fontStyle:s.fontStyle,color:s.color,textAlign:s.textAlign,lineHeight:s.lineHeight,letterSpacing:s.letterSpacing,whiteSpace:s.whiteSpace,native,reason:native ? '' : (wrapped ? 'wrapped text stays in the raster background' : (overflow ? 'native text would overflow the PowerPoint box' : 'computed text style is not safely representable as native PowerPoint text'))}};
         if (native) node.style.visibility='hidden'; return item;
       }}).filter(item => item.box.width > .5 && item.box.height > .5);
       const images=[...slide.querySelectorAll('img')].filter(visible).map((node,index) => {{
@@ -167,7 +202,12 @@ def _layout_expression(slide_index: int) -> str:
         if (native) node.style.visibility='hidden'; return item;
       }});
       await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
-      return {{slideId:slide.dataset.slideId || '',title:slide.dataset.title || '',text,images,slideBox:boxFor(slide),chromeHidden:exportChrome.every(node => getComputedStyle(node).display === 'none')}};
+      lockStage();
+      const root = slide.getBoundingClientRect();
+      if (Math.abs(root.x) > 2 || Math.abs(root.y) > 2 || root.width < 1800 || root.height < 1000) {{
+        throw new Error('stage not frozen at origin: ' + root.x + ',' + root.y + ' ' + root.width + 'x' + root.height);
+      }}
+      return {{slideId:slide.dataset.slideId || '',title:slide.dataset.title || '',text,images,slideBox:{{x:root.x,y:root.y,width:root.width,height:root.height}},chromeHidden:exportChrome.every(node => getComputedStyle(node).display === 'none')}};
     }})()"""
 
 
@@ -190,7 +230,25 @@ def collect_render_layers(chrome: str, html_path: Path, deck: dict, background_d
             layout = remote.get("value")
             if not isinstance(layout, dict) or not layout.get("slideId"):
                 raise RuntimeError(f"Rendered slide {index + 1} is missing its data-slide-id.")
-            screenshot = _cdp_command(socket, command_id, "Page.captureScreenshot", {"format": "png", "fromSurface": True, "clip": {"x": 0, "y": 0, "width": SLIDE_WIDTH_PX, "height": SLIDE_HEIGHT_PX, "scale": 1}}); command_id += 1
+            slide_box = layout.get("slideBox") if isinstance(layout.get("slideBox"), dict) else {}
+            clip_x = float(slide_box.get("x") or 0)
+            clip_y = float(slide_box.get("y") or 0)
+            clip_w = float(slide_box.get("width") or 0)
+            clip_h = float(slide_box.get("height") or 0)
+            if clip_w < 8 or clip_h < 8:
+                raise RuntimeError(f"Rendered slide {index + 1} has no measurable stage rectangle.")
+            screenshot = _cdp_command(
+                socket,
+                command_id,
+                "Page.captureScreenshot",
+                {
+                    "format": "png",
+                    "fromSurface": True,
+                    "captureBeyondViewport": True,
+                    "clip": {"x": clip_x, "y": clip_y, "width": clip_w, "height": clip_h, "scale": 1},
+                },
+            )
+            command_id += 1
             destination = background_dir / f"slide-{index + 1:03d}.png"
             destination.write_bytes(base64.b64decode(screenshot["data"]))
             layout["background"] = str(destination)
@@ -216,6 +274,19 @@ def classify_rendered_slide(layout: dict) -> dict:
 
 def _px_to_emu(value: float) -> int:
     return round(float(value) * SLIDE_WIDTH_EMU / SLIDE_WIDTH_PX)
+
+
+def _box_emus(box: dict, slide_box: dict | None = None) -> tuple[int, int, int, int]:
+    """Map slide-local CSS pixels onto the 16:9 PPTX stage."""
+    frame = slide_box if isinstance(slide_box, dict) else {}
+    width = max(float(frame.get("width") or SLIDE_WIDTH_PX), 1.0)
+    height = max(float(frame.get("height") or SLIDE_HEIGHT_PX), 1.0)
+    return (
+        round(float(box["x"]) * SLIDE_WIDTH_EMU / width),
+        round(float(box["y"]) * SLIDE_HEIGHT_EMU / height),
+        max(1, round(float(box["width"]) * SLIDE_WIDTH_EMU / width)),
+        max(1, round(float(box["height"]) * SLIDE_HEIGHT_EMU / height)),
+    )
 
 
 def _rgb(value: str) -> tuple[int, int, int] | None:
@@ -250,20 +321,23 @@ def _set_east_asian_font(run: Any, typeface: str) -> None:
     east_asia.set("typeface", typeface)
 
 
-def _add_text(slide: Any, item: dict) -> None:
+def _add_text(slide: Any, item: dict, slide_box: dict | None = None) -> None:
     from pptx.dml.color import RGBColor
     from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
     from pptx.util import Pt
-    box = item["box"]
-    shape = slide.shapes.add_textbox(_px_to_emu(box["x"]), _px_to_emu(box["y"]), max(1, _px_to_emu(box["width"])), max(1, _px_to_emu(box["height"])))
-    frame = shape.text_frame; frame.clear(); frame.margin_left = frame.margin_right = frame.margin_top = frame.margin_bottom = 0; frame.word_wrap = item.get("whiteSpace") not in {"nowrap", "pre"}; frame.auto_size = MSO_AUTO_SIZE.NONE; frame.vertical_anchor = MSO_ANCHOR.TOP
-    paragraph = frame.paragraphs[0]; paragraph.text = item["text"]; paragraph.space_before = paragraph.space_after = Pt(0)
+    left, top, width, height = _box_emus(item["box"], slide_box)
+    font_px = float(str(item.get("fontSize") or "16").removesuffix("px"))
+    frame = slide_box if isinstance(slide_box, dict) else {}
+    slide_h = max(float(frame.get("height") or SLIDE_HEIGHT_PX), 1.0)
+    height = max(height, round(font_px * 1.3 * SLIDE_HEIGHT_EMU / slide_h))
+    shape = slide.shapes.add_textbox(left, top, width, height)
+    text_frame = shape.text_frame; text_frame.clear(); text_frame.margin_left = text_frame.margin_right = text_frame.margin_top = text_frame.margin_bottom = 0; text_frame.word_wrap = False; text_frame.auto_size = MSO_AUTO_SIZE.NONE; text_frame.vertical_anchor = MSO_ANCHOR.TOP
+    paragraph = text_frame.paragraphs[0]; paragraph.text = item["text"]; paragraph.space_before = paragraph.space_after = Pt(0)
     paragraph.alignment = {"center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT, "end": PP_ALIGN.RIGHT, "justify": PP_ALIGN.JUSTIFY}.get(item.get("textAlign"), PP_ALIGN.LEFT)
     run = paragraph.runs[0]; name = _font_name(item.get("fontFamily", "")); run.font.name = name; _set_east_asian_font(run, name)
-    run.font.size = Pt(float(str(item.get("fontSize") or "16").removesuffix("px")) * .75)
+    run.font.size = Pt(font_px * .75)
     weight = str(item.get("fontWeight") or "400"); run.font.bold = weight == "bold" or (weight.isdigit() and int(weight) >= 600); run.font.italic = item.get("fontStyle") in {"italic", "oblique"}
     if color := _rgb(item.get("color", "")): run.font.color.rgb = RGBColor(*color)
-    if (line_height := str(item.get("lineHeight") or "")).endswith("px"): paragraph.line_spacing = Pt(float(line_height[:-2]) * .75)
 
 
 def _source_to_file(source: str, project: Path, directory: Path, ordinal: int) -> tuple[Path, str | None]:
@@ -286,8 +360,8 @@ def _source_to_file(source: str, project: Path, directory: Path, ordinal: int) -
     return Path(), "rendered image is not a local or embedded source"
 
 
-def _add_picture(slide: Any, image_path: Path, item: dict) -> None:
-    box = item["box"]; left, top, width, height = _px_to_emu(box["x"]), _px_to_emu(box["y"]), _px_to_emu(box["width"]), _px_to_emu(box["height"])
+def _add_picture(slide: Any, image_path: Path, item: dict, slide_box: dict | None = None) -> None:
+    left, top, width, height = _box_emus(item["box"], slide_box)
     source_width, source_height = max(1, int(item.get("naturalWidth") or 1)), max(1, int(item.get("naturalHeight") or 1))
     fit, x_fraction, y_fraction = item.get("objectFit") or "fill", *_object_position(item.get("objectPosition") or "50% 50%")
     if fit == "contain":
@@ -341,12 +415,13 @@ def export_hybrid_pptx(*, project: Path, deck: dict, html_path: Path, chrome: st
         for page, layout in enumerate(layouts, start=1):
             slide = presentation.slides.add_slide(presentation.slide_layouts[6]); slide.shapes.add_picture(layout["background"], 0, 0, width=SLIDE_WIDTH_EMU, height=SLIDE_HEIGHT_EMU)
             classified = classify_rendered_slide(layout); unsupported = list(classified["unsupported"])
-            for item in classified["native_text"]: _add_text(slide, item)
+            slide_box = layout.get("slideBox") if isinstance(layout.get("slideBox"), dict) else {}
+            for item in classified["native_text"]: _add_text(slide, item, slide_box)
             native_media = 0
             for ordinal, item in enumerate(classified["native_images"], start=1):
                 image_path, reason = _source_to_file(str(item.get("src") or ""), project, work, page * 1000 + ordinal)
                 if reason: unsupported.append({"kind": "rendered-image", "selector": item.get("selector"), "source": item.get("src", ""), "reason": reason, "preserved_in": "background"}); continue
-                _add_picture(slide, image_path, item); native_media += 1
+                _add_picture(slide, image_path, item, slide_box); native_media += 1
             unsupported_count = len(unsupported); per_slide.append({"page": page, "slide_id": layout.get("slideId"), "title": layout.get("title"), "native_text_count": len(classified["native_text"]), "native_media_count": native_media, "rasterized_regions": [{"kind": "deterministic-background", "source": str(html_path), "sha256": _sha256(Path(layout["background"])), "contains": "CSS geometry, decoration, and non-native rendered content"}], "unsupported_structure_count": unsupported_count, "unsupported_structures": unsupported})
             total_text += len(classified["native_text"]); total_media += native_media; total_unsupported += unsupported_count
         presentation.save(str(pptx_temp)); _validate_pptx(pptx_temp, len(paths), pptx)
