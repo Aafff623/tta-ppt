@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "584c2a2adbc65f6e625c0a2be4963d89b3ad0991ad0285e55b476d298be604a4",
-      "size": 4586
+      "sha256": "fd5d08b0bfb519a013ed9d166a95b76a47ebadacc8d6aa5683013217b2ac8438",
+      "size": 5095
     },
     {
       "path": "LICENSE",
@@ -27,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "e1d7cb1ac94b232357eefe214a78b27adaf31025397505d45729d4b352458bbc",
-      "size": 6336
+      "sha256": "88f74ff4c6fb4ca434b9954897fc6668f516bab4aad949225e73c76775640955",
+      "size": 6400
     },
     {
       "path": "SKILL.md",
@@ -37,7 +37,7 @@
     },
     {
       "path": "VERSION",
-      "sha256": "4a0f4ca43af103ffb3c1c659297f28760fee2be3d3bf57d52cf2ecaa7021ae52",
+      "sha256": "c7f1810b464b8658441483eaa008a85a8acd0bff16b58070300f1a0a5c650b24",
       "size": 7
     },
     {
@@ -372,8 +372,8 @@
     },
     {
       "path": "references/troubleshooting.md",
-      "sha256": "1a327dbe2756b5c4a4526246aa495bcd913528e357acf674fe520a6a4526ee06",
-      "size": 1541
+      "sha256": "54a9e1802ecbe50506bc2ff2c555e3813f7cc9dca34e1d07d38fbdf10e7c3863",
+      "size": 1848
     },
     {
       "path": "scripts/build_deck.py",
@@ -397,7 +397,7 @@
     },
     {
       "path": "scripts/fonts.py",
-      "sha256": "de4947cd1f7c90f5cceed909553bc68bedbf66cf2b509c1662093270dd953c26",
+      "sha256": "8d80d66b7501b7b4bacc292ce6fd125805e034f21d291f443d47ece699d3faee",
       "size": 12353
     },
     {
@@ -427,8 +427,8 @@
     },
     {
       "path": "scripts/pptx_export.py",
-      "sha256": "7e06edc6c40fe779e83066edf561b6a31326cd9e2253f5c058f68e4b8509566c",
-      "size": 27409
+      "sha256": "74a5e62e6263a80fefc6e081c8ba826f432cb39d1ada51c0def0a918d1b892d2",
+      "size": 31430
     },
     {
       "path": "scripts/preview_deck.py",
@@ -497,8 +497,8 @@
     },
     {
       "path": "tests/test_html_media_pptx.py",
-      "sha256": "9fcd4f20f57132e0ba08e14d4289de88e10249a39f0147831b1855b1c4c15ac3",
-      "size": 9163
+      "sha256": "c9bea1fc7bffb525b37b2c7e83ae36f6d1bba25c45797eba64bfd613ad60ddb6",
+      "size": 11157
     },
     {
       "path": "tests/test_html_starters.py",
@@ -536,7 +536,7 @@
       "size": 3606
     }
   ],
-  "package_version": "0.0.5",
+  "package_version": "0.0.6",
   "schema_version": "tta-ppt.package/v1",
-  "tree_sha256": "7922ac4dcb66f590a2adedc0fcc1b9f02e53512089bec9d9d53c6cea10f3fe3b"
+  "tree_sha256": "1acc991945165b255d788cc9c2e830d7b920189a09332f2731b26d1f27bc145a"
 }
