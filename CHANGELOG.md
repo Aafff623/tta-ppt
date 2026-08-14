@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Runtime
+
+- Windows 上把 junction 当成链接拒绝，避免 runtime 同步写到目录外。
+
 ## 0.0.6 — 2026-08-14
 
 修混合 PPTX 导出的舞台缩放和原生字溢出。HTML 仍是规范成品；确认预览后的交付仍是 HTML 加 PPTX。

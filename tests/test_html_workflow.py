@@ -5,6 +5,7 @@ import hashlib
 import base64
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -16,10 +17,31 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_deck import build_project  # noqa: E402
 from preview_deck import render_preview  # noqa: E402
-from project import RUNTIME_SOURCE, init_project  # noqa: E402
+from project import RUNTIME_SOURCE, init_project, is_linked_path  # noqa: E402
 from slide_html import parse_slide  # noqa: E402
 from workflow import confirm_outline, confirm_preview  # noqa: E402
 import tta_ppt  # noqa: E402
+
+
+def _link_directory(source: Path, destination: Path) -> None:
+    """Create a directory symlink, or a Windows junction if privilege is missing."""
+    source = source.resolve()
+    try:
+        os.symlink(source, destination, target_is_directory=True)
+        if destination.exists() or is_linked_path(destination):
+            return
+    except OSError:
+        pass
+    if os.name != "nt":
+        raise OSError("directory link unavailable")
+    completed = subprocess.run(
+        ["cmd", "/c", "mklink", "/J", str(destination), str(source)],
+        capture_output=True,
+        text=True,
+    )
+    if completed.returncode == 0:
+        return
+    raise OSError(completed.stderr.strip() or completed.stdout.strip() or "mklink /J failed")
 
 
 class HtmlWorkflowTests(unittest.TestCase):
@@ -135,24 +157,20 @@ class HtmlWorkflowTests(unittest.TestCase):
         tta_ppt.read_deck(project)
         self.assertEqual(before_mtime, {name: (runtime / name).stat().st_mtime_ns for name in before_mtime})
 
-    @unittest.skipUnless(hasattr(os, "symlink"), "symlinks are required for runtime ownership coverage")
     def test_read_deck_rejects_runtime_directory_symlink_without_touching_external_files(self) -> None:
         external = Path(self.temporary.name) / "external-runtime"
         shutil.copytree(self.project / "runtime", external)
         before = {path.name: path.read_bytes() for path in external.iterdir() if path.is_file()}
         runtime = self.project / "runtime"
         shutil.rmtree(runtime)
-        try:
-            os.symlink(external, runtime, target_is_directory=True)
-        except OSError as exc:
-            self.skipTest(f"symlinks unavailable: {exc}")
+        _link_directory(external, runtime)
+        self.assertTrue(is_linked_path(runtime))
 
         with self.assertRaisesRegex(SystemExit, "runtime directory.*not a symlink"):
             tta_ppt.read_deck(self.project)
 
         self.assertEqual(before, {path.name: path.read_bytes() for path in external.iterdir() if path.is_file()})
 
-    @unittest.skipUnless(hasattr(os, "symlink"), "symlinks are required for runtime ownership coverage")
     def test_read_deck_rejects_runtime_file_symlinks_without_touching_external_files(self) -> None:
         runtime = self.project / "runtime"
         for name in ("deck.js", "deck.css"):
@@ -160,19 +178,35 @@ class HtmlWorkflowTests(unittest.TestCase):
                 external = Path(self.temporary.name) / f"external-{name}"
                 external.write_bytes(f"outside {name}".encode("utf-8"))
                 destination = runtime / name
-                destination.unlink()
-                try:
-                    os.symlink(external, destination)
-                except OSError as exc:
-                    self.skipTest(f"symlinks unavailable: {exc}")
                 before = external.read_bytes()
+                owned = destination.read_bytes()
 
-                with self.assertRaisesRegex(SystemExit, "runtime file must not be a symlink"):
-                    tta_ppt.read_deck(self.project)
+                def linked(path: Path) -> bool:
+                    try:
+                        if path.resolve() == destination.resolve():
+                            return True
+                    except OSError:
+                        pass
+                    return is_linked_path(path)
+
+                with mock.patch("project.is_linked_path", side_effect=linked):
+                    with self.assertRaisesRegex(SystemExit, "runtime file must not be a symlink"):
+                        tta_ppt.read_deck(self.project)
 
                 self.assertEqual(external.read_bytes(), before)
-                destination.unlink()
-                shutil.copy2(RUNTIME_SOURCE / name, destination)
+                self.assertEqual(destination.read_bytes(), owned)
+
+    def test_is_linked_path_detects_windows_junctions_and_ordinary_files(self) -> None:
+        runtime = self.project / "runtime"
+        self.assertFalse(is_linked_path(runtime / "deck.js"))
+        if os.name != "nt":
+            return
+        external = Path(self.temporary.name) / "junction-target"
+        external.mkdir()
+        junction = Path(self.temporary.name) / "junction"
+        _link_directory(external, junction)
+        self.assertTrue(is_linked_path(junction))
+        self.assertFalse(is_linked_path(external))
 
     def test_package_runtime_source_hashes_invalidate_confirmation_before_project_sync(self) -> None:
         tta_ppt.slide_add(self.project, "cover", "Cover", "statement", None)

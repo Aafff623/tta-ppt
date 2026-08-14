@@ -6,6 +6,7 @@ import hashlib
 import os
 import re
 import shutil
+import stat
 import tempfile
 from pathlib import Path
 
@@ -15,6 +16,18 @@ from theme import project_theme_css, validate_theme, write_project_theme
 ROOT = Path(__file__).resolve().parent.parent
 RUNTIME_SOURCE = ROOT / "assets" / "runtime"
 SLIDE_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+_REPARSE_POINT = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
+
+
+def is_linked_path(path: Path) -> bool:
+    """True for symlinks and Windows junctions / other reparse points."""
+    if path.is_symlink():
+        return True
+    try:
+        attributes = getattr(path.lstat(), "st_file_attributes", 0)
+    except OSError:
+        return False
+    return bool(attributes & _REPARSE_POINT)
 
 
 def resolve_project(value: Path) -> Path:
@@ -48,12 +61,12 @@ def require_project(value: Path) -> Path:
 def sync_project_runtime(project: Path) -> None:
     """Refresh only package-owned runtime files without touching authored content."""
     runtime = project / "runtime"
-    if runtime.is_symlink() or not runtime.is_dir():
+    if is_linked_path(runtime) or not runtime.is_dir():
         raise SystemExit(f"Project runtime directory must be a real directory, not a symlink: {runtime}")
     for name in ("deck.css", "deck.js"):
         source = RUNTIME_SOURCE / name
         destination = runtime / name
-        if destination.is_symlink():
+        if is_linked_path(destination):
             raise SystemExit(f"Project runtime file must not be a symlink: {destination}")
         if not source.is_file():
             raise SystemExit(f"Package runtime file is missing: {source}")

@@ -17,8 +17,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "fd5d08b0bfb519a013ed9d166a95b76a47ebadacc8d6aa5683013217b2ac8438",
-      "size": 5095
+      "sha256": "a253d9e1ea9c906e4f8379b3ce708f3f377d653ec8dca8e0c962c9357e05567c",
+      "size": 5211
     },
     {
       "path": "LICENSE",
@@ -372,8 +372,8 @@
     },
     {
       "path": "references/troubleshooting.md",
-      "sha256": "54a9e1802ecbe50506bc2ff2c555e3813f7cc9dca34e1d07d38fbdf10e7c3863",
-      "size": 1848
+      "sha256": "d23046580e1daab1a9fc4ad947273d541d718027ff8053ced0ada7c1ac5268ca",
+      "size": 2168
     },
     {
       "path": "scripts/build_deck.py",
@@ -437,8 +437,8 @@
     },
     {
       "path": "scripts/project.py",
-      "sha256": "df1a8111378a5b48ecb0a1c8225e40f3504cac3177132ac767915221595d25de",
-      "size": 9857
+      "sha256": "36c502cabb9d340e4246095c95ec1124d9c2d795d8fd98fac986ef31e93d12ae",
+      "size": 10283
     },
     {
       "path": "scripts/slide_html.py",
@@ -507,8 +507,8 @@
     },
     {
       "path": "tests/test_html_workflow.py",
-      "sha256": "7b48333a4949696b083c40ebe7b3a707d2c535b97a63e24205cf30ab3cbf4306",
-      "size": 22050
+      "sha256": "cff2065adb456d5a9e11ece27c57de121dda389b080874bb024b7fd3fb7f31a2",
+      "size": 23287
     },
     {
       "path": "tests/test_package_manifest.py",
@@ -538,5 +538,5 @@
   ],
   "package_version": "0.0.6",
   "schema_version": "tta-ppt.package/v1",
-  "tree_sha256": "1acc991945165b255d788cc9c2e830d7b920189a09332f2731b26d1f27bc145a"
+  "tree_sha256": "e77f035762a52f86ccf37a89a0ae2a97796bbf029ff73aab11c33ea190c51f75"
 }
